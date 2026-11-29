@@ -3,7 +3,7 @@
 namespace Dashifen\WPHandler\Commands\Arguments\Collection;
 
 use Dashifen\Collection\AbstractCollection;
-use Dashifen\WPHandler\Repositories\Arguments\ArgumentInterface;
+use Dashifen\WPHandler\DataTransferObjects\Arguments\ArgumentInterface;
 
 class ArgumentCollection extends AbstractCollection implements ArgumentCollectionInterface
 {

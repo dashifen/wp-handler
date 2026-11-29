@@ -4,11 +4,11 @@ namespace Dashifen\WPHandler\Handlers\Plugins;
 
 use Dashifen\Repository\RepositoryException;
 use Dashifen\WPHandler\Handlers\HandlerException;
-use Dashifen\WPHandler\Repositories\MenuItems\MenuItem;
-use Dashifen\WPHandler\Repositories\MenuItems\SubmenuItem;
+use Dashifen\WPHandler\DataTransferObjects\MenuItems\MenuItem;
+use Dashifen\WPHandler\DataTransferObjects\MenuItems\SubmenuItem;
 use Dashifen\WPHandler\Hooks\Factory\HookFactoryInterface;
 use Dashifen\WPHandler\Handlers\Themes\AbstractThemeHandler;
-use Dashifen\WPHandler\Repositories\MenuItems\MenuItemException;
+use Dashifen\WPHandler\DataTransferObjects\MenuItems\MenuItemException;
 use Dashifen\WPHandler\Hooks\Collection\Factory\HookCollectionFactoryInterface;
 
 /**

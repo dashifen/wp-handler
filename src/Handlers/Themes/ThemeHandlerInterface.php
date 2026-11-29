@@ -3,8 +3,8 @@
 namespace Dashifen\WPHandler\Handlers\Themes;
 
 use Dashifen\WPHandler\Handlers\HandlerInterface;
-use Dashifen\WPHandler\Repositories\MenuItems\MenuItem;
-use Dashifen\WPHandler\Repositories\MenuItems\SubmenuItem;
+use Dashifen\WPHandler\DataTransferObjects\MenuItems\MenuItem;
+use Dashifen\WPHandler\DataTransferObjects\MenuItems\SubmenuItem;
 
 /**
  * Interface HandlerInterface

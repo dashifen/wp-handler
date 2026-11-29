@@ -4,7 +4,7 @@ namespace Dashifen\WPHandler\Commands\Collection\Factory;
 
 use Dashifen\WPHandler\Handlers\HandlerInterface;
 use Dashifen\WPHandler\Commands\Collection\CommandCollectionInterface;
-use Dashifen\WPHandler\Repositories\CommandDefinition\CommandDefinition;
+use Dashifen\WPHandler\DataTransferObjects\CommandDefinition\CommandDefinition;
 
 interface CommandCollectionFactoryInterface
 {
