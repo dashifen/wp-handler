@@ -6,7 +6,7 @@ use Dashifen\Repository\RepositoryException;
 use Dashifen\WPHandler\Handlers\HandlerInterface;
 use Dashifen\WPHandler\Agents\Collection\AgentCollectionException;
 use Dashifen\WPHandler\Agents\Collection\AgentCollectionInterface;
-use Dashifen\WPHandler\Repositories\AgentDefinition\AgentDefinition;
+use Dashifen\WPHandler\DataTransferObjects\AgentDefinition\AgentDefinition;
 
 interface AgentCollectionFactoryInterface
 {

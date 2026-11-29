@@ -17,10 +17,10 @@
     }
   },
   "require": {
-    "php": ">=8.2",
+    "php": ">=8.5",
     "dashifen/collection": "^3",
+    "dashifen/data-transfer-object": "^2",
     "dashifen/exception": "^1",
-    "dashifen/repository": "^4",
     "dashifen/transformer": "^2",
     "dashifen/wp-debugging": "^1"
   },

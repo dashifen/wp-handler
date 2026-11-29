@@ -6,10 +6,10 @@ use WP_Theme;
 use Dashifen\Repository\RepositoryException;
 use Dashifen\WPHandler\Handlers\AbstractHandler;
 use Dashifen\WPHandler\Handlers\HandlerException;
-use Dashifen\WPHandler\Repositories\MenuItems\MenuItem;
+use Dashifen\WPHandler\DataTransferObjects\MenuItems\MenuItem;
 use Dashifen\WPHandler\Hooks\Factory\HookFactoryInterface;
-use Dashifen\WPHandler\Repositories\MenuItems\SubmenuItem;
-use Dashifen\WPHandler\Repositories\MenuItems\MenuItemException;
+use Dashifen\WPHandler\DataTransferObjects\MenuItems\SubmenuItem;
+use Dashifen\WPHandler\DataTransferObjects\MenuItems\MenuItemException;
 use Dashifen\WPHandler\Hooks\Collection\Factory\HookCollectionFactoryInterface;
 
 /**

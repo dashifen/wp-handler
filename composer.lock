@@ -4,49 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e516a5996da65b1fb691f4a9d0388999",
+    "content-hash": "8d77bee044d8e3f05c94a4a7d3f5c4a9",
     "packages": [
-        {
-            "name": "dashifen/case-changing-trait",
-            "version": "1.0.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/dashifen/case-changing-trait.git",
-                "reference": "950e54a87a77f0fc960ad4c2d3e43e4cde04e144"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/dashifen/case-changing-trait/zipball/950e54a87a77f0fc960ad4c2d3e43e4cde04e144",
-                "reference": "950e54a87a77f0fc960ad4c2d3e43e4cde04e144",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">= 7.4"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Dashifen\\CaseChangingTrait\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "David Dashifen Kees",
-                    "email": "dashifen@dashifen.com",
-                    "role": "developer"
-                }
-            ],
-            "description": "A PHP trait that converts between common programming character cases.",
-            "support": {
-                "issues": "https://github.com/dashifen/case-changing-trait/issues",
-                "source": "https://github.com/dashifen/case-changing-trait/tree/1.0.1"
-            },
-            "time": "2021-04-07T12:54:46+00:00"
-        },
         {
             "name": "dashifen/collection",
             "version": "3.0.0",
@@ -87,7 +46,52 @@
                 "issues": "https://github.com/dashifen/collection/issues",
                 "source": "https://github.com/dashifen/collection/tree/3.0.0"
             },
-            "time": "2023-09-02T17:16:06+00:00"
+            "time": "2023-09-02T17:16:06+00:00",
+            "published-time": "2023-09-02T17:16:36+00:00"
+        },
+        {
+            "name": "dashifen/data-transfer-object",
+            "version": "2.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/dashifen/data-transfer-object.git",
+                "reference": "0b9255cb0e4be9fb301f678e7efdf8c094d0c579"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/dashifen/data-transfer-object/zipball/0b9255cb0e4be9fb301f678e7efdf8c094d0c579",
+                "reference": "0b9255cb0e4be9fb301f678e7efdf8c094d0c579",
+                "shasum": ""
+            },
+            "require": {
+                "dashifen/debugging": "^1.0",
+                "dashifen/exception": "^1.2",
+                "php": ">=8.4"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Dashifen\\DTO\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "WTFPL"
+            ],
+            "authors": [
+                {
+                    "name": "David Dashifen Kees",
+                    "email": "dashifen@dashifen.com",
+                    "role": "developer"
+                }
+            ],
+            "description": "An object that exists to transfer data.",
+            "support": {
+                "issues": "https://github.com/dashifen/data-transfer-object/issues",
+                "source": "https://github.com/dashifen/data-transfer-object/tree/2.0.0"
+            },
+            "time": "2026-11-05T20:30:09+00:00",
+            "published-time": "2026-11-05T20:30:27+00:00"
         },
         {
             "name": "dashifen/debugging",
@@ -128,7 +132,8 @@
                 "issues": "https://github.com/dashifen/debugging/issues",
                 "source": "https://github.com/dashifen/debugging/tree/1.0.2"
             },
-            "time": "2024-01-08T14:24:44+00:00"
+            "time": "2024-01-08T14:24:44+00:00",
+            "published-time": "2024-01-08T14:24:58+00:00"
         },
         {
             "name": "dashifen/exception",
@@ -170,51 +175,8 @@
                 "issues": "https://github.com/dashifen/exception/issues",
                 "source": "https://github.com/dashifen/exception/tree/1.2.1"
             },
-            "time": "2025-01-02T17:24:05+00:00"
-        },
-        {
-            "name": "dashifen/repository",
-            "version": "4.0.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/dashifen/repository.git",
-                "reference": "abaa25b7b37bcf935c3ed8ba8ca48b439d2a13b2"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/dashifen/repository/zipball/abaa25b7b37bcf935c3ed8ba8ca48b439d2a13b2",
-                "reference": "abaa25b7b37bcf935c3ed8ba8ca48b439d2a13b2",
-                "shasum": ""
-            },
-            "require": {
-                "dashifen/case-changing-trait": "^1",
-                "dashifen/exception": "^1",
-                "ext-json": "*",
-                "php": ">=8.2"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Dashifen\\Repository\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "WTFPL"
-            ],
-            "authors": [
-                {
-                    "name": "David Dashifen Kees",
-                    "email": "dashifen@dashifen.com",
-                    "role": "developer"
-                }
-            ],
-            "description": "An object with read-only protected properties from which other objects can be extened.",
-            "support": {
-                "issues": "https://github.com/dashifen/repository/issues",
-                "source": "https://github.com/dashifen/repository/tree/4.0.2"
-            },
-            "time": "2025-03-07T15:28:51+00:00"
+            "time": "2025-01-02T17:24:05+00:00",
+            "published-time": "2025-01-02T17:24:36+00:00"
         },
         {
             "name": "dashifen/transformer",
@@ -256,7 +218,8 @@
                 "issues": "https://github.com/dashifen/transformer/issues",
                 "source": "https://github.com/dashifen/transformer/tree/2.2.0"
             },
-            "time": "2020-03-11T14:56:21+00:00"
+            "time": "2020-03-11T14:56:21+00:00",
+            "published-time": "2020-03-11T14:57:04+00:00"
         },
         {
             "name": "dashifen/wp-debugging",
@@ -297,29 +260,30 @@
                 "issues": "https://github.com/dashifen/wp-debugging/issues",
                 "source": "https://github.com/dashifen/wp-debugging/tree/1.0.2"
             },
-            "time": "2023-09-19T18:25:25+00:00"
+            "time": "2023-09-19T18:25:25+00:00",
+            "published-time": "2023-09-19T18:25:37+00:00"
         }
     ],
     "packages-dev": [
         {
             "name": "symfony/finder",
-            "version": "v7.3.2",
+            "version": "v8.1.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/finder.git",
-                "reference": "2a6614966ba1074fa93dae0bc804227422df4dfe"
+                "reference": "a2902e479ba5691d20d51d100a715ea19ad2c837"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/finder/zipball/2a6614966ba1074fa93dae0bc804227422df4dfe",
-                "reference": "2a6614966ba1074fa93dae0bc804227422df4dfe",
+                "url": "https://api.github.com/repos/symfony/finder/zipball/a2902e479ba5691d20d51d100a715ea19ad2c837",
+                "reference": "a2902e479ba5691d20d51d100a715ea19ad2c837",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.2"
+                "php": ">=8.4.1"
             },
             "require-dev": {
-                "symfony/filesystem": "^6.4|^7.0"
+                "symfony/filesystem": "^7.4|^8.0"
             },
             "type": "library",
             "autoload": {
@@ -347,7 +311,7 @@
             "description": "Finds files and directories via an intuitive fluent interface",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/finder/tree/v7.3.2"
+                "source": "https://github.com/symfony/finder/tree/v8.1.11"
             },
             "funding": [
                 {
@@ -367,7 +331,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-07-15T13:41:35+00:00"
+            "time": "2026-11-02T10:58:30+00:00",
+            "published-time": "2026-11-04T11:31:20+00:00"
         },
         {
             "name": "wp-cli/mustache",
@@ -419,20 +384,21 @@
             "support": {
                 "source": "https://github.com/wp-cli/mustache.php/tree/v2.14.99"
             },
-            "time": "2025-05-06T16:15:37+00:00"
+            "time": "2025-05-06T16:15:37+00:00",
+            "published-time": "2025-05-06T18:29:58+00:00"
         },
         {
             "name": "wp-cli/mustangostang-spyc",
-            "version": "0.6.3",
+            "version": "0.6.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wp-cli/spyc.git",
-                "reference": "6aa0b4da69ce9e9a2c8402dab8d43cf32c581cc7"
+                "reference": "8adbd399bc819c19e36f4aab0aeeb3b918793e1c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wp-cli/spyc/zipball/6aa0b4da69ce9e9a2c8402dab8d43cf32c581cc7",
-                "reference": "6aa0b4da69ce9e9a2c8402dab8d43cf32c581cc7",
+                "url": "https://api.github.com/repos/wp-cli/spyc/zipball/8adbd399bc819c19e36f4aab0aeeb3b918793e1c",
+                "reference": "8adbd399bc819c19e36f4aab0aeeb3b918793e1c",
                 "shasum": ""
             },
             "require": {
@@ -468,35 +434,36 @@
             "description": "A simple YAML loader/dumper class for PHP (WP-CLI fork)",
             "homepage": "https://github.com/mustangostang/spyc/",
             "support": {
-                "source": "https://github.com/wp-cli/spyc/tree/autoload"
+                "source": "https://github.com/wp-cli/spyc/tree/0.6.7"
             },
-            "time": "2017-04-25T11:26:20+00:00"
+            "time": "2026-10-06T08:59:48+00:00",
+            "published-time": "2026-10-06T09:00:14+00:00"
         },
         {
             "name": "wp-cli/php-cli-tools",
-            "version": "v0.12.5",
+            "version": "v0.12.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wp-cli/php-cli-tools.git",
-                "reference": "34b83b4f700df8a4ec3fd17bf7e7e7d8ca5f28da"
+                "reference": "c3d25138ce46a66647ec0dc9b17bf300338494aa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wp-cli/php-cli-tools/zipball/34b83b4f700df8a4ec3fd17bf7e7e7d8ca5f28da",
-                "reference": "34b83b4f700df8a4ec3fd17bf7e7e7d8ca5f28da",
+                "url": "https://api.github.com/repos/wp-cli/php-cli-tools/zipball/c3d25138ce46a66647ec0dc9b17bf300338494aa",
+                "reference": "c3d25138ce46a66647ec0dc9b17bf300338494aa",
                 "shasum": ""
             },
             "require": {
-                "php": ">= 5.6.0"
+                "php": ">= 7.2.24"
             },
             "require-dev": {
                 "roave/security-advisories": "dev-latest",
-                "wp-cli/wp-cli-tests": "^4"
+                "wp-cli/wp-cli-tests": "^5"
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "0.11.x-dev"
+                    "dev-main": "0.12.x-dev"
                 }
             },
             "autoload": {
@@ -531,9 +498,10 @@
             ],
             "support": {
                 "issues": "https://github.com/wp-cli/php-cli-tools/issues",
-                "source": "https://github.com/wp-cli/php-cli-tools/tree/v0.12.5"
+                "source": "https://github.com/wp-cli/php-cli-tools/tree/v0.12.9"
             },
-            "time": "2025-03-26T16:13:46+00:00"
+            "time": "2026-03-29T11:12:54+00:00",
+            "published-time": "2026-03-29T20:04:18+00:00"
         },
         {
             "name": "wp-cli/wp-cli",
@@ -602,7 +570,8 @@
                 "issues": "https://github.com/wp-cli/wp-cli/issues",
                 "source": "https://github.com/wp-cli/wp-cli"
             },
-            "time": "2025-05-07T01:16:12+00:00"
+            "time": "2025-05-07T01:16:12+00:00",
+            "published-time": "2025-05-07T01:16:59+00:00"
         }
     ],
     "aliases": [],
@@ -614,5 +583,5 @@
         "php": ">=8.2"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }

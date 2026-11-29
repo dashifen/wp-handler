@@ -4,7 +4,7 @@ namespace Dashifen\WPHandler\Commands;
 
 use Closure;
 use Dashifen\WPHandler\Agents\AgentInterface;
-use Dashifen\WPHandler\Repositories\Arguments\ArgumentInterface;
+use Dashifen\WPHandler\DataTransferObjects\Arguments\ArgumentInterface;
 use Dashifen\WPHandler\Commands\Arguments\Collection\ArgumentCollectionInterface;
 
 /**

@@ -3,8 +3,8 @@
 namespace Dashifen\WPHandler\Commands\Arguments;
 
 use Dashifen\Repository\RepositoryException;
-use Dashifen\WPHandler\Repositories\Arguments\AbstractArgument;
-use Dashifen\WPHandler\Repositories\Arguments\ArgumentException;
+use Dashifen\WPHandler\DataTransferObjects\Arguments\AbstractArgument;
+use Dashifen\WPHandler\DataTransferObjects\Arguments\ArgumentException;
 
 /**
  * Class AssociativeArgument<?php

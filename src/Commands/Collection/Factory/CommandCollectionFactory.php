@@ -7,7 +7,7 @@ use Dashifen\Repository\RepositoryException;
 use Dashifen\WPHandler\Handlers\HandlerInterface;
 use Dashifen\WPHandler\Commands\Collection\CommandCollection;
 use Dashifen\WPHandler\Commands\Collection\CommandCollectionInterface;
-use Dashifen\WPHandler\Repositories\CommandDefinition\CommandDefinition;
+use Dashifen\WPHandler\DataTransferObjects\CommandDefinition\CommandDefinition;
 use Dashifen\WPHandler\Commands\Arguments\Collection\ArgumentCollection;
 use Dashifen\WPHandler\Commands\Arguments\Collection\ArgumentCollectionInterface;
 

@@ -2,8 +2,8 @@
 
 namespace Dashifen\WPHandler\Handlers\Plugins;
 
-use Dashifen\WPHandler\Repositories\MenuItems\MenuItem;
-use Dashifen\WPHandler\Repositories\MenuItems\SubmenuItem;
+use Dashifen\WPHandler\DataTransferObjects\MenuItems\MenuItem;
+use Dashifen\WPHandler\DataTransferObjects\MenuItems\SubmenuItem;
 use Dashifen\WPHandler\Handlers\Themes\ThemeHandlerInterface;
 
 /**
