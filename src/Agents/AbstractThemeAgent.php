@@ -1,9 +1,9 @@
 <?php
 
-namespace Dashifen\WPHandler\Agents;
+namespace Dashifen\WP\Handlers\Agents;
 
-use Dashifen\WPHandler\Handlers\Themes\AbstractThemeHandler;
-use Dashifen\WPHandler\Handlers\Themes\ThemeHandlerInterface;
+use Dashifen\WP\Handlers\Handlers\Themes\AbstractThemeHandler;
+use Dashifen\WP\Handlers\Handlers\Themes\ThemeHandlerInterface;
 
 /**
  * Class AbstractPluginService
@@ -14,7 +14,7 @@ use Dashifen\WPHandler\Handlers\Themes\ThemeHandlerInterface;
  * Handlers, but these must be constructed with a link to the other Handler
  * that they serve.
  *
- * @package Dashifen\WPHandler\Handlers\Services
+ * @package Dashifen\WP\Handlers\Handlers\Services
  */
 abstract class AbstractThemeAgent extends AbstractThemeHandler implements AgentInterface
 {

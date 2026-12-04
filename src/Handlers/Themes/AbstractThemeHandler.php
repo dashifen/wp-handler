@@ -1,16 +1,16 @@
 <?php
 
-namespace Dashifen\WPHandler\Handlers\Themes;
+namespace Dashifen\WP\Handlers\Handlers\Themes;
 
 use WP_Theme;
 use Dashifen\Repository\RepositoryException;
-use Dashifen\WPHandler\Handlers\AbstractHandler;
-use Dashifen\WPHandler\Handlers\HandlerException;
-use Dashifen\WPHandler\DataTransferObjects\MenuItems\MenuItem;
-use Dashifen\WPHandler\Hooks\Factory\HookFactoryInterface;
-use Dashifen\WPHandler\DataTransferObjects\MenuItems\SubmenuItem;
-use Dashifen\WPHandler\DataTransferObjects\MenuItems\MenuItemException;
-use Dashifen\WPHandler\Hooks\Collection\Factory\HookCollectionFactoryInterface;
+use Dashifen\WP\Handlers\Handlers\AbstractHandler;
+use Dashifen\WP\Handlers\Handlers\HandlerException;
+use Dashifen\WP\Handlers\DataTransferObjects\MenuItems\MenuItem;
+use Dashifen\WP\Handlers\Hooks\Factory\HookFactoryInterface;
+use Dashifen\WP\Handlers\DataTransferObjects\MenuItems\SubmenuItem;
+use Dashifen\WP\Handlers\DataTransferObjects\MenuItems\MenuItemException;
+use Dashifen\WP\Handlers\Hooks\Collection\Factory\HookCollectionFactoryInterface;
 
 /**
  * Class AbstractHandler
@@ -20,7 +20,7 @@ use Dashifen\WPHandler\Hooks\Collection\Factory\HookCollectionFactoryInterface;
  * WordPress hooks preventing accidental/malicious execution of a theme's
  * methods elsewhere.
  *
- * @package Dashifen\WPHandler\Handlers\Themes
+ * @package Dashifen\WP\Handlers\Handlers\Themes
  */
 abstract class AbstractThemeHandler extends AbstractHandler implements ThemeHandlerInterface
 {

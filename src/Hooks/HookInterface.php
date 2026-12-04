@@ -1,9 +1,9 @@
 <?php
 
-namespace Dashifen\WPHandler\Hooks;
+namespace Dashifen\WP\Handlers\Hooks;
 
 use Closure;
-use Dashifen\WPHandler\Handlers\HandlerInterface;
+use Dashifen\WP\Handlers\Handlers\HandlerInterface;
 
 /**
  * Interface HookInterface
@@ -22,7 +22,7 @@ use Dashifen\WPHandler\Handlers\HandlerInterface;
  * @property-read int              $priority
  * @property-read int              $argumentCount
  *
- * @package Dashifen\WPHandler\Hooks
+ * @package Dashifen\WP\Handlers\Hooks
  */
 interface HookInterface
 {

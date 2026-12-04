@@ -1,14 +1,14 @@
 <?php
 
-namespace Dashifen\WPHandler\Agents\Collection;
+namespace Dashifen\WP\Handlers\Agents\Collection;
 
 use Dashifen\Collection\AbstractCollection;
-use Dashifen\WPHandler\Agents\AgentInterface;
+use Dashifen\WP\Handlers\Agents\AgentInterface;
 
 /**
  * Class AgentCollection
  *
- * @package Dashifen\WPHandler\Agents\Collection
+ * @package Dashifen\WP\Handlers\Agents\Collection
  */
 class AgentCollection extends AbstractCollection implements AgentCollectionInterface
 {

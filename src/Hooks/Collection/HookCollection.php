@@ -1,14 +1,14 @@
 <?php
 
-namespace Dashifen\WPHandler\Hooks\Collection;
+namespace Dashifen\WP\Handlers\Hooks\Collection;
 
-use Dashifen\WPHandler\Hooks\HookInterface;
+use Dashifen\WP\Handlers\Hooks\HookInterface;
 use Dashifen\Collection\AbstractCollection;
 
 /**
  * Class HookCollection
  *
- * @package Dashifen\WPHandler\Hooks\Collection
+ * @package Dashifen\WP\Handlers\Hooks\Collection
  */
 class HookCollection extends AbstractCollection implements HookCollectionInterface
 {

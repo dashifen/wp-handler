@@ -1,13 +1,13 @@
 <?php
 
-namespace Dashifen\WPHandler\Handlers;
+namespace Dashifen\WP\Handlers\Handlers;
 
 use Throwable;
-use Dashifen\WPHandler\Hooks\Factory\HookFactoryInterface;
-use Dashifen\WPHandler\Hooks\Collection\HookCollectionInterface;
-use Dashifen\WPHandler\Agents\Collection\AgentCollectionInterface;
-use Dashifen\WPHandler\Hooks\Collection\Factory\HookCollectionFactoryInterface;
-use Dashifen\WPHandler\Agents\Collection\Factory\AgentCollectionFactoryInterface;
+use Dashifen\WP\Handlers\Hooks\Factory\HookFactoryInterface;
+use Dashifen\WP\Handlers\Hooks\Collection\HookCollectionInterface;
+use Dashifen\WP\Handlers\Agents\Collection\AgentCollectionInterface;
+use Dashifen\WP\Handlers\Hooks\Collection\Factory\HookCollectionFactoryInterface;
+use Dashifen\WP\Handlers\Agents\Collection\Factory\AgentCollectionFactoryInterface;
 
 interface HandlerInterface
 {

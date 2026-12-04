@@ -1,13 +1,13 @@
 <?php
 
-namespace Dashifen\WPHandler\Hooks\Collection\Factory;
+namespace Dashifen\WP\Handlers\Hooks\Collection\Factory;
 
-use Dashifen\WPHandler\Hooks\Collection\HookCollectionInterface;
+use Dashifen\WP\Handlers\Hooks\Collection\HookCollectionInterface;
 
 /**
  * Interface HookCollectionFactoryInterface
  *
- * @package Dashifen\WPHandler\Hooks\Collection
+ * @package Dashifen\WP\Handlers\Hooks\Collection
  */
 interface HookCollectionFactoryInterface
 {

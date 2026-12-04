@@ -13,18 +13,16 @@
   ],
   "autoload": {
     "psr-4": {
-      "Dashifen\\WPHandler\\": "src"
+      "Dashifen\\WP\\Handlers\\": "src"
     }
   },
   "require": {
     "php": ">=8.5",
+    "dashifen/case-changing-trait": "^1",
     "dashifen/collection": "^3",
     "dashifen/data-transfer-object": "^2",
     "dashifen/exception": "^1",
     "dashifen/transformer": "^2",
     "dashifen/wp-debugging": "^1"
-  },
-  "require-dev": {
-    "wp-cli/wp-cli": "^2.5"
   }
 }

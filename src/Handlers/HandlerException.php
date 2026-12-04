@@ -1,13 +1,13 @@
 <?php
 
-namespace Dashifen\WPHandler\Handlers;
+namespace Dashifen\WP\Handlers\Handlers;
 
 use Dashifen\Exception\Exception;
 
 /**
  * Class HandlerException
  *
- * @package Dashifen\WPHandler\Handlers
+ * @package Dashifen\WP\Handlers\Handlers
  */
 class HandlerException extends Exception
 {

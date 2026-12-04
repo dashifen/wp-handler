@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WPHandler\Hooks;
+namespace Dashifen\WP\Handlers\Hooks;
 
 use Dashifen\Repository\Repository;
 use Dashifen\Repository\RepositoryException;
@@ -12,7 +12,7 @@ use Dashifen\Repository\RepositoryException;
  * @property-read int    $priority
  * @property-read int    $argumentCount
  *
- * @package Dashifen\WPHandler\Hooks
+ * @package Dashifen\WP\Handlers\Hooks
  */
 abstract class AbstractHook extends Repository implements HookInterface
 {

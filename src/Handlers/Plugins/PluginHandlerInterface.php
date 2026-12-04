@@ -1,10 +1,10 @@
 <?php
 
-namespace Dashifen\WPHandler\Handlers\Plugins;
+namespace Dashifen\WP\Handlers\Handlers\Plugins;
 
-use Dashifen\WPHandler\DataTransferObjects\MenuItems\MenuItem;
-use Dashifen\WPHandler\DataTransferObjects\MenuItems\SubmenuItem;
-use Dashifen\WPHandler\Handlers\Themes\ThemeHandlerInterface;
+use Dashifen\WP\Handlers\DataTransferObjects\MenuItems\MenuItem;
+use Dashifen\WP\Handlers\DataTransferObjects\MenuItems\SubmenuItem;
+use Dashifen\WP\Handlers\Handlers\Themes\ThemeHandlerInterface;
 
 /**
  * Interface PluginHandlerInterface
@@ -14,7 +14,7 @@ use Dashifen\WPHandler\Handlers\Themes\ThemeHandlerInterface;
  * to know about the location of the Theme's stylesheet and we extend the
  * AbstractThemeHandler's enqueue() method as well.
  *
- * @package Dashifen\WPHandler\Handlers\Plugins
+ * @package Dashifen\WP\Handlers\Handlers\Plugins
  */
 interface PluginHandlerInterface extends ThemeHandlerInterface
 {

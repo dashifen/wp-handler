@@ -1,13 +1,13 @@
 <?php
 
-namespace Dashifen\WPHandler\Hooks;
+namespace Dashifen\WP\Handlers\Hooks;
 
 use Dashifen\Exception\Exception;
 
 /**
  * Class HookException
  *
- * @package Dashifen\WPHandler\Hooks
+ * @package Dashifen\WP\Handlers\Hooks
  */
 class HookException extends Exception
 {

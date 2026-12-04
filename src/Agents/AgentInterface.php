@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WPHandler\Agents;
+namespace Dashifen\WP\Handlers\Agents;
 
 interface AgentInterface
 {

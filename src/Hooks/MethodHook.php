@@ -1,9 +1,9 @@
 <?php
 
-namespace Dashifen\WPHandler\Hooks;
+namespace Dashifen\WP\Handlers\Hooks;
 
 use Dashifen\Repository\RepositoryException;
-use Dashifen\WPHandler\Handlers\HandlerInterface;
+use Dashifen\WP\Handlers\Handlers\HandlerInterface;
 
 /**
  * Class MethodHook
@@ -11,7 +11,7 @@ use Dashifen\WPHandler\Handlers\HandlerInterface;
  * @property-read string           $method
  * @property-read HandlerInterface $handler
  *
- * @package Dashifen\WPHandler\Hooks
+ * @package Dashifen\WP\Handlers\Hooks
  */
 class MethodHook extends AbstractHook
 {

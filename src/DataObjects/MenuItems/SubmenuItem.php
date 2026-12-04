@@ -1,26 +1,20 @@
 <?php
 
-namespace Dashifen\WPHandler\DataTransferObjects\MenuItems;
+namespace Dashifen\WP\Handlers\DataObjects\MenuItems;
 
-use Dashifen\Repository\RepositoryException;
-use Dashifen\WPHandler\Handlers\HandlerInterface;
+use Dashifen\DTO\DataTransferTrait;
+use Dashifen\WP\Handlers\Handlers\HandlerInterface;
 
-/**
- * Class MenuItem
- *
- * @property string $parentSlug
- *
- * @package Dashifen\WPHandler\Repositories\MenuItems
- */
 class SubmenuItem extends MenuItem
 {
+  use DataTransferTrait
   
   // this changes/overrides the value of the WP_ARGUMENT_ORDER constant from
   // our parent.  these are the argument names and order that submenu items
   // need to return from the toArray() method so that we can, in turn, use
   // that array to call add_submenu_page().
   
-  protected const WP_ARGUMENT_ORDER = [
+  protected const array WP_ARG_ORDER = [
     "parentSlug",
     "pageTitle",
     "menuTitle",
@@ -36,8 +30,6 @@ class SubmenuItem extends MenuItem
    *
    * @param HandlerInterface $handler
    * @param array                  $data
-   *
-   * @throws RepositoryException
    */
   public function __construct(HandlerInterface $handler, array $data = [])
   {
@@ -56,30 +48,6 @@ class SubmenuItem extends MenuItem
   protected function getHiddenPropertyNames(): array
   {
     return array_merge(parent::getHiddenPropertyNames(), ["iconUrl", "position"]);
-  }
-  
-  /**
-   * setParentSlug
-   *
-   * Sets the parent slug property.
-   *
-   * @param string $parentSlug
-   */
-  public function setParentSlug(string $parentSlug): void
-  {
-    $this->parentSlug = $parentSlug;
-  }
-  
-  /**
-   * getParentSlug
-   *
-   * Returns the value of the parent slug property.
-   *
-   * @return string
-   */
-  public function getParentSlug(): string
-  {
-    return $this->parentSlug;
   }
   
   /**

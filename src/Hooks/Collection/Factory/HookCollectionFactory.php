@@ -1,9 +1,9 @@
 <?php
 
-namespace Dashifen\WPHandler\Hooks\Collection\Factory;
+namespace Dashifen\WP\Handlers\Hooks\Collection\Factory;
 
-use Dashifen\WPHandler\Hooks\Collection\HookCollection;
-use Dashifen\WPHandler\Hooks\Collection\HookCollectionInterface;
+use Dashifen\WP\Handlers\Hooks\Collection\HookCollection;
+use Dashifen\WP\Handlers\Hooks\Collection\HookCollectionInterface;
 
 class HookCollectionFactory implements HookCollectionFactoryInterface
 {

@@ -1,15 +1,15 @@
 <?php
 
-namespace Dashifen\WPHandler\Handlers\Plugins;
+namespace Dashifen\WP\Handlers\Handlers\Plugins;
 
 use Dashifen\Repository\RepositoryException;
-use Dashifen\WPHandler\Handlers\HandlerException;
-use Dashifen\WPHandler\DataTransferObjects\MenuItems\MenuItem;
-use Dashifen\WPHandler\DataTransferObjects\MenuItems\SubmenuItem;
-use Dashifen\WPHandler\Hooks\Factory\HookFactoryInterface;
-use Dashifen\WPHandler\Handlers\Themes\AbstractThemeHandler;
-use Dashifen\WPHandler\DataTransferObjects\MenuItems\MenuItemException;
-use Dashifen\WPHandler\Hooks\Collection\Factory\HookCollectionFactoryInterface;
+use Dashifen\WP\Handlers\Handlers\HandlerException;
+use Dashifen\WP\Handlers\DataTransferObjects\MenuItems\MenuItem;
+use Dashifen\WP\Handlers\DataTransferObjects\MenuItems\SubmenuItem;
+use Dashifen\WP\Handlers\Hooks\Factory\HookFactoryInterface;
+use Dashifen\WP\Handlers\Handlers\Themes\AbstractThemeHandler;
+use Dashifen\WP\Handlers\DataTransferObjects\MenuItems\MenuItemException;
+use Dashifen\WP\Handlers\Hooks\Collection\Factory\HookCollectionFactoryInterface;
 
 /**
  * Class AbstractPluginHandler
@@ -20,7 +20,7 @@ use Dashifen\WPHandler\Hooks\Collection\Factory\HookCollectionFactoryInterface;
  * enqueue() method to work with our plugin assets with this extension as
  * well.
  *
- * @package Dashifen\WPHandler\Handlers\Plugins
+ * @package Dashifen\WP\Handlers\Handlers\Plugins
  */
 abstract class AbstractPluginHandler extends AbstractThemeHandler implements PluginHandlerInterface
 {

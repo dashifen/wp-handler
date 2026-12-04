@@ -1,15 +1,15 @@
 <?php
 
-namespace Dashifen\WPHandler\Handlers\Themes;
+namespace Dashifen\WP\Handlers\Handlers\Themes;
 
-use Dashifen\WPHandler\Handlers\HandlerInterface;
-use Dashifen\WPHandler\DataTransferObjects\MenuItems\MenuItem;
-use Dashifen\WPHandler\DataTransferObjects\MenuItems\SubmenuItem;
+use Dashifen\WP\Handlers\Handlers\HandlerInterface;
+use Dashifen\WP\Handlers\DataTransferObjects\MenuItems\MenuItem;
+use Dashifen\WP\Handlers\DataTransferObjects\MenuItems\SubmenuItem;
 
 /**
  * Interface HandlerInterface
  *
- * @package Dashifen\WPHandler\Handlers\Themes
+ * @package Dashifen\WP\Handlers\Handlers\Themes
  */
 interface ThemeHandlerInterface extends HandlerInterface
 {

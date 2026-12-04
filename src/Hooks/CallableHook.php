@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WPHandler\Hooks;
+namespace Dashifen\WP\Handlers\Hooks;
 
 use Closure;
 use Dashifen\Repository\RepositoryException;
@@ -15,7 +15,7 @@ use Dashifen\Repository\RepositoryException;
  *
  * @property-read Closure $callback
  *
- * @package Dashifen\WPHandler\Hooks
+ * @package Dashifen\WP\Handlers\Hooks
  */
 class CallableHook extends AbstractHook
 {
