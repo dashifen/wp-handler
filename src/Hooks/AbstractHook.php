@@ -3,6 +3,7 @@
 namespace Dashifen\WP\Handlers\Hooks;
 
 use Dashifen\Repository\Repository;
+use Dashifen\DTO\DataTransferTrait;
 use Dashifen\Repository\RepositoryException;
 
 /**
@@ -14,55 +15,35 @@ use Dashifen\Repository\RepositoryException;
  *
  * @package Dashifen\WP\Handlers\Hooks
  */
-abstract class AbstractHook extends Repository implements HookInterface
+abstract class AbstractHook implements HookInterface
 {
-  protected string $hook;
-  protected int $priority = 10;
-  protected int $argumentCount = 1;
+  use DataTransferTrait;
   
-  /**
-   * convertException
-   *
-   * So calling scopes don't need to know about the RepositoryException because
-   * of this object, we convert those into HookExceptions with this method.
-   *
-   * @param RepositoryException $exception
-   * @param int                 $code
-   *
-   * @return HookException
-   */
-  protected function convertException(RepositoryException $exception, int $code): HookException
-  {
-    return new HookException($exception->getMessage(), $code, $exception);
-  }
-  
-  /**
-   * @param string $hook
-   */
-  protected function setHook(string $hook): void
-  {
-    $this->hook = $hook;
-  }
-  
-  /**
-   * @param int $priority
-   */
-  protected function setPriority(int $priority = 10): void
-  {
-    $this->priority = $priority;
-  }
-  
-  /**
-   * @param int $argumentCount
-   *
-   * @throws HookException
-   */
-  protected function setArgumentCount(int $argumentCount = 1): void
-  {
-    if ($argumentCount < 0) {
-      throw new HookException("Invalid argument count: $argumentCount.", HookException::INVALID_ARGUMENT_COUNT);
-    }
+  public function __construct(
+    protected(set) string $hook,
     
-    $this->argumentCount = $argumentCount;
+    // for both the priority level and the argument count of this hook, we
+    // want a positive number.  the method below will either return $value, if
+    // it's positive, or the specified default.
+    
+    protected(set) int $priority = 10 {
+      set => $this->positiveOrDefault($value, 10);
+    },
+    protected(set) int $argumentCount = 1 {
+      set => $this->positiveOrDefault($value, 1);
+    },
+  ) {}
+  
+  /**
+   * Returns $value if it's positive or $default if it's not.
+   *
+   * @param int $value
+   * @param int $default
+   *
+   * @return int
+   */
+  private function positiveOrDefault(int $value, int $default): int
+  {
+    return $value < 0 ? $default : $value;
   }
 }
