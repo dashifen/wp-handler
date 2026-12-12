@@ -3,13 +3,14 @@
 namespace Dashifen\WP\Handlers\Handlers;
 
 use Throwable;
+use Stringable;
 use Dashifen\WP\Handlers\Hooks\Factory\HookFactoryInterface;
 use Dashifen\WP\Handlers\Hooks\Collection\HookCollectionInterface;
 use Dashifen\WP\Handlers\Agents\Collection\AgentCollectionInterface;
 use Dashifen\WP\Handlers\Hooks\Collection\Factory\HookCollectionFactoryInterface;
 use Dashifen\WP\Handlers\Agents\Collection\Factory\AgentCollectionFactoryInterface;
 
-interface HandlerInterface
+interface HandlerInterface extends Stringable
 {
   /**
    * __call
@@ -24,17 +25,6 @@ interface HandlerInterface
    * @return mixed
    */
   public function __call(string $method, array $arguments);
-  
-  /**
-   * __toString
-   *
-   * Magic methods are always a part of the interface, but this time we
-   * need this one, so by declaring it here, PHP will throw a tantrum if
-   * it's not defined.
-   *
-   * @return string
-   */
-  public function __toString(): string;
   
   /**
    * initialize

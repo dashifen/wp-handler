@@ -2,48 +2,27 @@
 
 namespace Dashifen\WP\Handlers\Hooks;
 
-use Dashifen\Repository\Repository;
 use Dashifen\DTO\DataTransferTrait;
-use Dashifen\Repository\RepositoryException;
 
-/**
- * Class AbstractHook
- *
- * @property-read string $hook
- * @property-read int    $priority
- * @property-read int    $argumentCount
- *
- * @package Dashifen\WP\Handlers\Hooks
- */
 abstract class AbstractHook implements HookInterface
 {
   use DataTransferTrait;
   
   public function __construct(
-    protected(set) string $hook,
+    readonly public string $hook,
     
-    // for both the priority level and the argument count of this hook, we
-    // want a positive number.  the method below will either return $value, if
-    // it's positive, or the specified default.
+    // note: WordPress core technically allows negative priorities, so we
+    // don't prevent those here.  back in 2014, modifying this behavior was
+    // considered, see https://core.trac.wordpress.org/ticket/30862, but it
+    // like the dude, abides.
     
-    protected(set) int $priority = 10 {
-      set => $this->positiveOrDefault($value, 10);
-    },
-    protected(set) int $argumentCount = 1 {
-      set => $this->positiveOrDefault($value, 1);
-    },
+    readonly public int $priority = 10,
+    
+    // PHP functions, on the other hand, can't have a negative argument count.
+    // so, we'll make sure that the argument count has to be zero or $value,
+    // whichever is higher.  note, this is protected(set) instead of readonly
+    // public because readonly properties cannot have a set hook.
+    
+    protected(set) int $argumentCount = 1 { set => max($value, 0); },
   ) {}
-  
-  /**
-   * Returns $value if it's positive or $default if it's not.
-   *
-   * @param int $value
-   * @param int $default
-   *
-   * @return int
-   */
-  private function positiveOrDefault(int $value, int $default): int
-  {
-    return $value < 0 ? $default : $value;
-  }
 }
