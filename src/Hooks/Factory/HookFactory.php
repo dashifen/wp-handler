@@ -6,7 +6,6 @@ use Closure;
 use Dashifen\WP\Handlers\Hooks\MethodHook;
 use Dashifen\WP\Handlers\Hooks\ClosureHook;
 use Dashifen\WP\Handlers\Hooks\HookInterface;
-use Dashifen\WP\Handlers\Hooks\HookException;
 use Dashifen\WP\Handlers\Handlers\HandlerInterface;
 
 class HookFactory implements HookFactoryInterface
@@ -23,7 +22,6 @@ class HookFactory implements HookFactoryInterface
    * @param int              $argumentCount
    *
    * @return HookInterface
-   * @throws HookException
    */
   public function produceHook(string $hook, HandlerInterface $handler, string|Closure $callback, int $priority = 10, int $argumentCount = 1): HookInterface
   {

@@ -15,8 +15,11 @@ use Dashifen\WP\Handlers\Handlers\HandlerInterface;
  */
 class AbstractMenuItem implements MenuItemInterface
 {
-  use DataTransferTrait;
+  use DataTransferTrait {
+    toArray as traitToArray;
+  }
   
+  public const string TO_COMPLETE_ARRAY = 'produce-complete-array';
   protected const array OPTIONAL_ARGS = ['callable', 'iconUrl', 'position'];
   protected const array WP_ARGS_ORDER = [];
   
@@ -39,6 +42,7 @@ class AbstractMenuItem implements MenuItemInterface
    * @param string           $pageTitle
    * @param string           $capability
    * @param string           $method
+   * @param string           $parentSlug
    * @param string           $menuTitle
    * @param string           $menuSlug
    * @param int              $position
@@ -61,6 +65,7 @@ class AbstractMenuItem implements MenuItemInterface
     },
     protected(set) string $capability,
     protected(set) string $method,
+    protected(set) string $parentSlug = '',
     protected(set) string $menuTitle = '' {
       set {
         
@@ -100,20 +105,51 @@ class AbstractMenuItem implements MenuItemInterface
     },
   ) {}
   
+  /**
+   * Produces an array of menu item data in the order prescribed by WordPress
+   * core functions.
+   *
+   * @param string $format
+   *
+   * @return array
+   */
   public function toArray(string $format = ARRAY_N): array
   {
+    if ($format === self::TO_COMPLETE_ARRAY) {
+      
+      // if the format requested matches our TO_COMPLETE_ARRAY constant, we
+      // just call the DataTransferTrait's toArray method (which we renamed
+      // when using the trait above).  this returns an array of all initialized
+      // properties rather than just the one's that are in the WP_ARGS_ORDER
+      // constant.
+      
+      return $this->traitToArray();
+    }
+    
+    // if we're here, then we want to return an array of the properties listed
+    // in the WP_ARGS_ORDER array in the same order as they are in it.  this
+    // allows us to use the splat operator elsewhere to send property values
+    // stored here as arguments to WP Core's menu and submenu page adders.
+    
     $properties = [];
     foreach (static::WP_ARGS_ORDER as $property) {
       $properties[$property] = $this->{$property};
     }
     
-    return $format !== ARRAY_A
-      ? array_values($properties)
-      : $properties;
+    return $format !== ARRAY_A ? array_values($properties) : $properties;
   }
   
+  /**
+   * Returns true if this menu item is ready to be used by WP Core.
+   *
+   * @return bool
+   */
   public function isComplete(): bool
   {
+    // the requirements for a menu item are all of the properties listed in
+    // the WP_ARGS_ORDER constant that are not in the OPTIONAL_ARGS one.  as
+    // long as all requirements are not empty, we're complete.
+    
     $requirements = array_diff(static::WP_ARGS_ORDER, static::OPTIONAL_ARGS);
     return array_all($requirements, fn($req) => !empty($this->$req));
   }

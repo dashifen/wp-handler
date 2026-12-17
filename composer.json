@@ -18,11 +18,11 @@
   },
   "require": {
     "php": ">=8.5",
-    "dashifen/case-changing-trait": "^1",
-    "dashifen/collection": "^3",
-    "dashifen/data-transfer-object": "^2",
-    "dashifen/exception": "^1",
-    "dashifen/transformer": "^2",
-    "dashifen/wp-debugging": "^1"
+    "dashifen/case-changing-trait": "^1.0",
+    "dashifen/collection": "^4.0",
+    "dashifen/data-transfer-object": "^2.0",
+    "dashifen/exception": "^2.0",
+    "dashifen/transformer": "^3.0",
+    "dashifen/wp-debugging": "^1.1"
   }
 }

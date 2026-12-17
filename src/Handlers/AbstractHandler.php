@@ -1,7 +1,5 @@
 <?php
 
-/** @noinspection PhpUnused */
-
 namespace Dashifen\WP\Handlers\Handlers;
 
 use Closure;
@@ -9,8 +7,7 @@ use ReflectionClass;
 use ReflectionMethod;
 use ReflectionFunction;
 use ReflectionException;
-use Dashifen\WPDebugging\WPDebuggingTrait;
-use Dashifen\WP\Handlers\Hooks\HookException;
+use Dashifen\WP\Debugging\WPDebuggingTrait;
 use Dashifen\WP\Handlers\Hooks\Factory\HookFactory;
 use Dashifen\WP\Handlers\Hooks\Factory\HookFactoryInterface;
 use Dashifen\WP\Handlers\Hooks\Collection\HookCollectionInterface;
@@ -24,13 +21,57 @@ abstract class AbstractHandler implements HandlerInterface
 {
   use WPDebuggingTrait;
   
-  protected HookFactoryInterface $hookFactory;
-  protected HookCollectionInterface $hookCollection;
-  protected HookCollectionFactoryInterface $hookCollectionFactory;
-  protected AgentCollectionInterface $agentCollection;
-  protected ReflectionClass $handlerReflection;
-  protected bool $initialized = false;
-  private array $reflectionMethods = [];
+  protected(set) HookCollectionInterface $hookCollection;
+  protected(set) AgentCollectionInterface $agentCollection;
+  
+  // our reflection is protected because extensions might want to use it.  the
+  // first time we try to get it, it'll be unset causing the ternary statement
+  // to execute the ? clause both setting and returning the reflection.  after
+  // that, it'll execute the : clause.
+  
+  protected ReflectionClass $handlerReflection {
+    get => !isset($this->handlerReflection)
+      ? ($this->handlerReflection = new ReflectionClass($this))
+      : $this->handlerReflection;
+  }
+  
+  // we'll similarly "lazy load" our reflection methods, but these are private
+  // because this is where we check for method validity. when we need them the
+  // first time, we use the reflection to get the object's public and protected
+  // methods, i.e. the ones that are viable callbacks in our setup. then, we
+  // create a map of method names to the ReflectionMethod objects themselves
+  // for later review.
+  
+  private array $reflectionMethods {
+    get {
+      if (!isset($this->reflectionMethods)) {
+        $methods = $this->handlerReflection->getMethods(
+          ReflectionMethod::IS_PUBLIC | ReflectionMethod::IS_PROTECTED
+        );
+        
+        $this->reflectionMethods = [];
+        foreach ($methods as $method) {
+          
+          // getMethods will include magic methods, like __construct and
+          // __call.  therefore, we just skip any methods here that start with
+          // two underscores.
+          
+          $methodName = $method->getName();
+          if (!str_starts_with($methodName, '__')) {
+            $this->reflectionMethods[$methodName] = $method;
+          }
+        }
+      }
+      
+      return $this->reflectionMethods;
+    }
+  }
+  
+  // this array is static, i.e. there can be only one of them, and it's
+  // private, so it'll only exist in this scope.  for more information, see the
+  // explanation in the final, public initialize method below.
+  
+  private static array $initialized = [];
   
   /**
    * AbstractHandler constructor.
@@ -39,35 +80,30 @@ abstract class AbstractHandler implements HandlerInterface
    * @param HookCollectionFactoryInterface|null $hookCollectionFactory
    */
   public function __construct(
-    ?HookFactoryInterface $hookFactory = null,
+    protected(set) ?HookFactoryInterface $hookFactory = null {
+      
+      // in the vast majority of cases, the baseline HookFactory object is what
+      // we're going to need.  but, the use of null coalescing operator will
+      // preserve an alternate factory if $value isn't null and default to the
+      // baseline if its.
+      
+      set => $value ?? new HookFactory;
+    },
     ?HookCollectionFactoryInterface $hookCollectionFactory = null
   ) {
-    // likely, the vast majority of situations will not require behaviors other
-    // than those that are defined in the HookFactory and HookCollectionFactory
-    // objects.  therefore, we default our parameters to null and, if we still
-    // have nulls herein, we use the null coalescing operator to construct the
-    // default objects as needed.
     
-    $this->hookFactory = $hookFactory ?? new HookFactory();
+    // like the hook factory, the baseline HookCollectionFactory is probably
+    // sufficient.  so, a similar use of the null coalescing operator as in the
+    // setter above allows use to use either the parameter or the baseline to
+    // produce our hook collection.  once we produce that collection, we don't
+    // need the factory anymore.
     
-    // from this abstract class descends all of our Handlers and Agents, each
-    // of which should have their own hook collection, we don't pass around the
-    // collection itself, we pass the factory which makes them.  that way,
-    // every Handler and all of its Agents gets their own collection rather
-    // than trying to share a single one.  then, we store the factory locally,
-    // too, because any Agents this Handler employs will need it, too.
-    
-    $hookCollectionFactory = $hookCollectionFactory ?? new HookCollectionFactory();
-    $this->hookCollection = $hookCollectionFactory->produceHookCollection();
-    $this->hookCollectionFactory = $hookCollectionFactory;
-    $this->handlerReflection = new ReflectionClass($this);
+    $this->hookCollection = ($hookCollectionFactory ?? new HookCollectionFactory)
+      ->produceHookCollection();
   }
   
   /**
-   * __call
-   *
-   * Checks to see if the method being called is in the $hooked
-   * property, and if so, calls it passing the $arguments to it.
+   * Confirms the method being called is hooked and calls it if so.
    *
    * @param string $method
    * @param array  $arguments
@@ -94,10 +130,11 @@ abstract class AbstractHandler implements HandlerInterface
     $priority = has_filter($action, [$this, $method]);
     $hookIndex = $this->hookFactory->produceHookIndex($action, $this, $method, $priority);
     if (!$this->hookCollection[$hookIndex]) {
-      // if we're in here, then we don't have a Hook that exactly matches
-      // this method, action, and priority combination.  since we're about
-      // to crash out of things anyway, we'll see if we can help the
-      // programmer identify the problem.
+      
+      // if we're in here, then we don't have a Hook that exactly matches this
+      // method, action, and priority combination.  since we're about to crash
+      // out of things anyway, we'll see if we can help the programmer identify
+      // the problem.
       
       foreach ($this->hookCollection as $hook) {
         if ($hook->method === $method) {
@@ -107,17 +144,13 @@ abstract class AbstractHandler implements HandlerInterface
           // which it is.
           
           if ($hook->hook !== $action) {
-            throw new HandlerException(
-              "$method is hooked but not via $action",
-              HandlerException::INAPPROPRIATE_CALL
-            );
+            throw new HandlerException("$method is hooked, but not via $action",
+              HandlerException::INAPPROPRIATE_CALL);
           }
           
           if ($hook->priority !== $priority) {
-            throw new HandlerException(
-              "$method is hooked but not at $priority",
-              HandlerException::INAPPROPRIATE_CALL
-            );
+            throw new HandlerException("$method is hooked, but not at $priority",
+              HandlerException::INAPPROPRIATE_CALL);
           }
         }
         
@@ -126,10 +159,8 @@ abstract class AbstractHandler implements HandlerInterface
         // method was never hooked the first place.  we have an exception for
         // that, too.
         
-        throw new HandlerException(
-          "Unhooked method: $method.",
-          HandlerException::UNHOOKED_METHOD
-        );
+        throw new HandlerException("Unhooked method: $method.",
+          HandlerException::UNHOOKED_METHOD);
       }
     }
     
@@ -145,10 +176,9 @@ abstract class AbstractHandler implements HandlerInterface
   }
   
   /**
-   * toString
-   *
    * Returns the name of this object using the late-static binding so it'll
    * return the name of the concrete handler, not simply "AbstractHandler."
+   * This fulfills the Stringable interface that the HandlerInterface extends.
    *
    * @return string
    */
@@ -158,67 +188,41 @@ abstract class AbstractHandler implements HandlerInterface
   }
   
   /**
-   * initialize
+   * Confirms that this Handler has not been initialized before executing the
+   * abstract protected doInitialization method.
    *
+   * @return void
+   */
+  final public function initialize(): void
+  {
+    // the private, static $initialized array property keeps a list of the
+    // handlers and agents that have been initialized.  we use the class's name
+    // as the keys for the array so we can do an O(1) lookup.  so, if we find
+    // the static::class name in the array, we simply return.
+    
+    if (isset(self::$initialized[static::class])) {
+      return;
+    }
+    
+    // now we call the initialization method that extensions are required to
+    // implement because it's abstract.  when it completes, we indicate that
+    // this static::class has been initialized.  we do it after we get back
+    // here just in case there's something that interrupts the initialization
+    // but not the HTTP response (which is very unlikely).
+    
+    $this->initialization();
+    self::$initialized[static::class] = true;
+  }
+  
+  /**
    * Uses addAction and/or addFilter to attach protected methods of this object
    * to the ecosystem of WordPress action and filter hooks.
    *
    * @return void
    */
-  abstract public function initialize(): void;
+  abstract protected function initialization(): void;
   
   /**
-   * getHookFactory
-   *
-   * Returns the hook factory property.
-   *
-   * @return HookFactoryInterface
-   */
-  public function getHookFactory(): HookFactoryInterface
-  {
-    return $this->hookFactory;
-  }
-  
-  /**
-   * getHookCollection
-   *
-   * Returns the hook collection property.
-   *
-   * @return HookCollectionInterface
-   */
-  public function getHookCollection(): HookCollectionInterface
-  {
-    return $this->hookCollection;
-  }
-  
-  /**
-   * getHookCollection
-   *
-   * Returns the hook collection factory property.
-   *
-   * @return HookCollectionFactoryInterface
-   */
-  public function getHookCollectionFactory(): HookCollectionFactoryInterface
-  {
-    return $this->hookCollectionFactory;
-  }
-  
-  /**
-   * getAgentCollection
-   *
-   * In the unlikely event that an external scope needs a reference to this
-   * Handler's agent collection, this returns that property.
-   *
-   * @return AgentCollectionInterface
-   */
-  public function getAgentCollection(): AgentCollectionInterface
-  {
-    return $this->agentCollection;
-  }
-  
-  /**
-   * setAgentCollection
-   *
    * Given an agent collection factory, produces an agent collection and
    * saves it in our properties.
    *
@@ -229,32 +233,15 @@ abstract class AbstractHandler implements HandlerInterface
    */
   public function setAgentCollection(AgentCollectionFactoryInterface $agentCollectionFactory): void
   {
-    // and this is why we have a setter for our agent collection and don't
-    // define an agent collection factory as a dependency of our constructor:
-    // the factory needs to know who the handler will be for its agents.
+    // at first glance, it appears as if we could have created a property
+    // setter for our agent collection.  but, the factory that produces our
+    // agents needs to know the handler that manages them.  that's why this
+    // method exists:  to tell the factory about $this object.
     
     $this->agentCollection = $agentCollectionFactory->produceAgentCollection($this);
   }
   
   /**
-   * isInitialized
-   *
-   * Returns the value of the initialized property at the start of the method
-   * but also sets that value to true.  This function should be called when
-   * initializing handlers if you need to avoid re-initialization problems.
-   *
-   * @return bool
-   */
-  final protected function isInitialized(): bool
-  {
-    $returnValue = $this->initialized;
-    $this->initialized = true;
-    return $returnValue;
-  }
-  
-  /**
-   * initializeAgents
-   *
    * This is merely an opinionated suggestion for how a Handler with Agents
    * might initialize them.  Concrete extensions of this object are free to
    * use, extend, or ignore this one as they see fit.
@@ -263,8 +250,8 @@ abstract class AbstractHandler implements HandlerInterface
    */
   protected function initializeAgents(): void
   {
-    // our agent collection implements the Iterable interface so we can
-    // use a foreach to loop over each of the Agents that it has set within
+    // our agent collection implements the IteratorAggregate interface so we
+    // can use a foreach to loop over each of the Agents that it has set within
     // it's internal array.  then, we just call their initialize methods
     // in sequence.
     
@@ -276,36 +263,62 @@ abstract class AbstractHandler implements HandlerInterface
   }
   
   /**
-   * addAction
-   *
    * Passes its arguments to add_action() and adds a Hook to our collection.
    *
-   * @param string          $hook
-   * @param string|callable $callback
-   * @param int             $priority
-   * @param int             $arguments
+   * @param string         $hook
+   * @param string|Closure $callback
+   * @param int            $priority
+   * @param int            $arguments
    *
-   * @return string
+   * @return void
    * @throws HandlerException
    */
-  protected function addAction(string $hook, string|callable $callback, int $priority = 10, int $arguments = 1): string
+  protected function addAction(string $hook, string|Closure $callback, int $priority = 10, int $arguments = 1): void
   {
-    if (!$this->isValidCallback($callback, $arguments)) {
-      throw new HandlerException(
-        'Callback expects more arguments than ' . $arguments . '.',
-        HandlerException::INVALID_CALLBACK
-      );
+    $this->registerHook($hook, $callback, $priority, $arguments, 'add_action');
+  }
+  
+  /**
+   * Adds a hook to our collection and calls the WP Core $function.
+   *
+   * @param string         $hook
+   * @param string|Closure $callback
+   * @param int            $priority
+   * @param int            $arguments
+   * @param string         $function
+   *
+   * @return void
+   * @throws HandlerException
+   */
+  protected function registerHook(string $hook, string|Closure $callback, int $priority, int $arguments, string $function): void
+  {
+    $this->validateCallback($callback, $arguments);
+    
+    // we add a hook to our collection described by the first four parameters.
+    // the index our factory produces uses those parameters to produce a unique
+    // index that we can also re-create if we need to.  then, the factory will
+    // also produce a hook for us which we add to our collection.
+    
+    $hookIndex = $this->hookFactory->produceHookIndex($hook, $this, $callback, $priority);
+    $hookObject = $this->hookFactory->produceHook($hook, $this, $callback, $priority, $arguments);
+    $this->hookCollection[$hookIndex] = $hookObject;
+    
+    // that records our hook so that the __call method knows WP core is allowed
+    // to use it.  now we have to attach it to WP core so it knows to use it.
+    // if $callback is a string, we know it's a method of this object due to
+    // the tests we ran above.  we'll produce an [object, method] callable for
+    // it.
+    
+    if (is_string($callback)) {
+      $callback = [$this, $callback];
     }
     
-    $this->addHookToCollection($hook, $callback, $priority, $arguments);
+    // $function is either add_action or add_filter.  luckily, they both have
+    // the same signature, so we can call them as follows.  in fact, the core
+    // add_action function simply calls add_filter, but we'll keep the things
+    // separate here just in case that changes.
     
-    // if $callback is not callable in its current form, then it must be a
-    // method of this object.  if it is callable, then we just pass it to
-    // add_action and call it a day.
-    
-    return !is_callable($callback)
-      ? add_action($hook, [$this, $callback], $priority, $arguments)
-      : add_action($hook, $callback, $priority, $arguments);
+    $function($hook, $callback, $priority, $arguments);
   }
   
   /**
@@ -315,51 +328,46 @@ abstract class AbstractHandler implements HandlerInterface
    * of arguments we're going to pass it is greater than or equal to the
    * number of its required parameters.
    *
-   * @param string|callable $callback
-   * @param int             $arguments
+   * @param string|Closure $callback
+   * @param int            $arguments
    *
-   * @return bool
+   * @return true
    * @throws HandlerException
    */
-  protected function isValidCallback(string|callable $callback, int $arguments): bool
+  protected function validateCallback(string|Closure $callback, int $arguments): true
   {
-    // if $callback is callable, we're fine, so we'll quit early before doing
-    // any more work in this case.
-    
-    if (is_callable($callback)) {
-      return true;
-    }
-    
     try {
       
-      // now, if we're here, then $callback is a string that doesn't reference a
-      // function already in scope (i.e. __return_false or other core functions).
-      // therefore, it must be a method of this class.  to check for that, we can
-      // use our reflection this object to ensure that (a) the method exists and
-      // (b) it's not private.
+      // if $callback is a string, then it must be a method name.  we'll get
+      // confirm that in getReflectionMethod below.  otherwise, it's a Closure
+      // we'll make a ReflectionFunction here so both "sides" of our ternary
+      // statement result in reflection objects that have a method that counts
+      // the number of its required parameters.  with it, we double-check that
+      // $arguments is not less than that count, or we won't be able to call it
+      // without a PHP fatal error.
       
-      $reflection = !($callback instanceof Closure)
+      $reflection = is_string($callback)
         ? $this->getReflectionMethod($callback)
         : new ReflectionFunction($callback);
       
-      // now that we've reflected either the $callback Closure or a method of
-      // this object, we need to confirm that $arguments is greater than or
-      // equal to the number of required parameters.  it's okay to exceed the
-      // requirement because we assume that means a dev wants to override a
-      // default value.
+      if ($arguments < $reflection->getNumberOfRequiredParameters()) {
+        throw new HandlerException("Callback requires more arguments than $arguments",
+          HandlerException::INVALID_CALLBACK);
+      }
       
-      return $arguments >= $reflection->getNumberOfRequiredParameters();
-    } catch (ReflectionException $e) {
+      return true;
+    } catch (ReflectionException $originalException) {
       
       // if we're here, the exception must have been thrown from within the
-      // ReflectionFunction constructor.  any other ReflectionException is
-      // caught and "converted" into our own HandlerException.  these are
-      // caught elsewhere.
+      // ReflectionFunction constructor.  other exceptions were already caught
+      // and "converted" into our own HandlerExceptions.  since a Closure isn't
+      // stringable, we'll just let folks know about the problem and hope they
+      // can track it down.
       
       throw new HandlerException(
-        'Invalid callback.',
+        'Invalid callback (Closure)',
         HandlerException::INVALID_CALLBACK,
-        $e
+        $originalException
       );
     }
   }
@@ -376,88 +384,24 @@ abstract class AbstractHandler implements HandlerInterface
    * @return ReflectionMethod
    * @throws HandlerException
    */
-  private function getReflectionMethod(string $callback): ReflectionMethod
+  protected function getReflectionMethod(string $callback): ReflectionMethod
   {
-    // to try and save a bit of time, just in case this callback was already
-    // reflected, we've stored previously instantiated objects in memory.  if
-    // it's not already there, then we'll create it within the if-block and
-    // return it thereafter.
-    
-    try {
-      if (!isset($this->reflectionMethods[$callback])) {
-        $this->reflectionMethods[$callback] = $this->handlerReflection->getMethod($callback);
-      }
+    return isset($this->reflectionMethods[$callback])
+      ? $this->reflectionMethods[$callback]
       
-      // now that we know our ReflectionMethod is found within our property,
-      // we'll see if it's private.  if it is, we throw a HandlerException
-      // which will be handled elsewhere regarding that fact.
+      // if $callback isn't an index of the reflectionMethods property then
+      // either the method doesn't exist or it's private.  either way, it's an
+      // invalid callback, so we'll throw an exception on this side of the
+      // ternary.
       
-      if ($this->reflectionMethods[$callback]->isPrivate()) {
-        throw new HandlerException(
-          'Invalid callback: ' . $callback . ' is private.',
-          HandlerException::INVALID_CALLBACK,
-        );
-      }
-      
-    } catch (ReflectionException $e) {
-      
-      // if we catch a ReflectionException, it will have been through from
-      // within the getMethod call above.  this indicates that $callback is not
-      // a method of our object, and we'll tell the calling scope about that
-      // fact by re-throwing one of our own exceptions here.
-      
-      throw new HandlerException(
-        'Invalid callback: unknown method, ' . $callback . '.',
-        HandlerException::INVALID_CALLBACK,
-        $e
+      : throw new HandlerException(
+        "Invalid callback (method): $callback",
+        HandlerException::INVALID_CALLBACK
       );
-    }
-    
-    return $this->reflectionMethods[$callback];
   }
   
   /**
-   * addHookToCollection
-   *
-   * Given data about a hook, produces one and add it to our collection.
-   *
-   * @param string          $hook
-   * @param string|callable $callback
-   * @param int             $priority
-   * @param int             $arguments
-   *
-   * @return void
-   * @throws HandlerException
-   */
-  private function addHookToCollection(string $hook, string|callable $callback, int $priority, int $arguments): void
-  {
-    try {
-      // to add a hook to our collection, we need the index it'll use therein
-      // and the actually HookInterface implementation that we store.  we make
-      // those and then pass them to our collection's set method.
-      
-      $hookIndex = $this->hookFactory->produceHookIndex($hook, $this, $callback, $priority);
-      $hookObject = $this->hookFactory->produceHook($hook, $this, $callback, $priority, $arguments);
-      $this->hookCollection[$hookIndex] = $hookObject;
-    } catch (HookException $exception) {
-      // to make things easier on the calling scope, we'll "merge" the two
-      // types of exceptions thrown by the hook collection here into a single
-      // type:  our HandlerException.
-      
-      throw new HandlerException(
-        $exception->getMessage(),
-        HandlerException::FAILURE_TO_HOOK,
-        $exception
-      );
-    }
-  }
-  
-  /**
-   * removeAction
-   *
-   * Removes a hooked method from WP core and the record of the hook from our
-   * collection.  Note:  closures cannot be removed at this time because they
-   * cannot be removed using WP's remove_action.
+   * Removes a hooked action from our collection and WP Core.
    *
    * @param string $hook
    * @param string $method
@@ -467,28 +411,38 @@ abstract class AbstractHandler implements HandlerInterface
    */
   protected function removeAction(string $hook, string $method, int $priority = 10): bool
   {
-    $this->removeHookFromCollection($hook, $method, $priority);
-    
-    return !is_callable($method)
-      ? remove_action($hook, [$this, $method], $priority)
-      : remove_action($hook, $method, $priority);
+    return $this->unregisterHook($hook, $method, $priority, 'remove_action');
   }
   
   /**
-   * removeHookFromCollection
-   *
-   * Given the information about a hook in our collection, removes it.
+   * Unregisters a hook and removes it from its WP Core attachment.
    *
    * @param string $hook
    * @param string $method
    * @param int    $priority
+   * @param string $function
    *
-   * @return void
+   * @return bool
    */
-  private function removeHookFromCollection(string $hook, string $method, int $priority): void
+  protected function unregisterHook(string $hook, string $method, int $priority, string $function): bool
   {
     $hookIndex = $this->hookFactory->produceHookIndex($hook, $this, $method, $priority);
-    unset($this->hookCollection[$hookIndex]);
+    if (isset($this->hookCollection[$hookIndex])) {
+      unset($this->hookCollection[$hookIndex]);
+      
+      // both remove_action and remove_filter return true or false based on
+      // whether or not they removed the action.  we'll simply pass that value
+      // back to the calling scope.
+      
+      return $function($hook, [$this, $method], $priority);
+    }
+    
+    // if the hook index was not a part of our collection, we're just going to
+    // return false.  hopefully the calling scope knows what to do with this.
+    // we could return null or throw a HandlerException, but since detaching
+    // hooks is (hopefully) rare, this is probably fine.
+    
+    return false;
   }
   
   /**
@@ -501,29 +455,12 @@ abstract class AbstractHandler implements HandlerInterface
    * @param int            $priority
    * @param int            $arguments
    *
-   * @return string
+   * @return void
    * @throws HandlerException
    */
-  protected function addFilter(string $hook,
-    string|Closure $callback,
-    int $priority = 10,
-    int $arguments = 1
-  ): string {
-    if (!$this->isValidCallback($callback, $arguments)) {
-      throw new HandlerException(
-        'Callback expects more arguments than ' . $arguments . '.',
-        HandlerException::INVALID_CALLBACK
-      );
-    }
-    
-    $this->addHookToCollection($hook, $callback, $priority, $arguments);
-    
-    // based on the type of $callback, we can handle the arguments to the WP
-    // add_filter function like we did in addAction above.
-    
-    return is_string($callback)
-      ? add_filter($hook, [$this, $callback], $priority, $arguments)
-      : add_filter($hook, $callback, $priority, $arguments);
+  protected function addFilter(string $hook, string|Closure $callback, int $priority = 10, int $arguments = 1): void
+  {
+    $this->registerHook($hook, $callback, $priority, $arguments, 'add_filter');
   }
   
   /**
@@ -541,7 +478,6 @@ abstract class AbstractHandler implements HandlerInterface
    */
   protected function removeFilter(string $hook, string $method, int $priority = 10): bool
   {
-    $this->removeHookFromCollection($hook, $method, $priority);
-    return remove_filter($hook, [$this, $method], $priority);
+    return $this->unregisterHook($hook, $method, $priority, 'remove_filter');
   }
 }

@@ -15,21 +15,44 @@ class SubmenuItem extends AbstractMenuItem
     'callback',
   ];
   
+  /**
+   * SubmenuItem constructor.
+   *
+   * See the following link for a list of some core parent slugs:
+   * @link https://developer.wordpress.org/reference/functions/add_submenu_page/#comment-1404
+   *
+   * @param HandlerInterface $handler
+   * @param string           $pageTitle
+   * @param string           $capability
+   * @param string           $method
+   * @param string           $parentSlug
+   * @param string           $menuTitle
+   * @param string           $menuSlug
+   * @param int              $position
+   */
   public function __construct(
     HandlerInterface $handler,
-    
-    // see https://developer.wordpress.org/reference/functions/add_submenu_page/#comment-1404
-    // for information about the core parent slugs.  of course, you can also
-    // use the menu slug for a custom menu item as needed.
-    
-    protected(set) string $parentSlug,
     string $pageTitle,
     string $capability,
     string $method,
+    string $parentSlug = '',
     string $menuTitle = '',
     string $menuSlug = '',
     int $position = 1,
   ) {
-    parent::__construct($handler, $pageTitle, $capability, $method, $menuTitle, $menuSlug, $position);
+    parent::__construct($handler, $pageTitle, $capability, $method,
+      $parentSlug, $menuTitle, $menuSlug, $position);
+  }
+  
+  /**
+   * Sets the parent slug property after construction.  Useful when using the
+   * AbstractThemeHandler's various methods to add submenu pages.
+   *
+   * @param string $parentSlug
+   *
+   * @return void
+   */
+  public function setParentSlug(string $parentSlug): void {
+    $this->parentSlug = $parentSlug;
   }
 }

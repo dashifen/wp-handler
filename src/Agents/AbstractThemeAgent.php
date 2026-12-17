@@ -65,6 +65,6 @@ abstract class AbstractThemeAgent extends AbstractThemeHandler implements AgentI
    */
   public function getStylesheetDir(): string
   {
-    return $this->handler->getStylesheetDir();
+    return $this->handler->stylesheetDir;
   }
 }

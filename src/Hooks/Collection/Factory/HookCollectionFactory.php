@@ -8,8 +8,6 @@ use Dashifen\WP\Handlers\Hooks\Collection\HookCollectionInterface;
 class HookCollectionFactory implements HookCollectionFactoryInterface
 {
   /**
-   * produceHookCollection
-   *
    * So that Handlers and Agents can have different collections, we use a
    * factory to produce them rather than passing a single collection around
    * between all of them.
@@ -20,5 +18,4 @@ class HookCollectionFactory implements HookCollectionFactoryInterface
   {
     return new HookCollection();
   }
-  
 }

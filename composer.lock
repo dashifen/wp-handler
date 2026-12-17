@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9d65822e2206761b81c2d2db7bfb56bd",
+    "content-hash": "fd7c0f40b1ce55f9e53e5294a521e2ff",
     "packages": [
         {
             "name": "dashifen/case-changing-trait",
@@ -50,21 +50,21 @@
         },
         {
             "name": "dashifen/collection",
-            "version": "3.0.0",
+            "version": "4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dashifen/collection.git",
-                "reference": "3b65c12609f03ff8a6be236f18b81b0c673c1738"
+                "reference": "fa07b44faeb472d3933e42f3d5da212868937e6c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dashifen/collection/zipball/3b65c12609f03ff8a6be236f18b81b0c673c1738",
-                "reference": "3b65c12609f03ff8a6be236f18b81b0c673c1738",
+                "url": "https://api.github.com/repos/dashifen/collection/zipball/fa07b44faeb472d3933e42f3d5da212868937e6c",
+                "reference": "fa07b44faeb472d3933e42f3d5da212868937e6c",
                 "shasum": ""
             },
             "require": {
-                "dashifen/exception": "^1.2",
-                "php": ">=8.2"
+                "dashifen/exception": "^2.0",
+                "php": ">=8.4"
             },
             "type": "project",
             "autoload": {
@@ -86,28 +86,28 @@
             "description": "An abstract object from which concrete collections can be built.",
             "support": {
                 "issues": "https://github.com/dashifen/collection/issues",
-                "source": "https://github.com/dashifen/collection/tree/3.0.0"
+                "source": "https://github.com/dashifen/collection/tree/4.0.0"
             },
-            "time": "2023-09-02T17:16:06+00:00",
-            "published-time": "2023-09-02T17:16:36+00:00"
+            "time": "2026-12-13T00:50:01+00:00",
+            "published-time": "2026-12-13T00:50:23+00:00"
         },
         {
             "name": "dashifen/data-transfer-object",
-            "version": "2.0.0",
+            "version": "2.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dashifen/data-transfer-object.git",
-                "reference": "0b9255cb0e4be9fb301f678e7efdf8c094d0c579"
+                "reference": "cef69e2352529da13d23456e1a62089973a1627a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dashifen/data-transfer-object/zipball/0b9255cb0e4be9fb301f678e7efdf8c094d0c579",
-                "reference": "0b9255cb0e4be9fb301f678e7efdf8c094d0c579",
+                "url": "https://api.github.com/repos/dashifen/data-transfer-object/zipball/cef69e2352529da13d23456e1a62089973a1627a",
+                "reference": "cef69e2352529da13d23456e1a62089973a1627a",
                 "shasum": ""
             },
             "require": {
                 "dashifen/debugging": "^1.0",
-                "dashifen/exception": "^1.2",
+                "dashifen/exception": "^2.0",
                 "php": ">=8.4"
             },
             "type": "library",
@@ -127,13 +127,13 @@
                     "role": "developer"
                 }
             ],
-            "description": "An object that exists to transfer data.",
+            "description": "An object that exists to store and transfer data.",
             "support": {
                 "issues": "https://github.com/dashifen/data-transfer-object/issues",
-                "source": "https://github.com/dashifen/data-transfer-object/tree/2.0.0"
+                "source": "https://github.com/dashifen/data-transfer-object/tree/2.0.1"
             },
-            "time": "2026-11-05T20:30:09+00:00",
-            "published-time": "2026-11-05T20:30:27+00:00"
+            "time": "2026-12-13T00:33:40+00:00",
+            "published-time": "2026-12-13T00:34:03+00:00"
         },
         {
             "name": "dashifen/debugging",
@@ -179,20 +179,20 @@
         },
         {
             "name": "dashifen/exception",
-            "version": "1.2.1",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dashifen/exception.git",
-                "reference": "b57568029d4a99a4c875d6f96220739ccda8eec1"
+                "reference": "f178eb27e09132bbd5d51b0ab980f08d7299ba71"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dashifen/exception/zipball/b57568029d4a99a4c875d6f96220739ccda8eec1",
-                "reference": "b57568029d4a99a4c875d6f96220739ccda8eec1",
+                "url": "https://api.github.com/repos/dashifen/exception/zipball/f178eb27e09132bbd5d51b0ab980f08d7299ba71",
+                "reference": "f178eb27e09132bbd5d51b0ab980f08d7299ba71",
                 "shasum": ""
             },
             "require": {
-                "php": ">=7.3"
+                "php": ">=8.5"
             },
             "type": "library",
             "autoload": {
@@ -215,28 +215,27 @@
             "description": "a base class for exceptions in Dashifen's other work",
             "support": {
                 "issues": "https://github.com/dashifen/exception/issues",
-                "source": "https://github.com/dashifen/exception/tree/1.2.1"
+                "source": "https://github.com/dashifen/exception/tree/2.0.0"
             },
-            "time": "2025-01-02T17:24:05+00:00",
-            "published-time": "2025-01-02T17:24:36+00:00"
+            "time": "2026-12-13T00:28:00+00:00",
+            "published-time": "2026-12-13T00:28:28+00:00"
         },
         {
             "name": "dashifen/transformer",
-            "version": "2.2.0",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dashifen/transformer.git",
-                "reference": "95202e9740b145c0fb94821115dd049c1a0a2c34"
+                "reference": "e979ac01974a29770609b277b5f2b0cba74f5796"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dashifen/transformer/zipball/95202e9740b145c0fb94821115dd049c1a0a2c34",
-                "reference": "95202e9740b145c0fb94821115dd049c1a0a2c34",
+                "url": "https://api.github.com/repos/dashifen/transformer/zipball/e979ac01974a29770609b277b5f2b0cba74f5796",
+                "reference": "e979ac01974a29770609b277b5f2b0cba74f5796",
                 "shasum": ""
             },
             "require": {
-                "dashifen/exception": "^1.2",
-                "php": ">=7.3"
+                "php": ">=8.4"
             },
             "type": "project",
             "autoload": {
@@ -258,32 +257,33 @@
             "description": "An interface and abstract class useful for the production of objects which transform data.",
             "support": {
                 "issues": "https://github.com/dashifen/transformer/issues",
-                "source": "https://github.com/dashifen/transformer/tree/2.2.0"
+                "source": "https://github.com/dashifen/transformer/tree/3.0.0"
             },
-            "time": "2020-03-11T14:56:21+00:00",
-            "published-time": "2020-03-11T14:57:04+00:00"
+            "time": "2026-12-13T01:31:15+00:00",
+            "published-time": "2026-12-13T01:31:39+00:00"
         },
         {
             "name": "dashifen/wp-debugging",
-            "version": "1.0.2",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dashifen/wp-debugging.git",
-                "reference": "d4cc5c6d1736a8ac909c60cf866b564d0779e9bf"
+                "reference": "e24d580e26394f06d356bd4933c9d02e81386a85"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dashifen/wp-debugging/zipball/d4cc5c6d1736a8ac909c60cf866b564d0779e9bf",
-                "reference": "d4cc5c6d1736a8ac909c60cf866b564d0779e9bf",
+                "url": "https://api.github.com/repos/dashifen/wp-debugging/zipball/e24d580e26394f06d356bd4933c9d02e81386a85",
+                "reference": "e24d580e26394f06d356bd4933c9d02e81386a85",
                 "shasum": ""
             },
             "require": {
-                "dashifen/debugging": "^1.0"
+                "dashifen/debugging": "^1.0",
+                "php": ">=8.2"
             },
             "type": "library",
             "autoload": {
                 "psr-4": {
-                    "Dashifen\\WPDebugging\\": "src"
+                    "Dashifen\\WP\\Debugging\\": "src"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -300,10 +300,10 @@
             "description": "A PHP trait that can be used by other objects for on-screen debugging within a WordPress environment.",
             "support": {
                 "issues": "https://github.com/dashifen/wp-debugging/issues",
-                "source": "https://github.com/dashifen/wp-debugging/tree/1.0.2"
+                "source": "https://github.com/dashifen/wp-debugging/tree/1.1.0"
             },
-            "time": "2023-09-19T18:25:25+00:00",
-            "published-time": "2023-09-19T18:25:37+00:00"
+            "time": "2026-12-13T01:36:18+00:00",
+            "published-time": "2026-12-13T01:36:35+00:00"
         }
     ],
     "packages-dev": [],
