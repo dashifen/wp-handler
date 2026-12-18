@@ -46,13 +46,17 @@ class SubmenuItem extends AbstractMenuItem
   
   /**
    * Sets the parent slug property after construction.  Useful when using the
-   * AbstractThemeHandler's various methods to add submenu pages.
+   * AbstractThemeHandler's various methods to add submenu pages.  We return
+   * this object to facilitate patterns like this:
+   *
+   *   $this->addSubmenuPage($item->setParentSlug('index.php'));
    *
    * @param string $parentSlug
    *
-   * @return void
+   * @return self
    */
-  public function setParentSlug(string $parentSlug): void {
+  public function setParentSlug(string $parentSlug): self {
     $this->parentSlug = $parentSlug;
+    return $this;
   }
 }
