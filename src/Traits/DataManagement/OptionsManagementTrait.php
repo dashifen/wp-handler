@@ -1,9 +1,9 @@
 <?php
 
-namespace Dashifen\WPHandler\Traits\DataManagement;
+namespace Dashifen\WP\Handlers\Traits\DataManagement;
 
 use Dashifen\Transformer\TransformerException;
-use Dashifen\WPHandler\Handlers\HandlerException;
+use Dashifen\WP\Handlers\Handlers\HandlerException;
 use Dashifen\Transformer\StorageTransformer\StorageTransformerInterface;
 
 /**
@@ -15,7 +15,7 @@ use Dashifen\Transformer\StorageTransformer\StorageTransformerInterface;
  *
  * @property StorageTransformerInterface $transformer
  *
- * @package Dashifen\WPHandler\Traits
+ * @package Dashifen\WP\Handlers\Traits
  */
 trait OptionsManagementTrait
 {
@@ -24,8 +24,6 @@ trait OptionsManagementTrait
   private ?string $optionSnapshotName = null;
   
   /**
-   * getOption
-   *
    * Does a little extra work before retrieving our option value from the
    * database.  If this handler has a transformer, we'll use it to transform
    * the retrieved value.
@@ -38,7 +36,7 @@ trait OptionsManagementTrait
    * @throws HandlerException
    * @throws TransformerException
    */
-  public function getOption(string $option, $default = '', bool $transform = true)
+  public function getOption(string $option, mixed $default = '', bool $transform = true): mixed
   {
     if ($this->isOptionCached($option)) {
       return $this->getCachedOption($option);
@@ -97,7 +95,7 @@ trait OptionsManagementTrait
    *
    * @return mixed
    */
-  protected function getCachedOption(string $option)
+  protected function getCachedOption(string $option): mixed
   {
     return $this->optionsCache[$option] ?? null;
   }
@@ -121,7 +119,7 @@ trait OptionsManagementTrait
     // way as post meta, but this allows us to mark an option with a leading
     // prefix if we need to for some reason.
   
-    return substr($option, 0, 1) === '_'
+    return str_starts_with($option, '_')
       ? '_' . $this->getOptionNamePrefix() . substr($option, 1)
       : $this->getOptionNamePrefix() . $option;
   }
@@ -206,7 +204,7 @@ trait OptionsManagementTrait
    *
    * @return mixed
    */
-  protected function retrieveOption(string $option, $default = '')
+  protected function retrieveOption(string $option, mixed $default = ''): mixed
   {
     return get_option($option, $default);
   }
@@ -238,7 +236,7 @@ trait OptionsManagementTrait
    *
    * @return void
    */
-  protected function maybeCacheOption(string $option, $value): void
+  protected function maybeCacheOption(string $option, mixed $value): void
   {
     if ($this->useOptionsCache) {
       $this->optionsCache[$option] = $value;
@@ -343,7 +341,7 @@ trait OptionsManagementTrait
       return $this->optionSnapshotName;
     }
     
-    // to try and make a automatic and repeatably generated option name,
+    // to try and make an automatic and repeatably generated option name,
     // we'll create the sha1 hash of our option names and add our prefix so
     // that a human will be able to see and recognize the hash as being
     // linked to the rest of this handler's data.  a programmer can always
@@ -374,11 +372,11 @@ trait OptionsManagementTrait
    * @throws HandlerException
    * @throws TransformerException
    */
-  public function updateOption(string $option, $value, bool $transform = true): bool
+  public function updateOption(string $option, mixed $value, bool $transform = true): bool
   {
     // since we transform our $value before we cram it in the database,
     // it's easier for us to (maybe) add it to our cache first.  that way,
-    // we have the value the visitor sent us in memory and we don't have to
+    // we have the value the visitor sent us in memory, and we don't have to
     // remember to transform it before using it elsewhere.
     
     $this->maybeCacheOption($option, $value);
@@ -410,7 +408,7 @@ trait OptionsManagementTrait
    *
    * @return bool
    */
-  protected function storeOption(string $option, $value): bool
+  protected function storeOption(string $option, mixed $value): bool
   {
     return update_option($option, $value);
   }
@@ -450,8 +448,8 @@ trait OptionsManagementTrait
   /**
    * updateOptionsSnapshot
    *
-   * To reduce the number of database calls, this method saves all of this
-   * handlers options in a single database entry.
+   * To reduce the number of database calls, this method saves all of the
+   * handler's options in a single database entry.
    *
    * @param array $values
    * @param bool  $transform
@@ -506,7 +504,7 @@ trait OptionsManagementTrait
    * @throws HandlerException
    * @throws TransformerException
    */
-  public function optionValueMatches(string $option, $value, bool $transform = true): bool
+  public function optionValueMatches(string $option, mixed $value, bool $transform = true): bool
   {
     // we don't want our handler to transform the value of $field as it
     // comes out of the database.  doing so would likely mean that it would

@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WPHandler\Traits\DataManagement;
+namespace Dashifen\WP\Handlers\Traits\DataManagement;
 
 use Exception;
 use ReflectionClassConstant;
@@ -51,7 +51,7 @@ trait ActionAndNonceTrait
   /**
    * getAction
    *
-   * Returns a string naming the action an on screen form is used to perform.
+   * Returns a string naming the action an on-screen form is used to perform.
    * Typically, this is then used to link a form's submission to a method of
    * the object using this trait to process a visitor's work.
    *
@@ -64,12 +64,12 @@ trait ActionAndNonceTrait
     try {
       
       // dash typically adds a class constant named SLUG to their objects
-      // which is used for all sorts of things.  one thing we an use it for
+      // which is used for all sorts of things.  one thing we can use it for
       // is a prefix for our actions if it exists.
       
       $slugConstant = new ReflectionClassConstant($this, 'SLUG');
       $prefix = $slugConstant->getValue();
-    } catch (Exception $e) {
+    } catch (Exception) {
       
       // if the constant doesn't exist, we'll use a kebab case version of
       // our class name or that class's handler (if it exists).  then, we see
@@ -142,7 +142,7 @@ trait ActionAndNonceTrait
       
       // the default title and message can be found in the core
       // wp-admin/options.php file.  we add our own filters to make it possible
-      // to contextualize either or both of them and then we call wp_die.  the
+      // to contextualize either or both of them, and then we call wp_die.  the
       // core process also dies, so we'll just follow their lead.
       
       $title = apply_filters('wp-handler-invalid-action-title', 'You need a higher level of permission.');

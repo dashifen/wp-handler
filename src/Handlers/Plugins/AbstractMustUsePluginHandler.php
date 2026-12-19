@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WPHandler\Handlers\Plugins;
+namespace Dashifen\WP\Handlers\Handlers\Plugins;
 
 abstract class AbstractMustUsePluginHandler extends AbstractPluginHandler
 {

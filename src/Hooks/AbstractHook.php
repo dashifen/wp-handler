@@ -1,68 +1,28 @@
 <?php
 
-namespace Dashifen\WPHandler\Hooks;
+namespace Dashifen\WP\Handlers\Hooks;
 
-use Dashifen\Repository\Repository;
-use Dashifen\Repository\RepositoryException;
+use Dashifen\DTO\DataTransferTrait;
 
-/**
- * Class AbstractHook
- *
- * @property-read string $hook
- * @property-read int    $priority
- * @property-read int    $argumentCount
- *
- * @package Dashifen\WPHandler\Hooks
- */
-abstract class AbstractHook extends Repository implements HookInterface
+abstract class AbstractHook implements HookInterface
 {
-  protected string $hook;
-  protected int $priority = 10;
-  protected int $argumentCount = 1;
+  use DataTransferTrait;
   
-  /**
-   * convertException
-   *
-   * So calling scopes don't need to know about the RepositoryException because
-   * of this object, we convert those into HookExceptions with this method.
-   *
-   * @param RepositoryException $exception
-   * @param int                 $code
-   *
-   * @return HookException
-   */
-  protected function convertException(RepositoryException $exception, int $code): HookException
-  {
-    return new HookException($exception->getMessage(), $code, $exception);
-  }
-  
-  /**
-   * @param string $hook
-   */
-  protected function setHook(string $hook): void
-  {
-    $this->hook = $hook;
-  }
-  
-  /**
-   * @param int $priority
-   */
-  protected function setPriority(int $priority = 10): void
-  {
-    $this->priority = $priority;
-  }
-  
-  /**
-   * @param int $argumentCount
-   *
-   * @throws HookException
-   */
-  protected function setArgumentCount(int $argumentCount = 1): void
-  {
-    if ($argumentCount < 0) {
-      throw new HookException("Invalid argument count: $argumentCount.", HookException::INVALID_ARGUMENT_COUNT);
-    }
+  public function __construct(
+    readonly public string $hook,
     
-    $this->argumentCount = $argumentCount;
-  }
+    // note: WordPress core technically allows negative priorities, so we
+    // don't prevent those here.  back in 2014, modifying this behavior was
+    // considered, see https://core.trac.wordpress.org/ticket/30862, but it
+    // like the dude, abides.
+    
+    readonly public int $priority = 10,
+    
+    // PHP functions, on the other hand, can't have a negative argument count.
+    // so, we'll make sure that the argument count has to be zero or $value,
+    // whichever is higher.  note, this is protected(set) instead of readonly
+    // public because readonly properties cannot have a set hook.
+    
+    protected(set) int $argumentCount = 1 { set => max($value, 0); },
+  ) {}
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WPHandler\Traits\DataManagement;
+namespace Dashifen\WP\Handlers\Traits\DataManagement;
 
 /**
  * Trait OptionsManagementTrait
@@ -9,7 +9,7 @@ namespace Dashifen\WPHandler\Traits\DataManagement;
  * as a mechanism for storing option values in memory rather than frequently
  * selecting them from the database.
  *
- * @package Dashifen\WPHandler\Traits
+ * @package Dashifen\WP\Handlers\Traits
  */
 trait NetworkOptionsManagementTrait
 {
@@ -26,7 +26,7 @@ trait NetworkOptionsManagementTrait
    *
    * @return mixed
    */
-  protected function retrieveOption(string $option, $default = '')
+  protected function retrieveOption(string $option, mixed $default = ''): mixed
   {
     return get_site_option($option, $default);
   }
@@ -42,7 +42,7 @@ trait NetworkOptionsManagementTrait
    *
    * @return bool
    */
-  protected function storeOption(string $option, $value): bool
+  protected function storeOption(string $option, mixed $value): bool
   {
     return update_site_option($option, $value);
   }

@@ -1,9 +1,9 @@
 <?php
 
-namespace Dashifen\WPHandler\Traits\DataManagement;
+namespace Dashifen\WP\Handlers\Traits\DataManagement;
 
 use Dashifen\Transformer\TransformerException;
-use Dashifen\WPHandler\Handlers\HandlerException;
+use Dashifen\WP\Handlers\Handlers\HandlerException;
 use Dashifen\Transformer\StorageTransformer\StorageTransformerInterface;
 
 /**
@@ -16,7 +16,7 @@ use Dashifen\Transformer\StorageTransformer\StorageTransformerInterface;
  *
  * @property StorageTransformerInterface $transformer
  *
- * @package Dashifen\WPHandler\Traits
+ * @package Dashifen\WP\Handlers\Traits
  */
 trait PostMetaManagementTrait
 {
@@ -41,7 +41,7 @@ trait PostMetaManagementTrait
    * @throws HandlerException
    * @throws TransformerException
    */
-  public function getPostMeta(int $postId, string $postMeta, $default = '', bool $single = true, bool $transform = true)
+  public function getPostMeta(int $postId, string $postMeta, mixed $default = '', bool $single = true, bool $transform = true): mixed
   {
     if ($this->isPostMetaCached($postId, $postMeta)) {
       return $this->getCachedPostMeta($postId, $postMeta);
@@ -103,7 +103,7 @@ trait PostMetaManagementTrait
    *
    * @return mixed
    */
-  protected function getCachedPostMeta(int $postId, string $postMeta)
+  protected function getCachedPostMeta(int $postId, string $postMeta): mixed
   {
     return $this->postMetaCache[$postId][$postMeta] ?? null;
   }
@@ -238,7 +238,7 @@ trait PostMetaManagementTrait
     // prefix it.  otherwise, we can just prefix the meta name without any
     // additional rigamarole.
     
-    return substr($postMeta, 0, 1) === '_'
+    return str_starts_with($postMeta, '_')
       ? '_' . $this->getPostMetaNamePrefix() . substr($postMeta, 1)
       : $this->getPostMetaNamePrefix() . $postMeta;
   }
@@ -256,7 +256,7 @@ trait PostMetaManagementTrait
    *
    * @return mixed
    */
-  protected function retrievePostMeta(int $postId, string $postMeta, $default = '', bool $single = true)
+  protected function retrievePostMeta(int $postId, string $postMeta, mixed $default = '', bool $single = true): mixed
   {
     $meta = get_post_meta($postId, $postMeta, $single);
     
@@ -300,7 +300,7 @@ trait PostMetaManagementTrait
    *
    * @return void
    */
-  protected function maybeCachePostMeta(int $postId, string $postMeta, $value, bool $single = true): void
+  protected function maybeCachePostMeta(int $postId, string $postMeta, mixed $value, bool $single = true): void
   {
     if ($this->usePostMetaCache) {
       if ($single) {
@@ -422,7 +422,7 @@ trait PostMetaManagementTrait
    * @throws HandlerException
    * @throws TransformerException
    */
-  public function updatePostMeta(int $postId, string $postMeta, $value, $prevValue = '', bool $transform = true): bool
+  public function updatePostMeta(int $postId, string $postMeta, mixed $value, mixed $prevValue = '', bool $transform = true): bool
   {
     // since we transform our $value before we cram it in the database,
     // it's easier for us to (maybe) add it to our cache first.  that way,
@@ -467,7 +467,7 @@ trait PostMetaManagementTrait
    *
    * @return bool
    */
-  protected function storePostMeta(int $postId, string $postMeta, $value, $prevValue = ''): bool
+  protected function storePostMeta(int $postId, string $postMeta, mixed $value, mixed $prevValue = ''): bool
   {
     return update_post_meta($postId, $postMeta, $value, $prevValue);
   }
@@ -563,7 +563,7 @@ trait PostMetaManagementTrait
    * @throws HandlerException
    * @throws TransformerException
    */
-  public function postMetaValueMatches(string $postMeta, $value, bool $transform = true): bool
+  public function postMetaValueMatches(string $postMeta, mixed $value, bool $transform = true): bool
   {
     // we don't want our handler to transform the value of $field as it
     // comes out of the database.  doing so would likely mean that it would
@@ -587,7 +587,7 @@ trait PostMetaManagementTrait
    * @return bool|null
    * @throws HandlerException
    */
-  public function deletePostMeta(int $postId, string $postMeta, $postMetaValue = ''): ?bool
+  public function deletePostMeta(int $postId, string $postMeta, mixed $postMetaValue = ''): ?bool
   {
     if ($this->isPostMetaValid($postMeta, defined('WP_DEBUG') && WP_DEBUG)) {
       
@@ -619,7 +619,7 @@ trait PostMetaManagementTrait
    *
    * @return void
    */
-  protected function maybeDeleteCachedPostMeta(int $postId, string $postMeta, $postMetaValue = ''): void
+  protected function maybeDeleteCachedPostMeta(int $postId, string $postMeta, mixed $postMetaValue = ''): void
   {
     if ($this->isPostMetaCached($postId, $postMeta)) {
       if (empty($postMetaValue)) {
@@ -663,7 +663,7 @@ trait PostMetaManagementTrait
    *
    * @return bool
    */
-  protected function removePostMeta(int $postId, string $postMeta, $postMetaValue = ''): bool
+  protected function removePostMeta(int $postId, string $postMeta, mixed $postMetaValue = ''): bool
   {
     return delete_post_meta($postId, $postMeta, $postMetaValue);
   }
@@ -683,10 +683,10 @@ trait PostMetaManagementTrait
    * @return bool
    * @throws HandlerException
    */
-  public function addPostMeta(int $postId, string $postMeta, $postMetaValue = '', bool $unique = false): bool
+  public function addPostMeta(int $postId, string $postMeta, mixed $postMetaValue = '', bool $unique = false): bool
   {
     $success = false;
-
+    
     // as long as the specified post meta is one that we're willing to work
     // with, we'll create a record for it in the database and maybe add it to
     // the cache.

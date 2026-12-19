@@ -1,56 +1,25 @@
 <?php
 
-namespace Dashifen\WPHandler\Handlers\Themes;
+namespace Dashifen\WP\Handlers\Handlers\Themes;
 
-use Dashifen\WPHandler\Handlers\HandlerInterface;
-use Dashifen\WPHandler\Repositories\MenuItems\MenuItem;
-use Dashifen\WPHandler\Repositories\MenuItems\SubmenuItem;
+use Dashifen\WP\Handlers\Handlers\HandlerInterface;
+use Dashifen\WP\Handlers\DataObjects\MenuItems\MenuItem;
+use Dashifen\WP\Handlers\DataObjects\MenuItems\SubmenuItem;
 
-/**
- * Interface HandlerInterface
- *
- * @package Dashifen\WPHandler\Handlers\Themes
- */
 interface ThemeHandlerInterface extends HandlerInterface
 {
   /**
-   * getUrl
-   *
-   * Returns the URL that corresponds to the folder in which this Handler
-   * is located.
-   *
-   * @return string
-   */
-  public function getStylesheetUrl(): string;
-  
-  /**
-   * getDir
-   *
-   * Returns the filesystem path to the folder in which this Handler
-   * is located.
-   *
-   * @return string
-   */
-  public function getStylesheetDir(): string;
-  
-  /**
-   * getThemeData
-   *
-   * Returns information about this theme as per the information retrievable
-   * by the wp_get_theme stuff.
+   * Returns information about this theme using wp_get_theme.
    *
    * @param string $datum
    * @param string $default
    *
-   * @return string
+   * @return string|array|false
    */
-  public function getThemeData(string $datum, string $default = ''): string;
+  public function getThemeData(string $datum, string $default = ''): string|array|false;
   
   /**
-   * addMenuPage
-   *
-   * A wrapper for the WordPress core function of similar name that registers
-   * the callback function as a Hook.
+   * Adds a top-level Dashboard menu item.
    *
    * @param MenuItem $menuItem
    *
@@ -59,30 +28,7 @@ interface ThemeHandlerInterface extends HandlerInterface
   public function addMenuPage(MenuItem $menuItem): string;
   
   /**
-   * wpAddMenuPage
-   *
-   * This function calls the prior one by constructing a MenuItem object
-   * first and then calling the other one.  The purpose of this is to provide
-   * a method with the same arguments as the core add_menu_page() function for
-   * those that don't want to manage their own MenuItem objects.
-   *
-   * @param string   $pageTitle
-   * @param string   $menuTitle
-   * @param string   $capability
-   * @param string   $menuSlug
-   * @param string   $method
-   * @param string   $iconUrl
-   * @param int|null $position
-   *
-   * @return mixed
-   */
-  public function wpAddMenuPage(string $pageTitle, string $menuTitle, string $capability, string $menuSlug, string $method, string $iconUrl = "", ?int $position = null);
-  
-  /**
-   * addSubmenuPage
-   *
-   * A wrapper for the WordPress core function of similar name that registers
-   * the callback function as a Hook.
+   * Adds a submenu item to a Dashboard menu.
    *
    * @param SubmenuItem $submenuItem
    *
@@ -91,28 +37,7 @@ interface ThemeHandlerInterface extends HandlerInterface
   public function addSubmenuPage(SubmenuItem $submenuItem): string;
   
   /**
-   * wpAddSubmenuPage
-   *
-   * Like the wpAddMenuPage, this method provides the means to add a submenu
-   * item with arguments that match the WordPress world for those who don't
-   * want to manage their own SubmenuItem objects.
-   *
-   * @param string $parentSlug
-   * @param string $pageTitle
-   * @param string $menuTitle
-   * @param string $capability
-   * @param string $menuSlug
-   * @param string $method
-   *
-   * @return string
-   */
-  public function wpAddSubmenuPage(string $parentSlug, string $pageTitle, string $menuTitle, string $capability, string $menuSlug, string $method): string;
-  
-  /**
-   * addDashboardPage
-   *
-   * A wrapper for the WordPress core function of similar name that registers
-   * the callback function as a Hook.
+   * Adds a submenu item to the core Dashboard menu.
    *
    * @param SubmenuItem $submenuItem
    *
@@ -121,10 +46,7 @@ interface ThemeHandlerInterface extends HandlerInterface
   public function addDashboardPage(SubmenuItem $submenuItem): string;
   
   /**
-   * addPostsPage
-   *
-   * A wrapper for the WordPress core function of similar name that registers
-   * the callback function as a Hook.
+   * Adds a submenu item to the core Posts menu.
    *
    * @param SubmenuItem $submenuItem
    *
@@ -133,10 +55,7 @@ interface ThemeHandlerInterface extends HandlerInterface
   public function addPostsPage(SubmenuItem $submenuItem): string;
   
   /**
-   * addMediaPage
-   *
-   * A wrapper for the WordPress core function of similar name that registers
-   * the callback function as a Hook.
+   * Adds a submenu item to the core Media Library menu.
    *
    * @param SubmenuItem $submenuItem
    *
@@ -145,10 +64,7 @@ interface ThemeHandlerInterface extends HandlerInterface
   public function addMediaPage(SubmenuItem $submenuItem): string;
   
   /**
-   * addCommentsPage
-   *
-   * A wrapper for the WordPress core function of similar name that registers
-   * the callback function as a Hook.
+   * Adds a submenu item to the core Comments menu.
    *
    * @param SubmenuItem $submenuItem
    *
@@ -157,10 +73,9 @@ interface ThemeHandlerInterface extends HandlerInterface
   public function addCommentsPage(SubmenuItem $submenuItem): string;
   
   /**
-   * addThemePage
-   *
-   * A wrapper for the WordPress core function of similar name that registers
-   * the callback function as a Hook.
+   * Adds a submenu item to the core Appearance menu.  This matches core's
+   * name for this behavior; the following method matches the on-screen name of
+   * the menu item.
    *
    * @param SubmenuItem $submenuItem
    *
@@ -169,10 +84,9 @@ interface ThemeHandlerInterface extends HandlerInterface
   public function addThemePage(SubmenuItem $submenuItem): string;
   
   /**
-   * addAppearancePage
-   *
-   * A wrapper for the addThemePage function because the name of the WP
-   * Dashboard menu item is "appearance" and not "theme."
+   * Adds a submenu item to the core Appearance menu.  This matches the
+   * on-screen name of the menu item; the prior method matches core's name for
+   * this behavior.
    *
    * @param SubmenuItem $submenuItem
    *
@@ -181,10 +95,7 @@ interface ThemeHandlerInterface extends HandlerInterface
   public function addAppearancePage(SubmenuItem $submenuItem): string;
   
   /**
-   * addPluginsPage
-   *
-   * A wrapper for the WordPress core function of similar name that registers
-   * the callback function as a Hook.
+   * Adds a submenu item to the core Plugins menu.
    *
    * @param SubmenuItem $submenuItem
    *
@@ -193,10 +104,7 @@ interface ThemeHandlerInterface extends HandlerInterface
   public function addPluginsPage(SubmenuItem $submenuItem): string;
   
   /**
-   * addUsersPage
-   *
-   * A wrapper for the WordPress core function of similar name that registers
-   * the callback function as a Hook.
+   * Adds a submenu item to the core Users menu.
    *
    * @param SubmenuItem $submenuItem
    *
@@ -205,10 +113,9 @@ interface ThemeHandlerInterface extends HandlerInterface
   public function addUsersPage(SubmenuItem $submenuItem): string;
   
   /**
-   * addManagementPage
-   *
-   * A wrapper for the WordPress core function of similar name that registers
-   * the callback function as a Hook.
+   * Adds a submenu item to the core Tools menu.  This method matches core's
+   * name for this behavior; the next method matches the on-screen name of the
+   * menu item.
    *
    * @param SubmenuItem $submenuItem
    *
@@ -217,11 +124,9 @@ interface ThemeHandlerInterface extends HandlerInterface
   public function addManagementPage(SubmenuItem $submenuItem): string;
   
   /**
-   * addToolsPage
-   *
-   * A wrapper for the addManagementPage method because this one includes the
-   * name of the menu item in the Dashboard to which this submenu item would be
-   * added.
+   * Adds a submenu item to the core Tools menu.  This method matches the
+   * on-screen name of the menu; the prior one matches core's name for this
+   * behavior.
    *
    * @param SubmenuItem $submenuItem
    *
@@ -230,10 +135,9 @@ interface ThemeHandlerInterface extends HandlerInterface
   public function addToolsPage(SubmenuItem $submenuItem): string;
   
   /**
-   * addOptionsPage
-   *
-   * A wrapper for the WordPress core function of similar name that registers
-   * the callback function as a Hook.
+   * Adds a submenu item to the core Settings menu.  This method matches core's
+   * name for this behavior; the next one matches the on-screen name of the
+   * menu item.
    *
    * @param SubmenuItem $submenuItem
    *
@@ -242,11 +146,9 @@ interface ThemeHandlerInterface extends HandlerInterface
   public function addOptionsPage(SubmenuItem $submenuItem): string;
   
   /**
-   * addSettingsPage
-   *
-   * A wrapper for the addOptionsPage method because this one includes the
-   * name of the menu item in the Dashboard to which this submenu item would be
-   * added.
+   * Adds a submenu item to the core Settings menu.  This method matches the
+   * on-screen name of the menu; the prior one matches core's name for this
+   * behavior.
    *
    * @param SubmenuItem $submenuItem
    *
@@ -255,10 +157,8 @@ interface ThemeHandlerInterface extends HandlerInterface
   public function addSettingsPage(SubmenuItem $submenuItem): string;
   
   /**
-   * addPostTypePage
-   *
-   * A convenience function that allows for easier registration of submenu
-   * pages within the menu for a custom post type.
+   * Adds a submenu item to the menu for the specified post type, both core
+   * and custom.
    *
    * @param string      $postType
    * @param SubmenuItem $submenuItem
@@ -268,14 +168,29 @@ interface ThemeHandlerInterface extends HandlerInterface
   public function addPostTypePage(string $postType, SubmenuItem $submenuItem): string;
   
   /**
-   * addPagesPage
-   *
-   * A wrapper for the addPostTypePage that specifically adds a submenu item
-   * to the Pages menu since that's a standard CPT within WordPress.
+   * Adds a submenu item to the core Pages menu.
    *
    * @param SubmenuItem $submenuItem
    *
    * @return string
    */
   public function addPagesPage(SubmenuItem $submenuItem): string;
+  
+  /**
+   * Adds a submenu item to the core Network Admin sites menu.
+   *
+   * @param SubmenuItem $submenuItem
+   *
+   * @return string
+   */
+  public function addNetworkSitesPage(SubmenuItem $submenuItem): string;
+  
+  /**
+   * Adds a submenu item to the core Network Admin settings menu.
+   *
+   * @param SubmenuItem $submenuItem
+   *
+   * @return string
+   */
+  public function addNetworkSettingsPage(SubmenuItem $submenuItem): string;
 }
