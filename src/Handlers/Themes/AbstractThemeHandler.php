@@ -59,18 +59,17 @@ abstract class AbstractThemeHandler extends AbstractHandler implements ThemeHand
    * Returns information about this theme using wp_get_theme.
    *
    * @param string $datum
-   * @param string $default
+   * @param mixed  $default
    *
-   * @return string|array|false
+   * @return mixed
    */
-  public function getThemeData(string $datum, string $default = ''): string|array|false
+  public function getThemeData(string $datum, mixed $default = ''): mixed
   {
     // the purpose of this method is to allow the calling scope to use either
     // capitalized or lower-case $datum strings.  core wants capitalized ones,
     // but frankly, Dash thinks that's weird.  this method also allows for a
-    // default value which could be useful in some circumstances.  the WP_Theme
-    // get method returns false if it couldn't find $datum; that's when we use
-    // $default.
+    // default value which could be useful when the WPTheme::get value would
+    // have returned false.
     
     $value = $this->themeData->get(ucfirst($datum));
     return $value === false ? $default : $value;
@@ -162,7 +161,7 @@ abstract class AbstractThemeHandler extends AbstractHandler implements ThemeHand
     // the stylesheets url or dir as appropriate.  we also make sure that these
     // end in a slash.
     
-    $url = trailingslashit(empty($url) ? $this->getStylesheetUrl() : $url);
+    $url = trailingslashit(empty($url) ? $this->stylesheetUrl : $url);
     $dir = trailingslashit(empty($dir) ? $this->stylesheetDir : $dir);
     
     // the final argument for our $function is either a Boolean or a string
@@ -261,14 +260,16 @@ abstract class AbstractThemeHandler extends AbstractHandler implements ThemeHand
     
     return $this->enqueue($file, $dependencies, $finalArg,
       get_template_directory_uri(), get_template_directory(), $register);
-  }/**
- * Adds a top-level Dashboard menu item.
- *
- * @param MenuItem $menuItem
- *
- * @return string
- * @throws HandlerException
- */
+  }
+  
+  /**
+   * Adds a top-level Dashboard menu item.
+   *
+   * @param MenuItem $menuItem
+   *
+   * @return string
+   * @throws HandlerException
+   */
   final public function addMenuPage(MenuItem $menuItem): string
   {
     // given a MenuItem, this attaches it to WP Code.  we have to call the

@@ -12,11 +12,11 @@ interface ThemeHandlerInterface extends HandlerInterface
    * Returns information about this theme using wp_get_theme.
    *
    * @param string $datum
-   * @param string $default
+   * @param mixed $default
    *
-   * @return string|array|false
+   * @return mixed
    */
-  public function getThemeData(string $datum, string $default = ''): string|array|false;
+  public function getThemeData(string $datum, mixed $default = ''): mixed;
   
   /**
    * Adds a top-level Dashboard menu item.
