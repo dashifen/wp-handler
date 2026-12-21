@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WPHandler\Hooks\Collection;
+namespace Dashifen\WP\Handlers\Hooks\Collection;
 
 use Dashifen\Collection\CollectionInterface;
 

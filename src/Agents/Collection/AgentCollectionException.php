@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WPHandler\Agents\Collection;
+namespace Dashifen\WP\Handlers\Agents\Collection;
 
 use Dashifen\Exception\Exception;
 

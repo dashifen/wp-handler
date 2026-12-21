@@ -1,69 +1,37 @@
 <?php
 
-namespace Dashifen\WPHandler\Handlers\Plugins;
+namespace Dashifen\WP\Handlers\Handlers\Plugins;
 
-use Dashifen\WPHandler\Repositories\MenuItems\MenuItem;
-use Dashifen\WPHandler\Repositories\MenuItems\SubmenuItem;
-use Dashifen\WPHandler\Handlers\Themes\ThemeHandlerInterface;
+use Dashifen\WP\Handlers\Handlers\Themes\ThemeHandlerInterface;
 
 /**
- * Interface PluginHandlerInterface
+ * PluginHandlerInterface
  *
- * Notice that this interface extends the ThemeHandlerInterface, not the
- * more general HandlerInterface.  That's because plugins might still need
- * to know about the location of the Theme's stylesheet and we extend the
+ * Notice that this interface extends the ThemeHandlerInterface, not the more
+ * general HandlerInterface.  That's because plugins might still need to know
+ * about the location of the Theme's stylesheet, and we want the
  * AbstractThemeHandler's enqueue() method as well.
- *
- * @package Dashifen\WPHandler\Handlers\Plugins
  */
 interface PluginHandlerInterface extends ThemeHandlerInterface
 {
   /**
-   * getPluginFilename
-   *
-   * Returns the WP-style plugin filename which is <dir>/<file> for the file
-   * in which the WP plugin header is located.
+   * Returns the WP-style `dir/file` plugin name.
    *
    * @param bool $withoutDir
    *
    * @return string
    */
-  public function getPluginFilename(bool $withoutDir = false): string;
+  public function getPluginName(bool $withoutDir = false): string;
   
   /**
-   * getPluginFilenameWithoutDirectory
-   *
-   * A convenience method that calls getPluginFilename and passes it a true
-   * flag.  This helps make code utilizing this object a little more self-
-   * explanatory.
+   * Returns the plugin's filename.
    *
    * @return string
    */
-  public function getPluginFilenameWithoutDirectory(): string;
+  public function getPluginFilename(): string;
   
   /**
-   * getPluginDir
-   *
-   * Returns the path to the directory containing this plugin.
-   *
-   * @return string
-   */
-  public function getPluginDir(): string;
-  
-  /**
-   * getPluginUrl
-   *
-   * Returns the path to the URL for the directory containing this plugin.
-   *
-   * @return string
-   */
-  public function getPluginUrl(): string;
-  
-  /**
-   * getPluginData
-   *
-   * Returns information about this plugin internally using the WP Core
-   * get_plugin_data function.
+   * Returns information about this plugin via get_plugin_data.
    *
    * @param string $datum
    * @param string $default
@@ -73,10 +41,7 @@ interface PluginHandlerInterface extends ThemeHandlerInterface
   public function getPluginData(string $datum, string $default = ''): string;
   
   /**
-   * registerActivationHook
-   *
-   * Hooks the method provided to the WordPress ecosystem so that the
-   * method is executed when this plugin is activated.
+   * Attaches $method to WP Core's plugin activation process.
    *
    * @param string $method
    *
@@ -85,10 +50,7 @@ interface PluginHandlerInterface extends ThemeHandlerInterface
   public function registerActivationHook(string $method): string;
   
   /**
-   * registerDeactivationHook
-   *
-   * Hooks the method provided to the WordPress ecosystem so that the
-   * method is executed when this plugin is deactivated.
+   * Attaches $method to WP Core's plugin deactivation process.
    *
    * @param string $method
    *
