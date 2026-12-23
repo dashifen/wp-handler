@@ -14,7 +14,12 @@ abstract class AbstractPluginHandler extends AbstractThemeHandler implements Plu
   
   protected(set) string $pluginDir = "";
   protected(set) string $pluginUrl = "";
-  protected(set) ?string $pluginFilename = "";
+  
+  protected(set) string $pluginFilename {
+    get => !isset($this->pluginFilename)
+      ? ($this->pluginFilename = $this->findPluginFilename())
+      : $this->pluginFilename;
+  }
   
   protected(set) array $pluginData {
     get => !isset($this->pluginData)
@@ -32,6 +37,22 @@ abstract class AbstractPluginHandler extends AbstractThemeHandler implements Plu
       : $this->pluginId;
   }
   
+  private function findPluginFilename(): string
+  {
+    // to find the main plugin file for this Handler, we use debug_backtrace()
+    // and search for it.  because it includes the initialization process for
+    // our plugin, it must be in that backtrace.  we even suspect it won't be
+    // that far away, but because we don't want to mess with this too often, we
+    // also cache what we find.
+    
+    if ($this->isCached('plugin-filename')) {
+      return $this->cacheGet('plugin-filename');
+    }
+    
+    foreach(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS) as $trace) {
+    
+    }
+  }
   
   /**
    * Returns the WP-style `dir/file` plugin name.

@@ -4,8 +4,47 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fd7c0f40b1ce55f9e53e5294a521e2ff",
+    "content-hash": "ccce946f87b3b29be4eee1b5bb787386",
     "packages": [
+        {
+            "name": "dashifen/cache",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/dashifen/cache.git",
+                "reference": "d1cd44a8eb4cdad65dc5b344593786e0ec554a63"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/dashifen/cache/zipball/d1cd44a8eb4cdad65dc5b344593786e0ec554a63",
+                "reference": "d1cd44a8eb4cdad65dc5b344593786e0ec554a63",
+                "shasum": ""
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Dashifen\\Caching\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "David Dashifen Kees",
+                    "email": "dashifen@dashifen.com",
+                    "role": "developer"
+                }
+            ],
+            "description": "A very simple cache storing values so that they only need to be calculated once, or at least infrequently.",
+            "support": {
+                "issues": "https://github.com/dashifen/cache/issues",
+                "source": "https://github.com/dashifen/cache/tree/1.0.0"
+            },
+            "time": "2026-12-21T17:12:25+00:00",
+            "published-time": "2026-12-21T17:14:18+00:00"
+        },
         {
             "name": "dashifen/case-changing-trait",
             "version": "1.0.1",
