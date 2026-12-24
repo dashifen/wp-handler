@@ -8,19 +8,24 @@
     "packages": [
         {
             "name": "dashifen/cache",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dashifen/cache.git",
-                "reference": "d1cd44a8eb4cdad65dc5b344593786e0ec554a63"
+                "reference": "2f80788ae6ce55f2729ab4321d75c2283f348e82"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dashifen/cache/zipball/d1cd44a8eb4cdad65dc5b344593786e0ec554a63",
-                "reference": "d1cd44a8eb4cdad65dc5b344593786e0ec554a63",
+                "url": "https://api.github.com/repos/dashifen/cache/zipball/2f80788ae6ce55f2729ab4321d75c2283f348e82",
+                "reference": "2f80788ae6ce55f2729ab4321d75c2283f348e82",
                 "shasum": ""
             },
-            "type": "library",
+            "require": {
+                "dashifen/exception": "^2.0",
+                "php": ">=8.4",
+                "psr/simple-cache": "^3.0"
+            },
+            "type": "project",
             "autoload": {
                 "psr-4": {
                     "Dashifen\\Caching\\": "src"
@@ -37,13 +42,13 @@
                     "role": "developer"
                 }
             ],
-            "description": "A very simple cache storing values so that they only need to be calculated once, or at least infrequently.",
+            "description": "A rudimentary caching mechanism that stores expensive-to-compute information in memory while producing an HTTP response.",
             "support": {
                 "issues": "https://github.com/dashifen/cache/issues",
-                "source": "https://github.com/dashifen/cache/tree/1.0.0"
+                "source": "https://github.com/dashifen/cache/tree/1.1.0"
             },
-            "time": "2026-12-21T17:12:25+00:00",
-            "published-time": "2026-12-21T17:14:18+00:00"
+            "time": "2026-12-24T20:17:45+00:00",
+            "published-time": "2026-12-24T20:18:02+00:00"
         },
         {
             "name": "dashifen/case-changing-trait",
@@ -343,6 +348,58 @@
             },
             "time": "2026-12-13T01:36:18+00:00",
             "published-time": "2026-12-13T01:36:35+00:00"
+        },
+        {
+            "name": "psr/simple-cache",
+            "version": "3.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-fig/simple-cache.git",
+                "reference": "764e0b3939f5ca87cb904f570ef9be2d78a07865"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-fig/simple-cache/zipball/764e0b3939f5ca87cb904f570ef9be2d78a07865",
+                "reference": "764e0b3939f5ca87cb904f570ef9be2d78a07865",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.0.0"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "3.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Psr\\SimpleCache\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "PHP-FIG",
+                    "homepage": "https://www.php-fig.org/"
+                }
+            ],
+            "description": "Common interfaces for simple caching",
+            "keywords": [
+                "cache",
+                "caching",
+                "psr",
+                "psr-16",
+                "simple-cache"
+            ],
+            "support": {
+                "source": "https://github.com/php-fig/simple-cache/tree/3.0.0"
+            },
+            "time": "2021-10-29T13:26:27+00:00",
+            "published-time": "2021-10-29T13:27:19+00:00"
         }
     ],
     "packages-dev": [],

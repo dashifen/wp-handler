@@ -2,7 +2,11 @@
 
 namespace Dashifen\WP\Handlers\Handlers\Plugins;
 
+use Dashifen\Caching\CacheException;
+use Dashifen\Caching\Caches\WordPressDatabaseCache;
+use Dashifen\WP\Handlers\Hooks\Factory\HookFactoryInterface;
 use Dashifen\WP\Handlers\Handlers\Themes\AbstractThemeHandler;
+use Dashifen\WP\Handlers\Hooks\Collection\Factory\HookCollectionFactoryInterface;
 
 abstract class AbstractPluginHandler extends AbstractThemeHandler implements PluginHandlerInterface
 {
@@ -32,24 +36,49 @@ abstract class AbstractPluginHandler extends AbstractThemeHandler implements Plu
       
       // these turn the static::class name into a kebab-case format.  e.g. a
       // class like Foo\Bar\Baz becomes foo-bar-baz.
-    
+      
       ? ($this->pluginId = strtolower(str_replace('\\', '-', static::class)))
       : $this->pluginId;
   }
   
+  /**
+   * The abstract plugin handler constructor takes the same parameters as
+   * our parent class but adds a caching mechanism.  Since this is the handler
+   * for a WordPress plugin, we use a WordPressDatabaseCache object.
+   *
+   * @param HookFactoryInterface|null           $hookFactory
+   * @param HookCollectionFactoryInterface|null $hookCollectionFactory
+   * @param WordPressDatabaseCache|null         $cache
+   */
+  public function __construct(
+    ?HookFactoryInterface $hookFactory = null,
+    ?HookCollectionFactoryInterface $hookCollectionFactory = null,
+    private ?WordPressDatabaseCache $cache = null {
+      
+      // in the vast majority of cases, the baseline HookFactory object is what
+      // we're going to need.  but, the use of null coalescing operator will
+      // preserve an alternate factory if $value isn't null and default to the
+      // baseline if its.
+      
+      set => $value ?? new WordPressDatabaseCache($this->pluginId);
+    },
+  ) {
+    parent::__construct($hookFactory, $hookCollectionFactory);
+  }
+  
+  
   private function findPluginFilename(): string
   {
-    // to find the main plugin file for this Handler, we use debug_backtrace()
-    // and search for it.  because it includes the initialization process for
-    // our plugin, it must be in that backtrace.  we even suspect it won't be
-    // that far away, but because we don't want to mess with this too often, we
-    // also cache what we find.
+    // finding the main plugin filename is an expensive process.  so, we want
+    // to see if it's in our cache first.
     
-    if ($this->isCached('plugin-filename')) {
-      return $this->cacheGet('plugin-filename');
+    
+    
+    if ($this->cache->has("$this->pluginId-filename")) {
+      return $this->cache->get("$this->pluginId-filename");
     }
     
-    foreach(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS) as $trace) {
+    foreach (debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS) as $trace) {
     
     }
   }
