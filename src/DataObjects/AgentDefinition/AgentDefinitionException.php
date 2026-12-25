@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WP\Handlers\DataObjects\AgentDefinition;
+namespace Dashifen\WP\Framework\DataObjects\AgentDefinition;
 
 use Dashifen\Exception\Exception;
 

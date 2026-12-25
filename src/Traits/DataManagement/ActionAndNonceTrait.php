@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Traits\DataManagement;
+namespace Dashifen\WP\Framework\Traits\DataManagement;
 
 use Exception;
 use ReflectionClassConstant;

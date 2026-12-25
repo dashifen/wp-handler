@@ -1,10 +1,10 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Handlers\Themes;
+namespace Dashifen\WP\Framework\Handlers\Themes;
 
-use Dashifen\WP\Handlers\Handlers\HandlerInterface;
-use Dashifen\WP\Handlers\DataObjects\MenuItems\MenuItem;
-use Dashifen\WP\Handlers\DataObjects\MenuItems\SubmenuItem;
+use Dashifen\WP\Framework\Handlers\HandlerInterface;
+use Dashifen\WP\Framework\DataObjects\MenuItems\MenuItem;
+use Dashifen\WP\Framework\DataObjects\MenuItems\SubmenuItem;
 
 interface ThemeHandlerInterface extends HandlerInterface
 {

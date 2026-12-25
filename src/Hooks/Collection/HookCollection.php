@@ -1,9 +1,9 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Hooks\Collection;
+namespace Dashifen\WP\Framework\Hooks\Collection;
 
 use Dashifen\Collection\AbstractCollection;
-use Dashifen\WP\Handlers\Hooks\HookInterface;
+use Dashifen\WP\Framework\Hooks\HookInterface;
 
 /**
  * Class HookCollection

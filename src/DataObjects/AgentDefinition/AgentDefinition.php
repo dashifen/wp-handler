@@ -1,11 +1,11 @@
 <?php
 
-namespace Dashifen\WP\Handlers\DataObjects\AgentDefinition;
+namespace Dashifen\WP\Framework\DataObjects\AgentDefinition;
 
 use Dashifen\DTO\DataTransferTrait;
-use Dashifen\WP\Handlers\Agents\AbstractAgent;
-use Dashifen\WP\Handlers\Agents\AbstractThemeAgent;
-use Dashifen\WP\Handlers\Agents\AbstractPluginAgent;
+use Dashifen\WP\Framework\Agents\AbstractAgent;
+use Dashifen\WP\Framework\Agents\AbstractThemeAgent;
+use Dashifen\WP\Framework\Agents\AbstractPluginAgent;
 
 class AgentDefinition
 {

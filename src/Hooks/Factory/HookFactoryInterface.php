@@ -1,10 +1,10 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Hooks\Factory;
+namespace Dashifen\WP\Framework\Hooks\Factory;
 
 use Closure;
-use Dashifen\WP\Handlers\Hooks\HookInterface;
-use Dashifen\WP\Handlers\Handlers\HandlerInterface;
+use Dashifen\WP\Framework\Hooks\HookInterface;
+use Dashifen\WP\Framework\Handlers\HandlerInterface;
 
 interface HookFactoryInterface
 {

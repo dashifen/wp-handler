@@ -1,12 +1,12 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Hooks\Factory;
+namespace Dashifen\WP\Framework\Hooks\Factory;
 
 use Closure;
-use Dashifen\WP\Handlers\Hooks\MethodHook;
-use Dashifen\WP\Handlers\Hooks\ClosureHook;
-use Dashifen\WP\Handlers\Hooks\HookInterface;
-use Dashifen\WP\Handlers\Handlers\HandlerInterface;
+use Dashifen\WP\Framework\Hooks\MethodHook;
+use Dashifen\WP\Framework\Hooks\ClosureHook;
+use Dashifen\WP\Framework\Hooks\HookInterface;
+use Dashifen\WP\Framework\Handlers\HandlerInterface;
 
 class HookFactory implements HookFactoryInterface
 {

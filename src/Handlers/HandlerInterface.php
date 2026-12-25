@@ -1,9 +1,9 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Handlers;
+namespace Dashifen\WP\Framework\Handlers;
 
 use Stringable;
-use Dashifen\WP\Handlers\Agents\Collection\Factory\AgentCollectionFactoryInterface;
+use Dashifen\WP\Framework\Agents\Collection\Factory\AgentCollectionFactoryInterface;
 
 interface HandlerInterface extends Stringable
 {

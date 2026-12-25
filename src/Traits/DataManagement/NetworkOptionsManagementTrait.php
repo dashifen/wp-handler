@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Traits\DataManagement;
+namespace Dashifen\WP\Framework\Traits\DataManagement;
 
 /**
  * Trait OptionsManagementTrait
@@ -9,7 +9,7 @@ namespace Dashifen\WP\Handlers\Traits\DataManagement;
  * as a mechanism for storing option values in memory rather than frequently
  * selecting them from the database.
  *
- * @package Dashifen\WP\Handlers\Traits
+ * @package Dashifen\WP\Framework\Traits
  */
 trait NetworkOptionsManagementTrait
 {

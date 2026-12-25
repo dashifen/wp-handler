@@ -1,8 +1,8 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Handlers\Plugins;
+namespace Dashifen\WP\Framework\Handlers\Plugins;
 
-use Dashifen\WP\Handlers\Handlers\Themes\ThemeHandlerInterface;
+use Dashifen\WP\Framework\Handlers\Themes\ThemeHandlerInterface;
 
 /**
  * PluginHandlerInterface

@@ -1,10 +1,10 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Agents;
+namespace Dashifen\WP\Framework\Agents;
 
-use Dashifen\WP\Handlers\Handlers\HandlerException;
-use Dashifen\WP\Handlers\Handlers\Plugins\AbstractPluginHandler;
-use Dashifen\WP\Handlers\Handlers\Plugins\PluginHandlerInterface;
+use Dashifen\WP\Framework\Handlers\HandlerException;
+use Dashifen\WP\Framework\Handlers\Plugins\AbstractPluginHandler;
+use Dashifen\WP\Framework\Handlers\Plugins\PluginHandlerInterface;
 
 /**
  * Class AbstractPluginService
@@ -15,7 +15,7 @@ use Dashifen\WP\Handlers\Handlers\Plugins\PluginHandlerInterface;
  * Handlers, but these must be constructed with a link to the other Handler
  * that they serve.
  *
- * @package Dashifen\WP\Handlers\Handlers\Services
+ * @package Dashifen\WP\Framework\Handlers\Services
  */
 abstract class AbstractPluginAgent extends AbstractPluginHandler implements AgentInterface
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WP\Handlers\DataObjects\MenuItems;
+namespace Dashifen\WP\Framework\DataObjects\MenuItems;
 
 interface MenuItemInterface
 {

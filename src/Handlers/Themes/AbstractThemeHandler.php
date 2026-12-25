@@ -1,15 +1,15 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Handlers\Themes;
+namespace Dashifen\WP\Framework\Handlers\Themes;
 
 use WP_Theme;
-use Dashifen\WP\Handlers\Handlers\AbstractHandler;
-use Dashifen\WP\Handlers\Handlers\HandlerException;
-use Dashifen\WP\Handlers\DataObjects\MenuItems\MenuItem;
-use Dashifen\WP\Handlers\DataObjects\MenuItems\SubmenuItem;
-use Dashifen\WP\Handlers\Hooks\Factory\HookFactoryInterface;
-use Dashifen\WP\Handlers\DataObjects\MenuItems\AbstractMenuItem;
-use Dashifen\WP\Handlers\Hooks\Collection\Factory\HookCollectionFactoryInterface;
+use Dashifen\WP\Framework\Handlers\AbstractHandler;
+use Dashifen\WP\Framework\Handlers\HandlerException;
+use Dashifen\WP\Framework\DataObjects\MenuItems\MenuItem;
+use Dashifen\WP\Framework\DataObjects\MenuItems\SubmenuItem;
+use Dashifen\WP\Framework\Hooks\Factory\HookFactoryInterface;
+use Dashifen\WP\Framework\DataObjects\MenuItems\AbstractMenuItem;
+use Dashifen\WP\Framework\Hooks\Collection\Factory\HookCollectionFactoryInterface;
 
 abstract class AbstractThemeHandler extends AbstractHandler implements ThemeHandlerInterface
 {

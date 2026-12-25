@@ -13,7 +13,7 @@
   ],
   "autoload": {
     "psr-4": {
-      "Dashifen\\WP\\Handlers\\": "src"
+      "Dashifen\\WP\\Framework\\": "src"
     }
   },
   "require": {

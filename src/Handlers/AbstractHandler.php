@@ -1,21 +1,21 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Handlers;
+namespace Dashifen\WP\Framework\Handlers;
 
 use Closure;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionFunction;
 use ReflectionException;
-use Dashifen\WP\Handlers\Debugging\WPDebuggingTrait;
-use Dashifen\WP\Handlers\Hooks\Factory\HookFactory;
-use Dashifen\WP\Handlers\Hooks\Factory\HookFactoryInterface;
-use Dashifen\WP\Handlers\Hooks\Collection\HookCollectionInterface;
-use Dashifen\WP\Handlers\Agents\Collection\AgentCollectionInterface;
-use Dashifen\WP\Handlers\Agents\Collection\AgentCollectionException;
-use Dashifen\WP\Handlers\Hooks\Collection\Factory\HookCollectionFactory;
-use Dashifen\WP\Handlers\Hooks\Collection\Factory\HookCollectionFactoryInterface;
-use Dashifen\WP\Handlers\Agents\Collection\Factory\AgentCollectionFactoryInterface;
+use Dashifen\WP\Debugging\WPDebuggingTrait;
+use Dashifen\WP\Framework\Hooks\Factory\HookFactory;
+use Dashifen\WP\Framework\Hooks\Factory\HookFactoryInterface;
+use Dashifen\WP\Framework\Hooks\Collection\HookCollectionInterface;
+use Dashifen\WP\Framework\Agents\Collection\AgentCollectionInterface;
+use Dashifen\WP\Framework\Agents\Collection\AgentCollectionException;
+use Dashifen\WP\Framework\Hooks\Collection\Factory\HookCollectionFactory;
+use Dashifen\WP\Framework\Hooks\Collection\Factory\HookCollectionFactoryInterface;
+use Dashifen\WP\Framework\Agents\Collection\Factory\AgentCollectionFactoryInterface;
 
 abstract class AbstractHandler implements HandlerInterface
 {

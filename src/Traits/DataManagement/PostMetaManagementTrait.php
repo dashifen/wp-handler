@@ -1,9 +1,9 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Traits\DataManagement;
+namespace Dashifen\WP\Framework\Traits\DataManagement;
 
 use Dashifen\Transformer\TransformerException;
-use Dashifen\WP\Handlers\Handlers\HandlerException;
+use Dashifen\WP\Framework\Handlers\HandlerException;
 use Dashifen\Transformer\StorageTransformer\StorageTransformerInterface;
 
 /**
@@ -16,7 +16,7 @@ use Dashifen\Transformer\StorageTransformer\StorageTransformerInterface;
  *
  * @property StorageTransformerInterface $transformer
  *
- * @package Dashifen\WP\Handlers\Traits
+ * @package Dashifen\WP\Framework\Traits
  */
 trait PostMetaManagementTrait
 {

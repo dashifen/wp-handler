@@ -1,13 +1,13 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Agents\Collection\Factory;
+namespace Dashifen\WP\Framework\Agents\Collection\Factory;
 
 use stdClass;
 use Dashifen\Repository\RepositoryException;
-use Dashifen\WP\Handlers\Handlers\HandlerInterface;
-use Dashifen\WP\Handlers\Agents\Collection\AgentCollection;
-use Dashifen\WP\Handlers\Agents\Collection\AgentCollectionInterface;
-use Dashifen\WP\Handlers\DataTransferObjects\AgentDefinition\AgentDefinition;
+use Dashifen\WP\Framework\Handlers\HandlerInterface;
+use Dashifen\WP\Framework\Agents\Collection\AgentCollection;
+use Dashifen\WP\Framework\Agents\Collection\AgentCollectionInterface;
+use Dashifen\WP\Framework\DataTransferObjects\AgentDefinition\AgentDefinition;
 
 class AgentCollectionFactory implements AgentCollectionFactoryInterface
 {

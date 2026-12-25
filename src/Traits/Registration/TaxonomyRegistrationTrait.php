@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Traits\Registration;
+namespace Dashifen\WP\Framework\Traits\Registration;
 
 trait TaxonomyRegistrationTrait
 {

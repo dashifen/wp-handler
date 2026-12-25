@@ -1,9 +1,9 @@
 <?php
 
-namespace Dashifen\WP\Handlers\DataObjects\MenuItems;
+namespace Dashifen\WP\Framework\DataObjects\MenuItems;
 
 use Dashifen\DTO\DataTransferTrait;
-use Dashifen\WP\Handlers\Handlers\HandlerInterface;
+use Dashifen\WP\Framework\Handlers\HandlerInterface;
 
 /**
  * AbstractMenuItem

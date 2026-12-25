@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Hooks;
+namespace Dashifen\WP\Framework\Hooks;
 
 use Dashifen\DTO\DataTransferTrait;
 

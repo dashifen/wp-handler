@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Traits;
+namespace Dashifen\WP\Framework\Traits;
 
 use DateTime;
 trait FormattedDateTimeTrait

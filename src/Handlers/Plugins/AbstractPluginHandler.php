@@ -1,11 +1,11 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Handlers\Plugins;
+namespace Dashifen\WP\Framework\Handlers\Plugins;
 
-use Dashifen\WP\Handlers\Handlers\HandlerException;
-use Dashifen\WP\Handlers\Hooks\Factory\HookFactoryInterface;
-use Dashifen\WP\Handlers\Handlers\Themes\AbstractThemeHandler;
-use Dashifen\WP\Handlers\Hooks\Collection\Factory\HookCollectionFactoryInterface;
+use Dashifen\WP\Framework\Handlers\HandlerException;
+use Dashifen\WP\Framework\Hooks\Factory\HookFactoryInterface;
+use Dashifen\WP\Framework\Handlers\Themes\AbstractThemeHandler;
+use Dashifen\WP\Framework\Hooks\Collection\Factory\HookCollectionFactoryInterface;
 
 abstract class AbstractPluginHandler extends AbstractThemeHandler implements PluginHandlerInterface
 {

@@ -1,11 +1,11 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Hooks;
+namespace Dashifen\WP\Framework\Hooks;
 
 /**
  * Interface HookInterface
  *
- * @package Dashifen\WP\Handlers\Hooks
+ * @package Dashifen\WP\Framework\Hooks
  */
 interface HookInterface
 {

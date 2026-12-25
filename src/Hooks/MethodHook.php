@@ -1,8 +1,8 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Hooks;
+namespace Dashifen\WP\Framework\Hooks;
 
-use Dashifen\WP\Handlers\Handlers\HandlerInterface;
+use Dashifen\WP\Framework\Handlers\HandlerInterface;
 
 class MethodHook extends AbstractHook
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WP\Handlers\Agents\Collection;
+namespace Dashifen\WP\Framework\Agents\Collection;
 
 use Dashifen\Collection\CollectionInterface;
 
@@ -11,7 +11,7 @@ use Dashifen\Collection\CollectionInterface;
  * Collection, but the latter is probably the better term for nerdy computer
  * science reasons.  Stupid computer scientists.
  *
- * @package Dashifen\WP\Handlers\Agents\Collection
+ * @package Dashifen\WP\Framework\Agents\Collection
  */
 interface AgentCollectionInterface extends CollectionInterface
 {
