@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ccce946f87b3b29be4eee1b5bb787386",
+    "content-hash": "7f549e73d5d0ba55f3674188c33a33c7",
     "packages": [
         {
             "name": "dashifen/cache",
@@ -308,7 +308,7 @@
         },
         {
             "name": "dashifen/wp-debugging",
-            "version": "1.1.0",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dashifen/wp-debugging.git",
@@ -344,10 +344,10 @@
             "description": "A PHP trait that can be used by other objects for on-screen debugging within a WordPress environment.",
             "support": {
                 "issues": "https://github.com/dashifen/wp-debugging/issues",
-                "source": "https://github.com/dashifen/wp-debugging/tree/1.1.0"
+                "source": "https://github.com/dashifen/wp-debugging/tree/2.0.0"
             },
             "time": "2026-12-13T01:36:18+00:00",
-            "published-time": "2026-12-13T01:36:35+00:00"
+            "published-time": "2026-12-25T18:29:49+00:00"
         },
         {
             "name": "psr/simple-cache",

@@ -15,22 +15,6 @@ use Dashifen\WP\Handlers\Handlers\Themes\ThemeHandlerInterface;
 interface PluginHandlerInterface extends ThemeHandlerInterface
 {
   /**
-   * Returns the WP-style `dir/file` plugin name.
-   *
-   * @param bool $withoutDir
-   *
-   * @return string
-   */
-  public function getPluginName(bool $withoutDir = false): string;
-  
-  /**
-   * Returns the plugin's filename.
-   *
-   * @return string
-   */
-  public function getPluginFilename(): string;
-  
-  /**
    * Returns information about this plugin via get_plugin_data.
    *
    * @param string $datum
@@ -45,16 +29,16 @@ interface PluginHandlerInterface extends ThemeHandlerInterface
    *
    * @param string $method
    *
-   * @return string
+   * @return void
    */
-  public function registerActivationHook(string $method): string;
+  public function registerActivationHook(string $method): void;
   
   /**
    * Attaches $method to WP Core's plugin deactivation process.
    *
    * @param string $method
    *
-   * @return string
+   * @return void
    */
-  public function registerDeactivationHook(string $method): string;
+  public function registerDeactivationHook(string $method): void;
 }

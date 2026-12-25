@@ -7,7 +7,7 @@ use ReflectionClass;
 use ReflectionMethod;
 use ReflectionFunction;
 use ReflectionException;
-use Dashifen\WP\Debugging\WPDebuggingTrait;
+use Dashifen\WP\Handlers\Debugging\WPDebuggingTrait;
 use Dashifen\WP\Handlers\Hooks\Factory\HookFactory;
 use Dashifen\WP\Handlers\Hooks\Factory\HookFactoryInterface;
 use Dashifen\WP\Handlers\Hooks\Collection\HookCollectionInterface;

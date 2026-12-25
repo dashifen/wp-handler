@@ -24,6 +24,6 @@
     "dashifen/data-transfer-object": "^2.0",
     "dashifen/exception": "^2.0",
     "dashifen/transformer": "^3.0",
-    "dashifen/wp-debugging": "^1.1"
+    "dashifen/wp-debugging": "^2.0"
   }
 }

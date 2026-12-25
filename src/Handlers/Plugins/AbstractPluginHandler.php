@@ -2,8 +2,6 @@
 
 namespace Dashifen\WP\Handlers\Handlers\Plugins;
 
-use Dashifen\Caching\CacheException;
-use Dashifen\Caching\Caches\WordPressDatabaseCache;
 use Dashifen\WP\Handlers\Handlers\HandlerException;
 use Dashifen\WP\Handlers\Hooks\Factory\HookFactoryInterface;
 use Dashifen\WP\Handlers\Handlers\Themes\AbstractThemeHandler;
@@ -44,13 +42,13 @@ abstract class AbstractPluginHandler extends AbstractThemeHandler implements Plu
    * @param string                              $pluginFilename
    * @param HookFactoryInterface|null           $hookFactory
    * @param HookCollectionFactoryInterface|null $hookCollectionFactory
-   * @param WordPressDatabaseCache|null         $cache
    */
   public function __construct(
     protected(set) string $pluginFilename {
       /**
        * Before setting the plugin filename property, this setter makes sure
-       * that it's the name of a plugin.
+       * that it's the name of a plugin.  If it does not exist, an exception is
+       * thrown.
        *
        * @throws HandlerException
        */
@@ -69,40 +67,17 @@ abstract class AbstractPluginHandler extends AbstractThemeHandler implements Plu
     ?HookCollectionFactoryInterface $hookCollectionFactory = null
   ) {
     parent::__construct($hookFactory, $hookCollectionFactory);
+    
+    // now that most of our properties have been set, or will be lazy-set as
+    // described above, we can use the plugin filename to set the last two.
+    // remember: the plugin filename is in the dir/file.php format, so the next
+    // line will return the dir part.
+    
+    $directory = array_first(explode('/', $this->pluginFilename));
+    $this->pluginDir = wp_normalize_path(WP_PLUGIN_DIR . "/$directory");
+    $this->pluginUrl = wp_normalize_path(WP_PLUGIN_URL . "/$directory");
+    $this->pluginUrl = preg_replace('/^https?:/', '', $this->pluginUrl);
   }
-  
-  
-  private function findPluginFilename(): string
-  {
-    // finding the main plugin filename is an expensive process.  so, we want
-    // to see if it's in our cache first.
-    
-    
-    
-    if ($this->cache->has("$this->pluginId-filename")) {
-      return $this->cache->get("$this->pluginId-filename");
-    }
-    
-    foreach (debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS) as $trace) {
-    
-    }
-  }
-  
-  /**
-   * Returns the WP-style `dir/file` plugin name.
-   *
-   * @param bool $withoutDir
-   *
-   * @return string
-   */
-  public function getPluginName(bool $withoutDir = false): string;
-  
-  /**
-   * Returns the plugin's filename.
-   *
-   * @return string
-   */
-  public function getPluginFilename(): string;
   
   /**
    * Returns information about this plugin via get_plugin_data.
@@ -131,16 +106,50 @@ abstract class AbstractPluginHandler extends AbstractThemeHandler implements Plu
    *
    * @param string $method
    *
-   * @return string
+   * @return void
+   * @throws HandlerException
    */
-  public function registerActivationHook(string $method): string;
+  public function registerActivationHook(string $method): void
+  {
+    $this->addAction("activate_$this->pluginFilename", $method);
+  }
   
   /**
    * Attaches $method to WP Core's plugin deactivation process.
    *
    * @param string $method
    *
+   * @return void
+   * @throws HandlerException
+   */
+  public function registerDeactivationHook(string $method): void
+  {
+    $this->addAction("deactivate_$this->pluginFilename", $method);
+  }
+  
+  /**
+   * Overrides our parent's enqueue function to ensure that the URL and dir
+   * parameters are this plugin's URL and directory.
+   *
+   * @param string           $file
+   * @param array            $dependencies
+   * @param bool|string|null $finalArg
+   * @param string           $url
+   * @param string           $dir
+   * @param bool             $register
+   *
    * @return string
    */
-  public function registerDeactivationHook(string $method): string;
+  protected function enqueue(string $file, array $dependencies = [], bool|string|null $finalArg = null, string $url = "", string $dir = "", bool $register = false): string
+  {
+    if (empty($url)) {
+      $url = $this->pluginUrl;
+    }
+    
+    if (empty($dir)) {
+      $dir = $this->pluginDir;
+    }
+    
+    return parent::enqueue($file, $dependencies, $finalArg, $url, $dir, $register);
+  }
 }
