@@ -4,6 +4,7 @@ namespace Dashifen\WP\Handlers\Handlers\Plugins;
 
 use Dashifen\Caching\CacheException;
 use Dashifen\Caching\Caches\WordPressDatabaseCache;
+use Dashifen\WP\Handlers\Handlers\HandlerException;
 use Dashifen\WP\Handlers\Hooks\Factory\HookFactoryInterface;
 use Dashifen\WP\Handlers\Handlers\Themes\AbstractThemeHandler;
 use Dashifen\WP\Handlers\Hooks\Collection\Factory\HookCollectionFactoryInterface;
@@ -18,12 +19,6 @@ abstract class AbstractPluginHandler extends AbstractThemeHandler implements Plu
   
   protected(set) string $pluginDir = "";
   protected(set) string $pluginUrl = "";
-  
-  protected(set) string $pluginFilename {
-    get => !isset($this->pluginFilename)
-      ? ($this->pluginFilename = $this->findPluginFilename())
-      : $this->pluginFilename;
-  }
   
   protected(set) array $pluginData {
     get => !isset($this->pluginData)
@@ -46,22 +41,32 @@ abstract class AbstractPluginHandler extends AbstractThemeHandler implements Plu
    * our parent class but adds a caching mechanism.  Since this is the handler
    * for a WordPress plugin, we use a WordPressDatabaseCache object.
    *
+   * @param string                              $pluginFilename
    * @param HookFactoryInterface|null           $hookFactory
    * @param HookCollectionFactoryInterface|null $hookCollectionFactory
    * @param WordPressDatabaseCache|null         $cache
    */
   public function __construct(
-    ?HookFactoryInterface $hookFactory = null,
-    ?HookCollectionFactoryInterface $hookCollectionFactory = null,
-    private ?WordPressDatabaseCache $cache = null {
-      
-      // in the vast majority of cases, the baseline HookFactory object is what
-      // we're going to need.  but, the use of null coalescing operator will
-      // preserve an alternate factory if $value isn't null and default to the
-      // baseline if its.
-      
-      set => $value ?? new WordPressDatabaseCache($this->pluginId);
+    protected(set) string $pluginFilename {
+      /**
+       * Before setting the plugin filename property, this setter makes sure
+       * that it's the name of a plugin.
+       *
+       * @throws HandlerException
+       */
+      set {
+        $plugins = array_keys(get_plugins());
+        if (!in_array($value, $plugins)) {
+          throw new HandlerException("$value is not a plugin.",
+            HandlerException::UNKNOWN_AGENT);
+        }
+        
+        $this->pluginFilename = $value;
+      }
     },
+    
+    ?HookFactoryInterface $hookFactory = null,
+    ?HookCollectionFactoryInterface $hookCollectionFactory = null
   ) {
     parent::__construct($hookFactory, $hookCollectionFactory);
   }
