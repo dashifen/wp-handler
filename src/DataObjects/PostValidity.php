@@ -2,12 +2,10 @@
 
 namespace Dashifen\WP\Framework\DataObjects;
 
-use Dashifen\DTO\DataTransferTrait;
+use Dashifen\DTO\AbstractDTO;
 
-class PostValidity
+class PostValidity extends AbstractDTO
 {
-  use DataTransferTrait;
-  
   public function __construct(
     protected(set) bool $valid = false,
     protected(set) array $problems = [],

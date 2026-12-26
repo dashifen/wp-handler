@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7a3f563a6fe40a715ef4c252c38f04cf",
+    "content-hash": "443abc9fddf154326d18ac10f441e2a9",
     "packages": [
         {
             "name": "dashifen/collection",
@@ -51,22 +51,22 @@
         },
         {
             "name": "dashifen/data-transfer-object",
-            "version": "2.0.1",
+            "version": "3.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dashifen/data-transfer-object.git",
-                "reference": "cef69e2352529da13d23456e1a62089973a1627a"
+                "reference": "e27bd33162487e3d87044038a30cc41394209801"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dashifen/data-transfer-object/zipball/cef69e2352529da13d23456e1a62089973a1627a",
-                "reference": "cef69e2352529da13d23456e1a62089973a1627a",
+                "url": "https://api.github.com/repos/dashifen/data-transfer-object/zipball/e27bd33162487e3d87044038a30cc41394209801",
+                "reference": "e27bd33162487e3d87044038a30cc41394209801",
                 "shasum": ""
             },
             "require": {
                 "dashifen/debugging": "^1.0",
                 "dashifen/exception": "^2.0",
-                "php": ">=8.4"
+                "php": ">=8.5"
             },
             "type": "library",
             "autoload": {
@@ -88,10 +88,10 @@
             "description": "An object that exists to store and transfer data.",
             "support": {
                 "issues": "https://github.com/dashifen/data-transfer-object/issues",
-                "source": "https://github.com/dashifen/data-transfer-object/tree/2.0.1"
+                "source": "https://github.com/dashifen/data-transfer-object/tree/3.0.1"
             },
-            "time": "2026-12-13T00:33:40+00:00",
-            "published-time": "2026-12-13T00:34:03+00:00"
+            "time": "2026-12-26T19:06:53+00:00",
+            "published-time": "2026-12-26T19:07:07+00:00"
         },
         {
             "name": "dashifen/debugging",

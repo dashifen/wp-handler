@@ -2,7 +2,7 @@
 
 namespace Dashifen\WP\Framework\Hooks;
 
-use Dashifen\DTO\DataTransferTrait;
+use Dashifen\DTO\Traits\DataTransferTrait;
 
 abstract class AbstractHook implements HookInterface
 {
@@ -13,8 +13,8 @@ abstract class AbstractHook implements HookInterface
     
     // note: WordPress core technically allows negative priorities, so we
     // don't prevent those here.  back in 2014, modifying this behavior was
-    // considered, see https://core.trac.wordpress.org/ticket/30862, but it
-    // like the dude, abides.
+    // considered, see https://core.trac.wordpress.org/ticket/30862, but it,
+    // like the Dude, abides.
     
     readonly public int $priority = 10,
     

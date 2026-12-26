@@ -2,7 +2,7 @@
 
 namespace Dashifen\WP\Framework\DataObjects\AgentDefinition;
 
-use Dashifen\DTO\DataTransferTrait;
+use Dashifen\DTO\Traits\DataTransferTrait;
 use Dashifen\WP\Framework\Agents\AbstractAgent;
 use Dashifen\WP\Framework\Agents\AbstractThemeAgent;
 use Dashifen\WP\Framework\Agents\AbstractPluginAgent;
@@ -15,16 +15,16 @@ class AgentDefinition
     protected(set) string $agent {
       /**
        * This setter ensures that the value we receive here is the name of an
-       * Agent.  Each of the methods returns true or throws an exception, so
-       * the "false" side of the ternary statement is impossible to reach.  we
-       * could combine the method calls, but then we couldn't differentiate
-       * between the two failure cases as easily.
+       * Agent.  Each of the method calls within throw exceptions, so we'll
+       * either set our property or crash out.
        *
        * @throws AgentDefinitionException
        */
-      set => $this->isObject($value) && $this->isAgent($value)
-        ? $value
-        : '';
+      set {
+        if ($this->isObject($value) && $this->isAgent($value)) {
+          $this->agent = $value;
+        }
+      }
     },
     protected(set) array $parameters = [],
   ) {}

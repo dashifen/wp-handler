@@ -2,7 +2,7 @@
 
 namespace Dashifen\WP\Framework\DataObjects\MenuItems;
 
-use Dashifen\DTO\DataTransferTrait;
+use Dashifen\DTO\Traits\DataTransferTrait;
 use Dashifen\WP\Framework\Handlers\HandlerInterface;
 
 /**
