@@ -18,8 +18,6 @@
   },
   "require": {
     "php": ">=8.5",
-    "dashifen/cache": "^1.0",
-    "dashifen/case-changing-trait": "^1.0",
     "dashifen/collection": "^4.0",
     "dashifen/data-transfer-object": "^2.0",
     "dashifen/exception": "^2.0",

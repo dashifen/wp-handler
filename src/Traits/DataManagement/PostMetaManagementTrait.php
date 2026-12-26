@@ -2,154 +2,118 @@
 
 namespace Dashifen\WP\Framework\Traits\DataManagement;
 
-use Dashifen\Transformer\TransformerException;
 use Dashifen\WP\Framework\Handlers\HandlerException;
-use Dashifen\Transformer\StorageTransformer\StorageTransformerInterface;
+use Dashifen\Transformer\Storage\StorageTransformerInterface;
 
 /**
- * Trait PostMetaManagementTrait
+ * The post meta management trait provides methods to manage post metadata and
+ * prevents the management of keys not listed herein.  If you need to mess with
+ * metadata not in the list, use WP core functions instead.  The transformer
+ * property is optional.  If it exists, it will be used to transform values
+ * going into and coming out of the database.  But, it should be declared by
+ * the class using this Trait; it is not declared herein.
  *
- * Provides methods for the getting and updating of a post's meta as well
- * as a mechanism for storing post meta values in memory rather than frequently
- * selecting them from the database.  This is intentionally similar in syntax
- * and semantics to the OptionsManagementTrait.
- *
- * @property StorageTransformerInterface $transformer
- *
- * @package Dashifen\WP\Framework\Traits
+ * @property StorageTransformerInterface $transformer (optional)
  */
 trait PostMetaManagementTrait
 {
-  private array $postMetaCache = [];
-  private bool $usePostMetaCache = false;
-  private ?string $postMetaSnapshotName = null;
+  /**
+   * This prefix will be added before meta keys when we send them to and from
+   * the database.  The purpose is to uniquely identify this theme or plugin's
+   * keys from another.  it's blank by default, requiring that a developer add
+   * the prefix by hand to all keys.  they can override that default to save
+   * themselves a bit of typing.
+   *
+   * @var string
+   */
+  private string $metaKeyKeyPrefix = '';
   
   /**
-   * getPostMeta
+   * This private virtual property checks to see if the isDebug method of the
+   * WP debugging trait exists and uses it if so.  Otherwise, it falls back on
+   * the WP_DEBUG constant to know if we're in a debugging environment or not.
    *
-   * Does a little extra work before retrieving our post meta value from the
-   * database.  If this handler has a transformer, we'll use it to transform
-   * the retrieved value.
+   * @var bool
+   */
+  private bool $isDebuggingEnvironment {
+    get => !method_exists($this, 'isDebug')
+      ? defined('WP_DEBUG') && WP_DEBUG
+      : $this->isDebug();
+  }
+  
+  /**
+   * This private virtual property tells us whether or not the $transformer
+   * property exist and if it's the right type of transformer.
+   *
+   * @var bool
+   */
+  private bool $canTransformPostMetadata {
+    get => property_exists($this, "transformer")
+      && $this->transformer instanceof StorageTransformerInterface;
+  }
+  
+  /**
+   * Ensures that the specified $metaKey is a valid key for this theme or
+   * plugin and returns its current value if so.  If invalid or not found,
+   * $default is returned.
    *
    * @param int    $postId
-   * @param string $postMeta
+   * @param string $metaKey
    * @param mixed  $default
    * @param bool   $single
-   * @param bool   $transform
    *
    * @return mixed
    * @throws HandlerException
-   * @throws TransformerException
    */
-  public function getPostMeta(int $postId, string $postMeta, mixed $default = '', bool $single = true, bool $transform = true): mixed
+  public function getPostMeta(int $postId, string $metaKey, mixed $default = '', bool $single = true): mixed
   {
-    if ($this->isPostMetaCached($postId, $postMeta)) {
-      return $this->getCachedPostMeta($postId, $postMeta);
-    }
-    
-    // it's hard to make a trait know about the methods that are available
-    // in the classes in which it might be used.  so, we won't use the
-    // isDebug method here, we'll just execute the same command that it
-    // does with respect to the WP_DEBUG constant.
-    
-    if ($this->isPostMetaValid($postMeta, defined('WP_DEBUG') && WP_DEBUG)) {
-      $fullPostMetaName = $this->getFullPostMetaName($postMeta);
+    if ($this->isPostMetaValid($metaKey)) {
+      $fullPostMetaName = $this->getFullPostMetaName($metaKey);
       $value = $this->retrievePostMeta($postId, $fullPostMetaName, $default, $single);
       
-      // now, if we can transform and if our value isn't empty, we pass
-      // it through our transformer.  we skip empties so that we don't
-      // conflict with transformer method parameter type hints.
+      // if we can transform metadata, and we have a value to transform, we'll
+      // pass it through our transformer.  if it doesn't have anything to do
+      // for this key, it'll pass it right back to us.
       
-      $value = $this->canTransformPostMeta($transform) && !empty($value)
-        ? $this->transformer->transformFromStorage($postMeta, $value)
+      $value = $this->canTransformPostMetadata && !empty($value)
+        ? $this->transformer->transformFromStorage($metaKey, $value)
         : $value;
     }
     
-    // here, if we didn't set $value in our if-block, we'll do so here with
-    // the null coalescing operator.  then, if we're using the cache we
-    // want to remember it for next time.
-    
-    $value = $value ?? $default;
-    $this->maybeCachePostMeta($postId, $postMeta, $value, $single);
-    return $value;
+    return $value ?? $default;
   }
   
   /**
-   * isPostMetaCached
+   * Returns true if the post meta key we're working with is valid with respect
+   * to this theme or plugin.  If it's not, we'll either return false or throw
+   * an exception.
    *
-   * Given the name of an postMeta, determines if a value for it exists in
-   * the cache.
-   *
-   * @param int    $postId
-   * @param string $postMeta
-   *
-   * @return bool
-   */
-  protected function isPostMetaCached(int $postId, string $postMeta): bool
-  {
-    return $this->usePostMetaCache
-      && isset($this->postMetaCache[$postId][$postMeta]);
-  }
-  
-  /**
-   * getCachedPostMeta
-   *
-   * Given the name of the post meta, returns the value for it in the cache.
-   * Assumes that isPostMetaCached() has been previously called but uses the
-   * null coalescing operator to return null if a mistake was made.
-   *
-   * @param int    $postId
-   * @param string $postMeta
-   *
-   * @return mixed
-   */
-  protected function getCachedPostMeta(int $postId, string $postMeta): mixed
-  {
-    return $this->postMetaCache[$postId][$postMeta] ?? null;
-  }
-  
-  /**
-   * isPostMetaValid
-   *
-   * Returns true if the post meta we're working with is valid with respect
-   * to this object's sphere of influence.  if it's not, it'll either return
-   * false or throw a HandlerException based on the value of $throw.
-   *
-   * @param string $postMeta
-   * @param bool   $throw
+   * @param string $metaKey
    *
    * @return bool
    * @throws HandlerException
    */
-  protected function isPostMetaValid(string $postMeta, bool $throw = true): bool
+  protected function isPostMetaValid(string $metaKey): bool
   {
-    $isValid = in_array($postMeta, $this->getValidPostMetaNames());
-    
-    if (!$isValid && $throw) {
-      throw new HandlerException(
-        'Unknown postMeta:' . $postMeta,
-        HandlerException::UNKNOWN_OPTION
-      );
+    if(in_array($metaKey, $this->getPostMetaNames())) {
+      return true;
     }
     
-    return $isValid;
-  }
-  
-  /**
-   * getValidPostMetaNames
-   *
-   * The full set of post meta names, including the custom post meta managed
-   * by the handler or agent using this trait and the name of the post meta
-   * snapshot, are identified herein.  This method just makes sure to add the
-   * latter to the former.
-   *
-   * @return array
-   */
-  protected function getValidPostMetaNames(): array
-  {
-    $postMeta = $this->getPostMetaNames();
-    $postMeta[] = $this->getPostMetaSnapshotName();
-    return $postMeta;
+    // this condition checks for the WPDebuggingTrait's isDebug method.  if it
+    // does, then it's used to determine if we're debugging.  if not, we  fall
+    // back on the WP_DEBUG constant.  regardless of method, if the condition
+    // is met, we throw an exception.  otherwise, we return false below.
+    
+    if (
+      !method_exists($this, 'isDebug')
+        ? defined('WP_DEBUG') && WP_DEBUG
+        : $this->isDebug()
+    ) {
+      throw new HandlerException("Unknown post meta key: $metaKey",
+        HandlerException::UNKNOWN_META_KEY);
+    }
+    
+    return false;
   }
   
   /**
@@ -163,84 +127,24 @@ trait PostMetaManagementTrait
   abstract protected function getPostMetaNames(): array;
   
   /**
-   * getSnapshotName
-   *
-   * Returns a unique name for this handler's settings for use when saving or
-   * retrieving them in a single database call.
-   *
-   * @return string
-   */
-  protected function getPostMetaSnapshotName(): string
-  {
-    if ($this->postMetaSnapshotName !== null) {
-      
-      // if we've already done the work below, we don't need to do it
-      // again.  sure, we're only saving fractions of seconds but maybe
-      // every little bit counts, and for a big array of postMeta, the
-      // join and hashing operation below could be expensive.
-      
-      return $this->postMetaSnapshotName;
-    }
-    
-    // to try and make an automatic and repeatably generated post meta name,
-    // we'll create the sha1 hash of our post meta names and add our prefix
-    // so that a human will be able to see and recognize the hash as being
-    // linked to the rest of this handler's data.  a programmer can always
-    // override this if necessary.
-    
-    $hashedNames = sha1(join('', $this->getPostMetaNames()));
-    $snapshotName = $this->getFullPostMetaName($hashedNames);
-    
-    // for option names, the codex tells us not to exceed 64 characters for
-    // option names (even though the column has a type of VARCHAR(191)).
-    // but, for post meta, no such limit is mentioned.  the meta key column
-    // has at type of VARCHAR(255) but we'll stick with 64 for some parity
-    // between this and the other trait.  finally, notice that we add an
-    // underscore in front of this meta key; that's to make sure it's
-    // hidden (see http://tiny.cc/55i3iz for more information).
-    
-    $snapshotName = '_' . substr($snapshotName, 0, 63);
-    return ($this->postMetaSnapshotName = $snapshotName);
-  }
-  
-  /**
-   * getPostMetaNamePrefix
-   *
-   * Returns the prefix that that is used to differentiate the post meta for
-   * this handler's sphere of influence from others.  By default, we return
-   * an empty string, but we assume that this will likely get overridden.
-   * Public in case an agent needs to ask their handler what prefix to use.
-   *
-   * @return string
-   */
-  public function getPostMetaNamePrefix(): string
-  {
-    return '';
-  }
-  
-  /**
-   * getFullPostMetaName
-   *
    * Returns the full post meta name used in the database rather than the
    * more convenient, more human-readable version we use in our code.
    *
-   * @param string $postMeta
+   * @param string $metaKey
    *
    * @return string
    */
-  protected function getFullPostMetaName(string $postMeta): string
+  protected function getFullPostMetaName(string $metaKey): string
   {
-    $postMeta = trim($postMeta);
+    $metaKey = trim($metaKey);
     
     // if the first character of our post meta name is an underscore, we make
     // sure to move it to the beginning of the return value here.  this makes
-    // sure that this metadata remains hidden in the database even after we
-    // prefix it.  otherwise, we can just prefix the meta name without any
-    // additional rigamarole.
+    // sure that this metadatum remains hidden even after we prefix it.
     
-    return str_starts_with($postMeta, '_')
-      ? '_' . $this->getPostMetaNamePrefix() . substr($postMeta, 1)
-      : $this->getPostMetaNamePrefix() . $postMeta;
+    return str_starts_with($metaKey, '_')
+      ? "_$this->metaKeyKeyPrefix" . substr($metaKey, 1)
+      : "$this->metaKeyKeyPrefix$metaKey";
   }
   
   /**
@@ -250,15 +154,15 @@ trait PostMetaManagementTrait
    * surrounding scope allowing us to override this, e.g. for term meta.
    *
    * @param int    $postId
-   * @param string $postMeta
+   * @param string $metaKey
    * @param mixed  $default
    * @param bool   $single
    *
    * @return mixed
    */
-  protected function retrievePostMeta(int $postId, string $postMeta, mixed $default = '', bool $single = true): mixed
+  protected function retrievePostMeta(int $postId, string $metaKey, mixed $default = '', bool $single = true): mixed
   {
-    $meta = get_post_meta($postId, $postMeta, $single);
+    $meta = get_post_meta($postId, $metaKey, $single);
     
     // single meta fields return an empty string when they don't exist;
     // non-single fields return an empty array.  so, based on the state of
@@ -294,13 +198,13 @@ trait PostMetaManagementTrait
    * If we're using the cache, we add this postMeta/value pair to it.
    *
    * @param int    $postId
-   * @param string $postMeta
+   * @param string $metaKey
    * @param mixed  $value
    * @param bool   $single
    *
    * @return void
    */
-  protected function maybeCachePostMeta(int $postId, string $postMeta, mixed $value, bool $single = true): void
+  protected function maybeCachePostMeta(int $postId, string $metaKey, mixed $value, bool $single = true): void
   {
     if ($this->usePostMetaCache) {
       if ($single) {
@@ -308,14 +212,14 @@ trait PostMetaManagementTrait
         // if we're storing a single post meta value, we put it
         // directly into our cache at this ID/key pair.
         
-        $this->postMetaCache[$postId][$postMeta] = $value;
+        $this->postMetaCache[$postId][$metaKey] = $value;
       } else {
         
         // otherwise, we put an array at the pair, and put this value
         // in it.  that way, if there were earlier values maintained
         // at this ID/key pair, then we don't obliterate them.
         
-        $this->postMetaCache[$postId][$postMeta][] = $value;
+        $this->postMetaCache[$postId][$metaKey][] = $value;
       }
     }
   }
@@ -336,21 +240,21 @@ trait PostMetaManagementTrait
    */
   public function getAllPostMeta(int $postId, bool $single = true, bool $transform = true): array
   {
-    foreach ($this->getPostMetaNames() as $postMetaName) {
+    foreach ($this->getPostMetaNames() as $metaKeyName) {
       
       // we don't have to worry about accessing the cache here because,
       // if we're using it, the getPostMeta method will use it
       // internally.
       
-      $postMeta[$postMetaName] = $this->getPostMeta($postId, $postMetaName, '', $single, $transform);
+      $metaKey[$metaKeyName] = $this->getPostMeta($postId, $metaKeyName, '', $single, $transform);
     }
     
     // just in case someone calls this function on a handler that doesn't
     // have any post meta to retrieve, we'll need to use the null
     // coalescing operator to ensure that we return an empty array in the
-    // event that $postMeta is not defined in the above loop.
+    // event that $metaKey is not defined in the above loop.
     
-    return $postMeta ?? [];
+    return $metaKey ?? [];
   }
   
   /**
@@ -395,9 +299,9 @@ trait PostMetaManagementTrait
       // empties to avoid conflicts with transformer method parameter
       // type hints.
       
-      foreach ($snapshot as $postMeta => &$value) {
+      foreach ($snapshot as $metaKey => &$value) {
         if (!empty($value)) {
-          $value = $this->transformer->transformFromStorage($postMeta, $value);
+          $value = $this->transformer->transformFromStorage($metaKey, $value);
         }
       }
     }
@@ -413,7 +317,7 @@ trait PostMetaManagementTrait
    * prefix before calling the storePostMeta method and returning its results.
    *
    * @param int    $postId
-   * @param string $postMeta
+   * @param string $metaKey
    * @param mixed  $value
    * @param mixed  $prevValue
    * @param bool   $transform
@@ -422,21 +326,21 @@ trait PostMetaManagementTrait
    * @throws HandlerException
    * @throws TransformerException
    */
-  public function updatePostMeta(int $postId, string $postMeta, mixed $value, mixed $prevValue = '', bool $transform = true): bool
+  public function updatePostMeta(int $postId, string $metaKey, mixed $value, mixed $prevValue = '', bool $transform = true): bool
   {
     // since we transform our $value before we cram it in the database,
     // it's easier for us to (maybe) add it to our cache first.  that way,
     // we have the value the visitor sent us in memory, and we don't have to
     // remember to un-transform it before using it elsewhere.
     
-    $this->maybeCachePostMeta($postId, $postMeta, $value);
+    $this->maybeCachePostMeta($postId, $metaKey, $value);
     
     // it's still hard to make a trait know about the methods that are
     // available in the classes in which it might be used.  so, we won't
     // use the isDebug method here, we'll just execute the same command
     // that it does with respect to the WP_DEBUG constant.
     
-    if ($this->isPostMetaValid($postMeta, defined('WP_DEBUG') && WP_DEBUG)) {
+    if ($this->isPostMetaValid($metaKey, defined('WP_DEBUG') && WP_DEBUG)) {
       
       // if we can transform, and we have a non-empty value, we pass it
       // through our transformer here and let that object do what it
@@ -444,10 +348,10 @@ trait PostMetaManagementTrait
       // transformer method parameter type hints.
       
       $value = $this->canTransformPostMeta($transform) && !empty($value)
-        ? $this->transformer->transformForStorage($postMeta, $value)
+        ? $this->transformer->transformForStorage($metaKey, $value)
         : $value;
       
-      $fullPostMetaName = $this->getFullPostMetaName($postMeta);
+      $fullPostMetaName = $this->getFullPostMetaName($metaKey);
       return $this->storePostMeta($postId, $fullPostMetaName, $value, $prevValue);
     }
     
@@ -461,15 +365,15 @@ trait PostMetaManagementTrait
    * behavior can be overridden, e.g. for the storage of term meta.
    *
    * @param int    $postId
-   * @param string $postMeta
+   * @param string $metaKey
    * @param mixed  $value
    * @param mixed  $prevValue
    *
    * @return bool
    */
-  protected function storePostMeta(int $postId, string $postMeta, mixed $value, mixed $prevValue = ''): bool
+  protected function storePostMeta(int $postId, string $metaKey, mixed $value, mixed $prevValue = ''): bool
   {
-    return update_post_meta($postId, $postMeta, $value, $prevValue);
+    return update_post_meta($postId, $metaKey, $value, $prevValue);
   }
   
   /**
@@ -490,7 +394,7 @@ trait PostMetaManagementTrait
   public function updateAllPostMeta(int $postId, array $values, bool $transform = true): bool
   {
     $success = true;
-    foreach ($values as $postMeta => $value) {
+    foreach ($values as $metaKey => $value) {
       
       // the updatePostMeta method returns true when it updates our
       // post meta.  we Boolean AND that value with the current value of
@@ -499,7 +403,7 @@ trait PostMetaManagementTrait
       // hit a problem, it'll be reset and will remain so because false
       // AND anything is false.
       
-      $success = $success && $this->updatePostMeta($postId, $postMeta, $value, '', $transform);
+      $success = $success && $this->updatePostMeta($postId, $metaKey, $value, '', $transform);
     }
     
     return $success;
@@ -538,9 +442,9 @@ trait PostMetaManagementTrait
       // when it completes.  like elsewhere, we skip empties to avoid
       // conflicting with transformer method parameter type hints.
       
-      foreach ($values as $postMeta => &$value) {
+      foreach ($values as $metaKey => &$value) {
         if (!empty($value)) {
-          $value = $this->transformer->transformForStorage($postMeta, $value);
+          $value = $this->transformer->transformForStorage($metaKey, $value);
         }
       }
     }
@@ -551,11 +455,11 @@ trait PostMetaManagementTrait
   /**
    * postMetaValueMatches
    *
-   * Returns true if the $postMeta's value in the database matches $value.
+   * Returns true if the $metaKey's value in the database matches $value.
    * This is useful when determining whether or not an update to this postMeta
    * is necessary.
    *
-   * @param string $postMeta
+   * @param string $metaKey
    * @param mixed  $value
    * @param bool   $transform
    *
@@ -563,7 +467,7 @@ trait PostMetaManagementTrait
    * @throws HandlerException
    * @throws TransformerException
    */
-  public function postMetaValueMatches(string $postMeta, mixed $value, bool $transform = true): bool
+  public function postMetaValueMatches(string $metaKey, mixed $value, bool $transform = true): bool
   {
     // we don't want our handler to transform the value of $field as it
     // comes out of the database.  doing so would likely mean that it would
@@ -572,7 +476,7 @@ trait PostMetaManagementTrait
     // the getPostMeta method which prevents it from performing its
     // transformations.
     
-    return $this->getPostMeta($postMeta, '', $transform) === $value;
+    return $this->getPostMeta($metaKey, '', $transform) === $value;
   }
   
   /**
@@ -581,23 +485,23 @@ trait PostMetaManagementTrait
    * Deletes a post meta value from the database.
    *
    * @param int    $postId
-   * @param string $postMeta
-   * @param mixed  $postMetaValue
+   * @param string $metaKey
+   * @param mixed  $metaKeyValue
    *
    * @return bool|null
    * @throws HandlerException
    */
-  public function deletePostMeta(int $postId, string $postMeta, mixed $postMetaValue = ''): ?bool
+  public function deletePostMeta(int $postId, string $metaKey, mixed $metaKeyValue = ''): ?bool
   {
-    if ($this->isPostMetaValid($postMeta, defined('WP_DEBUG') && WP_DEBUG)) {
+    if ($this->isPostMetaValid($metaKey, defined('WP_DEBUG') && WP_DEBUG)) {
       
       // if our post meta is valid, i.e. it's managed by this plugin,
       // then we'll delete it.  maybe we delete it from the cache as
       // well.
       
-      $this->maybeDeleteCachedPostMeta($postId, $postMeta);
-      $fullPostMetaName = $this->getFullPostMetaName($postMeta);
-      return $this->removePostMeta($postId, $fullPostMetaName, $postMetaValue);
+      $this->maybeDeleteCachedPostMeta($postId, $metaKey);
+      $fullPostMetaName = $this->getFullPostMetaName($metaKey);
+      return $this->removePostMeta($postId, $fullPostMetaName, $metaKeyValue);
     }
     
     // if our post meta wasn't valid, then we didn't do anything.  we could
@@ -614,35 +518,35 @@ trait PostMetaManagementTrait
    * Removes a cached post meta value from the cache if necessary.
    *
    * @param int    $postId
-   * @param string $postMeta
-   * @param mixed  $postMetaValue
+   * @param string $metaKey
+   * @param mixed  $metaKeyValue
    *
    * @return void
    */
-  protected function maybeDeleteCachedPostMeta(int $postId, string $postMeta, mixed $postMetaValue = ''): void
+  protected function maybeDeleteCachedPostMeta(int $postId, string $metaKey, mixed $metaKeyValue = ''): void
   {
-    if ($this->isPostMetaCached($postId, $postMeta)) {
-      if (empty($postMetaValue)) {
+    if ($this->isPostMetaCached($postId, $metaKey)) {
+      if (empty($metaKeyValue)) {
         
         // if our value is empty, that means we want to get rid of the
         // entire post meta key from the database.  therefore, we also
         // get rid of it from our cache.
         
-        unset($this->postMetaCache[$postId][$postMeta]);
+        unset($this->postMetaCache[$postId][$metaKey]);
       } else {
         
         // if it wasn't empty, then we want to find and remove just
         // that value.  if the value can't be found at or within this
         // ID/key pair, then we do nothing.
         
-        if (!is_array($this->postMetaCache[$postId][$postMeta])) {
-          if ($this->postMetaCache[$postId][$postMeta] === $postMetaValue) {
-            unset($this->postMetaCache[$postId][$postMeta]);
+        if (!is_array($this->postMetaCache[$postId][$metaKey])) {
+          if ($this->postMetaCache[$postId][$metaKey] === $metaKeyValue) {
+            unset($this->postMetaCache[$postId][$metaKey]);
           }
         } else {
-          foreach ($this->postMetaCache[$postId][$postMeta] as $i => $value) {
-            if ($value === $postMetaValue) {
-              unset($this->postMetaCache[$postId][$postMeta][$i]);
+          foreach ($this->postMetaCache[$postId][$metaKey] as $i => $value) {
+            if ($value === $metaKeyValue) {
+              unset($this->postMetaCache[$postId][$metaKey][$i]);
             }
           }
         }
@@ -658,14 +562,14 @@ trait PostMetaManagementTrait
    * directly (e.g. if we make a user meta management trait).
    *
    * @param int    $postId
-   * @param string $postMeta
-   * @param mixed  $postMetaValue
+   * @param string $metaKey
+   * @param mixed  $metaKeyValue
    *
    * @return bool
    */
-  protected function removePostMeta(int $postId, string $postMeta, mixed $postMetaValue = ''): bool
+  protected function removePostMeta(int $postId, string $metaKey, mixed $metaKeyValue = ''): bool
   {
-    return delete_post_meta($postId, $postMeta, $postMetaValue);
+    return delete_post_meta($postId, $metaKey, $metaKeyValue);
   }
   
   /**
@@ -676,14 +580,14 @@ trait PostMetaManagementTrait
    * key.  This method allows that capability using a familiar WordPress name.
    *
    * @param int    $postId
-   * @param string $postMeta
-   * @param mixed  $postMetaValue
+   * @param string $metaKey
+   * @param mixed  $metaKeyValue
    * @param bool   $unique
    *
    * @return bool
    * @throws HandlerException
    */
-  public function addPostMeta(int $postId, string $postMeta, mixed $postMetaValue = '', bool $unique = false): bool
+  public function addPostMeta(int $postId, string $metaKey, mixed $metaKeyValue = '', bool $unique = false): bool
   {
     $success = false;
     
@@ -691,10 +595,10 @@ trait PostMetaManagementTrait
     // with, we'll create a record for it in the database and maybe add it to
     // the cache.
     
-    if ($this->isPostMetaValid($postMeta, defined('WP_DEBUG') && WP_DEBUG)) {
-      $fullPostMetaName = $this->getFullPostMetaName($postMeta);
-      $success = $this->createPostMeta($postId, $fullPostMetaName, $postMetaValue, $unique);
-      $this->maybeCachePostMeta($postId, $postMeta, $postMetaValue, $unique);
+    if ($this->isPostMetaValid($metaKey, defined('WP_DEBUG') && WP_DEBUG)) {
+      $fullPostMetaName = $this->getFullPostMetaName($metaKey);
+      $success = $this->createPostMeta($postId, $fullPostMetaName, $metaKeyValue, $unique);
+      $this->maybeCachePostMeta($postId, $metaKey, $metaKeyValue, $unique);
     }
     
     return $success;
@@ -708,19 +612,19 @@ trait PostMetaManagementTrait
    * overwritten elsewhere.
    *
    * @param int    $postId
-   * @param string $postMeta
-   * @param string $postMetaValue
+   * @param string $metaKey
+   * @param string $metaKeyValue
    * @param bool   $unique
    *
    * @return bool
    */
-  protected function createPostMeta(int $postId, string $postMeta, string $postMetaValue, bool $unique): bool
+  protected function createPostMeta(int $postId, string $metaKey, string $metaKeyValue, bool $unique): bool
   {
     // the add_post_meta function in core returns the meta ID it creates on
     // success and false otherwise.  since the IDs will always be truth-y, we
     // can simply cast the return value as a boolean to always return true
     // for success instead of the number.
     
-    return (bool) add_post_meta($postId, $postMeta, $postMetaValue, $unique);
+    return (bool) add_post_meta($postId, $metaKey, $metaKeyValue, $unique);
   }
 }

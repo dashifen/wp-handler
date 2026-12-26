@@ -4,94 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7f549e73d5d0ba55f3674188c33a33c7",
+    "content-hash": "7a3f563a6fe40a715ef4c252c38f04cf",
     "packages": [
-        {
-            "name": "dashifen/cache",
-            "version": "1.1.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/dashifen/cache.git",
-                "reference": "2f80788ae6ce55f2729ab4321d75c2283f348e82"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/dashifen/cache/zipball/2f80788ae6ce55f2729ab4321d75c2283f348e82",
-                "reference": "2f80788ae6ce55f2729ab4321d75c2283f348e82",
-                "shasum": ""
-            },
-            "require": {
-                "dashifen/exception": "^2.0",
-                "php": ">=8.4",
-                "psr/simple-cache": "^3.0"
-            },
-            "type": "project",
-            "autoload": {
-                "psr-4": {
-                    "Dashifen\\Caching\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "David Dashifen Kees",
-                    "email": "dashifen@dashifen.com",
-                    "role": "developer"
-                }
-            ],
-            "description": "A rudimentary caching mechanism that stores expensive-to-compute information in memory while producing an HTTP response.",
-            "support": {
-                "issues": "https://github.com/dashifen/cache/issues",
-                "source": "https://github.com/dashifen/cache/tree/1.1.0"
-            },
-            "time": "2026-12-24T20:17:45+00:00",
-            "published-time": "2026-12-24T20:18:02+00:00"
-        },
-        {
-            "name": "dashifen/case-changing-trait",
-            "version": "1.0.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/dashifen/case-changing-trait.git",
-                "reference": "950e54a87a77f0fc960ad4c2d3e43e4cde04e144"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/dashifen/case-changing-trait/zipball/950e54a87a77f0fc960ad4c2d3e43e4cde04e144",
-                "reference": "950e54a87a77f0fc960ad4c2d3e43e4cde04e144",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">= 7.4"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Dashifen\\CaseChangingTrait\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "David Dashifen Kees",
-                    "email": "dashifen@dashifen.com",
-                    "role": "developer"
-                }
-            ],
-            "description": "A PHP trait that converts between common programming character cases.",
-            "support": {
-                "issues": "https://github.com/dashifen/case-changing-trait/issues",
-                "source": "https://github.com/dashifen/case-changing-trait/tree/1.0.1"
-            },
-            "time": "2021-04-07T12:54:46+00:00",
-            "published-time": "2021-04-07T12:56:46+00:00"
-        },
         {
             "name": "dashifen/collection",
             "version": "4.0.0",
@@ -348,58 +262,6 @@
             },
             "time": "2026-12-13T01:36:18+00:00",
             "published-time": "2026-12-25T18:29:49+00:00"
-        },
-        {
-            "name": "psr/simple-cache",
-            "version": "3.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/php-fig/simple-cache.git",
-                "reference": "764e0b3939f5ca87cb904f570ef9be2d78a07865"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/php-fig/simple-cache/zipball/764e0b3939f5ca87cb904f570ef9be2d78a07865",
-                "reference": "764e0b3939f5ca87cb904f570ef9be2d78a07865",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=8.0.0"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "3.0.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Psr\\SimpleCache\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "PHP-FIG",
-                    "homepage": "https://www.php-fig.org/"
-                }
-            ],
-            "description": "Common interfaces for simple caching",
-            "keywords": [
-                "cache",
-                "caching",
-                "psr",
-                "psr-16",
-                "simple-cache"
-            ],
-            "support": {
-                "source": "https://github.com/php-fig/simple-cache/tree/3.0.0"
-            },
-            "time": "2021-10-29T13:26:27+00:00",
-            "published-time": "2021-10-29T13:27:19+00:00"
         }
     ],
     "packages-dev": [],
