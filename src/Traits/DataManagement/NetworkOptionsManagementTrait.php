@@ -16,8 +16,6 @@ trait NetworkOptionsManagementTrait
   use OptionsManagementTrait;
   
   /**
-   * retrieveOption
-   *
    * Overrides the single-site based method of the OptionsManagement trait
    * so that this trait retrieves network options.
    *
@@ -32,8 +30,6 @@ trait NetworkOptionsManagementTrait
   }
   
   /**
-   * storeOption
-   *
    * Overrides the single-site based method of the OptionsManagement trait
    * so that this trait stores network options.
    *
@@ -44,12 +40,11 @@ trait NetworkOptionsManagementTrait
    */
   protected function storeOption(string $option, mixed $value): bool
   {
-    return update_site_option($option, $value);
+    return update_site_option($option, $value)
+      || get_site_option($option) === $value;
   }
   
   /**
-   * deleteOption
-   *
    * Overrides the single-site based method of the OptionsManagement trait
    * so that this trait deletes network options instead.
    *
