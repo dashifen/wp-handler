@@ -251,7 +251,7 @@ abstract class AbstractThemeHandler extends AbstractHandler implements ThemeHand
     if (!is_child_theme()) {
       $themeName = $this->getReflectionMethod('name');
       throw new HandlerException("$themeName is not a child theme.",
-        HandlerException::NOT_A_CHILD);
+        HandlerException::NOT_CHILD_THEME);
     }
     
     // now that we've confirmed this is a child theme, all we need to do is

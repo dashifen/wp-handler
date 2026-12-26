@@ -60,12 +60,17 @@ trait OptionsManagementTrait
       // pass it through our transformer.  if it doesn't have anything to do
       // for this option, it'll pass it right back to us.
       
-      $value = $this->canTransformOptions && !empty($value)
+      return $this->canTransformOptions && !empty($value)
         ? $this->transformer->transformFromStorage($option, $value)
         : $value;
     }
     
-    return $value ?? $default;
+    // if the option was not valid, and we didn't throw an exception (because
+    // this isn't a debugging environment), then we return null.  this makes
+    // sure we can differentiate between getting a value (or the default) back
+    // and an invalid option even in production environments.
+    
+    return null;
   }
   
   /**
@@ -167,10 +172,10 @@ trait OptionsManagementTrait
    * @param string $option
    * @param mixed  $value
    *
-   * @return bool
+   * @return bool|null
    * @throws HandlerException
    */
-  public function updateOption(string $option, mixed $value): bool
+  public function updateOption(string $option, mixed $value): ?bool
   {
     if ($this->isOptionValid($option)) {
       
@@ -185,7 +190,12 @@ trait OptionsManagementTrait
       return $this->storeOption($this->getFullOptionName($option), $value);
     }
     
-    return false;
+    // like when we get options, when we try to update an invalid option in
+    // a production environment, we will not have thrown an exception from
+    // within isOptionValid.  therefore, we return null here so that we can
+    // differentiate between attempts to update valid and invalid options.
+    
+    return null;
   }
   
   /**
@@ -198,10 +208,17 @@ trait OptionsManagementTrait
    * @param mixed  $value
    *
    * @return bool
+   * @throws HandlerException
    */
   protected function storeOption(string $option, mixed $value): bool
   {
-    return update_option($option, $value);
+    // update_option returns false if the option value in the database matches
+    // $value.  but, we don't want to consider that a failure to update here.
+    // so we return its results OR'd with a check for the value's equivalency
+    // here.  thus, a false would only be returned if update_option returns
+    // false and the values in the database and here do not match.
+    
+    return update_option($option, $value) || $this->getOption($option) === $value;
   }
   
   /**
@@ -275,7 +292,7 @@ trait OptionsManagementTrait
    * @return bool|null
    * @throws HandlerException
    */
-  protected function removeAllOptions(): ?bool
+  protected function deleteAllOptions(): ?bool
   {
     $options = $this->getOptionNames();
     if (sizeof($options) === 0) {

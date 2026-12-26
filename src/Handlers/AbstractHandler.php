@@ -123,7 +123,7 @@ abstract class AbstractHandler implements HandlerInterface
     if (empty($action)) {
       throw new HandlerException(
         "Unable to determine action/filter at which $method was called",
-        HandlerException::INAPPROPRIATE_CALL
+        HandlerException::INVALID_CALLBACK
       );
     }
     
@@ -145,12 +145,12 @@ abstract class AbstractHandler implements HandlerInterface
           
           if ($hook->hook !== $action) {
             throw new HandlerException("$method is hooked, but not via $action",
-              HandlerException::INAPPROPRIATE_CALL);
+              HandlerException::INVALID_CALLBACK);
           }
           
           if ($hook->priority !== $priority) {
             throw new HandlerException("$method is hooked, but not at $priority",
-              HandlerException::INAPPROPRIATE_CALL);
+              HandlerException::INVALID_CALLBACK);
           }
         }
         
