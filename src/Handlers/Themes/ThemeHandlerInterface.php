@@ -8,6 +8,9 @@ use Dashifen\WP\Framework\DataObjects\MenuItems\SubmenuItem;
 
 interface ThemeHandlerInterface extends HandlerInterface
 {
+  protected(set) string $stylesheetDir { get; }
+  protected(set) string $stylesheetUrl { get; }
+  
   /**
    * Returns information about this theme using wp_get_theme.
    *

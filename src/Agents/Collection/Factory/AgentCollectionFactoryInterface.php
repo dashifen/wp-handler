@@ -2,61 +2,41 @@
 
 namespace Dashifen\WP\Framework\Agents\Collection\Factory;
 
-use Dashifen\Repository\RepositoryException;
 use Dashifen\WP\Framework\Handlers\HandlerInterface;
-use Dashifen\WP\Framework\Agents\Collection\AgentCollectionException;
 use Dashifen\WP\Framework\Agents\Collection\AgentCollectionInterface;
-use Dashifen\WP\Framework\DataTransferObjects\AgentDefinition\AgentDefinition;
+use Dashifen\WP\Framework\DataObjects\AgentDefinition\AgentDefinition;
 
 interface AgentCollectionFactoryInterface
 {
   /**
-   * produceAgentCollection
-   *
    * Returns an agent collection with agents linked to
    *
    * @param HandlerInterface $handler
    *
    * @return AgentCollectionInterface
-   * @throws AgentCollectionException
    */
   public function produceAgentCollection(HandlerInterface $handler): AgentCollectionInterface;
   
   /**
-   * registerAgent
-   *
-   * A convenience method that constructs an AgentDefinition based on this
-   * method's parameters and then passes it to the registerAgentDefinition
-   * method below.
+   * Registers a single agent which will be instantiated as a part of this
+   * collection when it is produced.
    *
    * @param string $agent
    * @param array  ...$parameters
    *
    * @return void
-   * @throws RepositoryException
    */
   public function registerAgent(string $agent, ...$parameters): void;
   
   /**
-   * registerAgentDefinition
+   * Registers multiple agents, that must use the same parameters, all of
+   * which will be instantiated as ap art of this collection when it is
+   * produced.
    *
-   * Given the definition for an Agent, stores it so that we can produce a
-   * collection including it later.
-   *
-   * @param AgentDefinition $agent
-   *
-   * @return void
-   */
-  public function registerAgentDefinition(AgentDefinition $agent): void;
-  
-  /**
-   * registerAgentDefinitions
-   *
-   * Given an array of agent definitions, registers them.
-   *
-   * @param AgentDefinition[] $agents
+   * @param array $agents
+   * @param array ...$parameters
    *
    * @return void
    */
-  public function registerAgentDefinitions(array $agents): void;
+  public function registerAgents(array $agents, ...$parameters): void;
 }

@@ -21,8 +21,8 @@ abstract class AbstractHandler implements HandlerInterface
 {
   use WPDebuggingTrait;
   
-  protected(set) HookCollectionInterface $hookCollection;
-  protected(set) AgentCollectionInterface $agentCollection;
+  protected HookCollectionInterface $hookCollection;
+  protected AgentCollectionInterface $agentCollection;
   
   // our reflection is protected because extensions might want to use it.  the
   // first time we try to get it, it'll be unset causing the ternary statement
@@ -35,7 +35,7 @@ abstract class AbstractHandler implements HandlerInterface
       : $this->handlerReflection;
   }
   
-  // we'll similarly "lazy load" our reflection methods, but these are private
+  // we'll similarly "lazy set" our reflection methods, but these are private
   // because this is where we check for method validity. when we need them the
   // first time, we use the reflection to get the object's public and protected
   // methods, i.e. the ones that are viable callbacks in our setup. then, we
@@ -74,32 +74,27 @@ abstract class AbstractHandler implements HandlerInterface
   private static array $initialized = [];
   
   /**
-   * AbstractHandler constructor.
+   * The abstract handler constructor promotes each of its parameters to
+   * properties using setters to use objects sent here from the calling scope
+   * or the baseline factories by default.
    *
    * @param HookFactoryInterface|null           $hookFactory
    * @param HookCollectionFactoryInterface|null $hookCollectionFactory
    */
   public function __construct(
     protected(set) ?HookFactoryInterface $hookFactory = null {
-      
-      // in the vast majority of cases, the baseline HookFactory object is what
-      // we're going to need.  but, the use of null coalescing operator will
-      // preserve an alternate factory if $value isn't null and default to the
-      // baseline if its.
-      
       set => $value ?? new HookFactory;
     },
-    ?HookCollectionFactoryInterface $hookCollectionFactory = null
+    protected(set) ?HookCollectionFactoryInterface $hookCollectionFactory = null {
+      set => $value ?? new HookCollectionFactory;
+    }
   ) {
+    // we want each handler (or agent) to have its own hook collection.  we
+    // can pass around the factory, but the hook collections should be unique
+    // per object.  so, here we use it to set our private hook collection, and
+    // we can use and re-use the same factory.
     
-    // like the hook factory, the baseline HookCollectionFactory is probably
-    // sufficient.  so, a similar use of the null coalescing operator as in the
-    // setter above allows use to use either the parameter or the baseline to
-    // produce our hook collection.  once we produce that collection, we don't
-    // need the factory anymore.
-    
-    $this->hookCollection = ($hookCollectionFactory ?? new HookCollectionFactory)
-      ->produceHookCollection();
+    $this->hookCollection = $this->hookCollectionFactory->produceHookCollection();
   }
   
   /**

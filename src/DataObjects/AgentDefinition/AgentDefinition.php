@@ -3,9 +3,7 @@
 namespace Dashifen\WP\Framework\DataObjects\AgentDefinition;
 
 use Dashifen\DTO\Traits\DataTransferTrait;
-use Dashifen\WP\Framework\Agents\AbstractAgent;
-use Dashifen\WP\Framework\Agents\AbstractThemeAgent;
-use Dashifen\WP\Framework\Agents\AbstractPluginAgent;
+use Dashifen\WP\Framework\Agents\AgentInterface;
 
 class AgentDefinition
 {
@@ -47,8 +45,7 @@ class AgentDefinition
   }
   
   /**
-   * Returns true if $object is an extension of any abstract, agent-related
-   * classes: AbstractAgent, AbstractPluginAgent, or AbstractThemeAgent.
+   * Returns true if $object implements the AgentInterface.
    *
    * @param string $object
    *
@@ -57,17 +54,7 @@ class AgentDefinition
    */
   private function isAgent(string $object): true
   {
-    // the PHP 8.4 function, array_any, returns true if any of the items in the
-    // array return a true from the callback function.  we'll make an array of
-    // the valid parents for an Agent, and the callback can just check if our
-    // $object is a subclass of at least one of them.
-    
-    $parents = [AbstractAgent::class, AbstractPluginAgent::class,
-      AbstractThemeAgent::class];
-    
-    $isParent = fn($validAgent) => is_subclass_of($this, $validAgent);
-
-    return array_any($parents, $isParent)
+    return in_array(AgentInterface::class, class_implements($object))
       || throw new AgentDefinitionException(
         sprintf('%s is not an Agent.', array_last(explode("\\", $object))),
         AgentDefinitionException::NOT_AN_AGENT

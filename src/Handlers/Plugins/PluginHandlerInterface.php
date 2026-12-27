@@ -14,6 +14,9 @@ use Dashifen\WP\Framework\Handlers\Themes\ThemeHandlerInterface;
  */
 interface PluginHandlerInterface extends ThemeHandlerInterface
 {
+  protected(set) string $pluginDir { get; }
+  protected(set) string $pluginUrl { get; }
+  
   /**
    * Returns information about this plugin via get_plugin_data.
    *

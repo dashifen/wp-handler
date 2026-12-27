@@ -6,65 +6,26 @@ use Dashifen\WP\Framework\Handlers\Themes\AbstractThemeHandler;
 use Dashifen\WP\Framework\Handlers\Themes\ThemeHandlerInterface;
 
 /**
- * Class AbstractPluginService
- *
- * The purpose of a Service is to provide a narrowly focused set of behaviors
- * that can be severed from the main Theme code to help identify and separate
- * responsibilities.  They are, for all intents and purposes, simply other
- * Handlers, but these must be constructed with a link to the other Handler
- * that they serve.
- *
- * @package Dashifen\WP\Framework\Handlers\Services
+ * Theme agents are used by theme handlers to "off-load" sets of behaviors so
+ * that each object can have a single responsibility.  For example, one agent
+ * might handle asset registration and queuing while another might enable (or
+ * disable) core features.
  */
 abstract class AbstractThemeAgent extends AbstractThemeHandler implements AgentInterface
 {
-  protected ThemeHandlerInterface $handler;
-  
+  public string $stylesheetDir { get => $this->handler->stylesheetDir; }
+  public string $stylesheetUrl { get => $this->handler->stylesheetUrl; }
+
   /**
-   * AbstractPluginService constructor.
+   * The AbstractThemeAgent receives a theme Handler as a parameter and
+   * promotes it to a property.  It then uses that Handler's hook and hook
+   * collection factories to initialize some of its other properties because
+   * Agents use the same type of hook objects that their Handler does.
    *
    * @param ThemeHandlerInterface $handler
    */
-  public function __construct(ThemeHandlerInterface $handler)
+  public function __construct(protected ThemeHandlerInterface $handler)
   {
-    // agents are meant to help their handler.  thus, we assume that any
-    // agent that's in use by a handler uses the same type of hook object
-    // as the handler.  in other words, we can get the handler's hook
-    // factory and just use that here, too.  similarly, we assume that
-    // they'll use the same type of hook collection, so we can pass the
-    // handlers collection factory over to them as well.
-    
-    parent::__construct(
-      $handler->getHookFactory(),
-      $handler->getHookCollectionFactory()
-    );
-    
-    $this->handler = $handler;
-  }
-  
-  /**
-   * getUrl
-   *
-   * Returns the URL that corresponds to the folder in which this Service's
-   * handler is located.
-   *
-   * @return string
-   */
-  public function getStylesheetUrl(): string
-  {
-    return $this->handler->getStylesheetUrl();
-  }
-  
-  /**
-   * getDir
-   *
-   * Returns the filesystem path to the folder in which this Service's
-   * handler is located.
-   *
-   * @return string
-   */
-  public function getStylesheetDir(): string
-  {
-    return $this->handler->stylesheetDir;
+    parent::__construct($handler->hookFactory, $handler->hookCollectionFactory);
   }
 }

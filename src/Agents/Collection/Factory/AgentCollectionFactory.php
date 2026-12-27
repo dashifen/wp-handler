@@ -3,11 +3,10 @@
 namespace Dashifen\WP\Framework\Agents\Collection\Factory;
 
 use stdClass;
-use Dashifen\Repository\RepositoryException;
 use Dashifen\WP\Framework\Handlers\HandlerInterface;
 use Dashifen\WP\Framework\Agents\Collection\AgentCollection;
 use Dashifen\WP\Framework\Agents\Collection\AgentCollectionInterface;
-use Dashifen\WP\Framework\DataTransferObjects\AgentDefinition\AgentDefinition;
+use Dashifen\WP\Framework\DataObjects\AgentDefinition\AgentDefinition;
 
 class AgentCollectionFactory implements AgentCollectionFactoryInterface
 {
@@ -58,7 +57,7 @@ class AgentCollectionFactory implements AgentCollectionFactoryInterface
    *
    * This method provides an easy way to override the default use of the
    * AgentCollection object herein.  Just extend this object and override
-   * this method and you're good to go!
+   * this method, and you're good to go!
    *
    * @return AgentCollectionInterface
    */
