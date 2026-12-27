@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WP\Framework\Traits\DataManagement;
+namespace Dashifen\WP\Framework\Traits\Database;
 
 /**
  * Trait OptionsManagementTrait

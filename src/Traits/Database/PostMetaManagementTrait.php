@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WP\Framework\Traits\DataManagement;
+namespace Dashifen\WP\Framework\Traits\Database;
 
 use Dashifen\WP\Framework\Handlers\HandlerException;
 use Dashifen\Transformer\Storage\StorageTransformerInterface;

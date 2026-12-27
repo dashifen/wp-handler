@@ -12,6 +12,5 @@ class HandlerException extends Exception
   public const int UNKNOWN_META_KEY     = 4;
   public const int UNKNOWN_AGENT        = 5;
   public const int UNKNOWN_PLUGIN       = 6;
-  public const int NOT_CHILD_THEME      = 7;
-  public const int INCOMPLETE_MENU_ITEM = 8;
+  public const int INCOMPLETE_MENU_ITEM = 7;
 }

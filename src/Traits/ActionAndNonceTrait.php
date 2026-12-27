@@ -1,7 +1,14 @@
 <?php
 
-namespace Dashifen\WP\Framework\Traits\DataManagement;
+namespace Dashifen\WP\Framework\Traits;
 
+/**
+ * This trait helps settings pages for a theme or plugin by providing a
+ * standard way to create and manage traits.  If you're using the Settings API
+ * to its fullest extent, then you may not need this; core does a lot of this
+ * work behind the scenes.  But, if you, like Dash, don't really like that
+ * particular core API, then this trait might help you out.
+ */
 trait ActionAndNonceTrait
 {
   /**
@@ -97,7 +104,7 @@ trait ActionAndNonceTrait
   /**
    * Given the name of an action this visitor is attempting to perform, returns
    * the WP capability necessary to do so.  Here, we return manage_options for
-   * all actions, but users of this rait can override this behavior for more
+   * all actions, but users of this trait can override this behavior for more
    * specificity.  The no-inspection declaration turns off a PhpStorm warning
    * about this method not using $action at this time.
    *

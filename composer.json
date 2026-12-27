@@ -12,6 +12,9 @@
     }
   ],
   "autoload": {
+    "files": [
+      "src/framework-functions.php"
+    ],
     "psr-4": {
       "Dashifen\\WP\\Framework\\": "src"
     }
