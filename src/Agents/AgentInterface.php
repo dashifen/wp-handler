@@ -2,11 +2,20 @@
 
 namespace Dashifen\WP\Framework\Agents;
 
+/**
+ * This is the interface that identifies an agent as opposed to a handler.
+ * In code, they're very similar -- they're even composed by the same set of
+ * traits -- but in practice we want to think of them as separate.  If you
+ * produce an agent without using one of out abstract agent classes, make sure
+ * you implement this interface.
+ */
 interface AgentInterface
 {
-  // implementing this interface is what identifies an object as an agent.
-  // otherwise, because each agent extends the handler objects, there'd be no
-  // single way to identify them.  but, because the two abstract agent classes
-  // implement this, it becomes the one thing that all agents are guaranteed to
-  // have in common, even though it doesn't really do anything.
+  /**
+   * Confirms that this Handler has not been initialized before executing the
+   * abstract protected doInitialization method.
+   *
+   * @return void
+   */
+  public function initialize(): void;
 }

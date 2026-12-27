@@ -2,7 +2,7 @@
 
 namespace Dashifen\WP\Framework\Agents;
 
-use Dashifen\WP\Framework\Handlers\Plugins\AbstractPluginHandler;
+use Dashifen\WP\Framework\Traits\Framework\PluginInfoTrait;
 use Dashifen\WP\Framework\Handlers\Plugins\PluginHandlerInterface;
 
 /**
@@ -11,8 +11,10 @@ use Dashifen\WP\Framework\Handlers\Plugins\PluginHandlerInterface;
  * that creates a site's directory might have an agent that handles custom post
  * type registration while another handles the collection of directory data.
  */
-abstract class AbstractPluginAgent extends AbstractPluginHandler implements AgentInterface
+abstract class AbstractPluginAgent extends AbstractAgent
 {
+  use PluginInfoTrait;
+  
   public string $pluginDir { get => $this->handler->pluginDir; }
   public string $pluginUrl { get => $this->handler->pluginUrl; }
   
@@ -24,8 +26,8 @@ abstract class AbstractPluginAgent extends AbstractPluginHandler implements Agen
    *
    * @param PluginHandlerInterface $handler
    */
-  public function __construct(protected PluginHandlerInterface $handler)
+  public function __construct(PluginHandlerInterface $handler)
   {
-    parent::__construct($handler->hookFactory, $handler->hookCollectionFactory);
+    parent::__construct($handler);
   }
 }

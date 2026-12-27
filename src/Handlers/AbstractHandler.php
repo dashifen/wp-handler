@@ -6,6 +6,7 @@ use Dashifen\WP\Debugging\WPDebuggingTrait;
 use Dashifen\WP\Framework\Hooks\Factory\HookFactory;
 use Dashifen\WP\Framework\Hooks\Factory\HookFactoryInterface;
 use Dashifen\WP\Framework\Traits\Framework\HookManagementTrait;
+use Dashifen\WP\Framework\Traits\Framework\InitializationTrait;
 use Dashifen\WP\Framework\Agents\Collection\AgentCollectionInterface;
 use Dashifen\WP\Framework\Hooks\Collection\Factory\HookCollectionFactory;
 use Dashifen\WP\Framework\Hooks\Collection\Factory\HookCollectionFactoryInterface;
@@ -13,15 +14,9 @@ use Dashifen\WP\Framework\Agents\Collection\Factory\AgentCollectionFactoryInterf
 
 abstract class AbstractHandler implements HandlerInterface
 {
-  use HookManagementTrait, WPDebuggingTrait;
+  use HookManagementTrait, InitializationTrait, WPDebuggingTrait;
   
   protected AgentCollectionInterface $agentCollection;
-  
-  // this array is static, i.e. there can be only one of them, and it's
-  // private, so it'll only exist in this scope.  for more information, see the
-  // explanation in the final, public initialize method below.
-  
-  private static array $initialized = [];
   
   /**
    * The abstract handler constructor promotes each of its parameters to
@@ -34,11 +29,11 @@ abstract class AbstractHandler implements HandlerInterface
    * @param HookCollectionFactoryInterface|null $hookCollectionFactory
    */
   public function __construct(
-    protected(set) ?HookFactoryInterface $hookFactory = null {
+    ?HookFactoryInterface $hookFactory = null {
       set => $value ?? new HookFactory;
       get => $this->hookFactory;
     },
-    protected(set) ?HookCollectionFactoryInterface $hookCollectionFactory = null {
+    ?HookCollectionFactoryInterface $hookCollectionFactory = null {
       set => $value ?? new HookCollectionFactory;
       get => $this->hookCollectionFactory;
     }
@@ -63,41 +58,6 @@ abstract class AbstractHandler implements HandlerInterface
     
     $this->agentCollection = $agentCollectionFactory->produceAgentCollection($this);
   }
-  
-  /**
-   * Confirms that this Handler has not been initialized before executing the
-   * abstract protected doInitialization method.
-   *
-   * @return void
-   */
-  final public function initialize(): void
-  {
-    // the private, static $initialized array property keeps a list of the
-    // handlers and agents that have been initialized.  we use the class's name
-    // as the keys for the array so we can do an O(1) lookup.  so, if we find
-    // the static::class name in the array, we simply return.
-    
-    if (isset(self::$initialized[static::class])) {
-      return;
-    }
-    
-    // now we call the initialization method that extensions are required to
-    // implement because it's abstract.  when it completes, we indicate that
-    // this static::class has been initialized.  we do it after we get back
-    // here just in case there's something that interrupts the initialization
-    // but not the HTTP response (which is very unlikely).
-    
-    $this->initialization();
-    self::$initialized[static::class] = true;
-  }
-  
-  /**
-   * Uses addAction and/or addFilter to attach protected methods of this object
-   * to the ecosystem of WordPress action and filter hooks.
-   *
-   * @return void
-   */
-  abstract protected function initialization(): void;
   
   /**
    * This is merely an opinionated suggestion for how a Handler with Agents
