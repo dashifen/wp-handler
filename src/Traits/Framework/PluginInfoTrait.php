@@ -6,48 +6,21 @@ use function Dashifen\WP\Framework\removeHttpProtocol;
 
 trait PluginInfoTrait
 {
-  protected(set) string $pluginFilename;
+  // at the moment, there's no way to resolve property hooks between traits and
+  // the objects that use them if those objects want to override the hooks.
+  // since plugin handlers receive the plugin's filename as a constructor arg
+  // and plugin agents don't, the values for these properties is calculated
+  // differently between them.  because of the hook restriction outlined above,
+  // we call methods within these getters which can then be overridden in our
+  // agents.  they're public because agents need to access their handler's
+  // data, and without setters, they're readonly anyway.
   
-  // like in our abstract theme handler, many of these properties we lazy-set.
-  // when they're first requested, they're unset, so the ? side of the ternary
-  // statement executes which sets them to the value we need and returns it by
-  // side effect.  thereafter, the : side of the statement executes returning
-  // that same value.
-  
-  protected array $pluginData {
-    get => !isset($this->pluginData)
-      ? ($this->pluginData = get_plugin_data(WP_PLUGIN_DIR . "/$this->pluginFilename"))
-      : $this->pluginData;
+  public string $pluginUrl {
+    get => $this->getPluginUrl();
   }
   
-  // these three virtual properties all rely on the existence of the plugin
-  // filename, promoted to a property in the constructor below.  because the
-  // constructor requires the filename, and because the object must exist
-  // before we can access any other properties, we know we'll have the
-  // information we need here by the time anyone can ask for it.
-  
-  protected(set) string $pluginUrl {
-    get {
-      if (!isset($this->pluginUrl)) {
-        $coreUrl = $this->getCorePluginUrl();
-        $directory = array_first(explode('/', $this->pluginFilename));
-        $this->pluginUrl = removeHttpProtocol("$coreUrl/$directory");
-      }
-      
-      return $this->pluginUrl;
-    }
-  }
-  
-  protected(set) string $pluginDir {
-    get {
-      if (!isset($this->pluginDir)) {
-        $coreDir = $this->getCorePluginDir();
-        $directory = array_first(explode('/', $this->pluginFilename));
-        $this->pluginDir = wp_normalize_path("$coreDir/$directory");
-      }
-      
-      return $this->pluginDir;
-    }
+  public string $pluginDir {
+    get => $this->getPluginDir();
   }
   
   /**
@@ -67,9 +40,9 @@ trait PluginInfoTrait
     // capital letter, so ucfirst() won't mess them up.
     
     $datum = ucfirst($datum);
-    return isset($this->pluginData[$datum]) && !empty($this->pluginData[$datum])
-      ? $this->pluginData[$datum]
-      : $default;
+    $coreDir = $this->getCorePluginDir();
+    $pluginData = get_plugin_data("$coreDir/$this->pluginFilename");
+    return !empty($pluginData[$datum]) ? $pluginData[$datum] : $default;
   }
   
   /**
@@ -77,12 +50,39 @@ trait PluginInfoTrait
    *
    * @return string
    */
-  abstract protected function getCorePluginUrl(): string;
+  abstract public function getCorePluginUrl(): string;
   
   /**
    * Returns the WordPress core identified plugin dir.
    *
    * @return string
    */
-  abstract protected function getCorePluginDir(): string;
+  abstract public function getCorePluginDir(): string;
+  
+  /**
+   * Returns this plugin's URL based on the filename provided to the handler's
+   * constructor.  Note:  agents will simply return their handler's URL.
+   *
+   * @return string
+   */
+  protected function getPluginUrl(): string
+  {
+    $coreUrl = $this->getCorePluginUrl();
+    $directory = array_first(explode('/', $this->pluginFilename));
+    return removeHttpProtocol("$coreUrl/$directory");
+  }
+  
+  /**
+   * Returns this plugin's filesystem path based on the filename provided to
+   * the handler's constructor.  Note:  agents will simply return their
+   * handler's dir.
+   *
+   * @return string
+   */
+  protected function getPluginDir(): string
+  {
+    $coreDir = $this->getCorePluginDir();
+    $directory = array_first(explode('/', $this->pluginFilename));
+    return wp_normalize_path("$coreDir/$directory");
+  }
 }

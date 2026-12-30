@@ -6,12 +6,11 @@ use Dashifen\WP\Framework\Handlers\AbstractHandler;
 use Dashifen\WP\Framework\Handlers\HandlerException;
 use Dashifen\WP\Framework\Hooks\Factory\HookFactoryInterface;
 use Dashifen\WP\Framework\Traits\Framework\PluginInfoTrait;
-use Dashifen\WP\Framework\Traits\Framework\AssetsQueuingTrait;
 use Dashifen\WP\Framework\Hooks\Collection\Factory\HookCollectionFactoryInterface;
 
 abstract class AbstractPluginHandler extends AbstractHandler implements PluginHandlerInterface
 {
-  use AssetsQueuingTrait, PluginInfoTrait;
+  use PluginInfoTrait;
   
   /**
    * The abstract plugin handler's constructor adds the plugin filename to its

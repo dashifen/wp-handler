@@ -5,6 +5,7 @@ namespace Dashifen\WP\Framework\Handlers;
 use Dashifen\WP\Debugging\WPDebuggingTrait;
 use Dashifen\WP\Framework\Hooks\Factory\HookFactory;
 use Dashifen\WP\Framework\Hooks\Factory\HookFactoryInterface;
+use Dashifen\WP\Framework\Traits\Framework\AssetsQueuingTrait;
 use Dashifen\WP\Framework\Traits\Framework\HookManagementTrait;
 use Dashifen\WP\Framework\Traits\Framework\InitializationTrait;
 use Dashifen\WP\Framework\Agents\Collection\AgentCollectionInterface;
@@ -14,7 +15,8 @@ use Dashifen\WP\Framework\Agents\Collection\Factory\AgentCollectionFactoryInterf
 
 abstract class AbstractHandler implements HandlerInterface
 {
-  use HookManagementTrait, InitializationTrait, WPDebuggingTrait;
+  use AssetsQueuingTrait, HookManagementTrait, InitializationTrait,
+    WPDebuggingTrait;
   
   protected AgentCollectionInterface $agentCollection;
   

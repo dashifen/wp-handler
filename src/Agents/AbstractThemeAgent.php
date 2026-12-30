@@ -2,6 +2,7 @@
 
 namespace Dashifen\WP\Framework\Agents;
 
+use Dashifen\WP\Framework\Traits\Framework\ThemeInfoTrait;
 use Dashifen\WP\Framework\Handlers\Themes\AbstractThemeHandler;
 use Dashifen\WP\Framework\Handlers\Themes\ThemeHandlerInterface;
 
@@ -13,6 +14,8 @@ use Dashifen\WP\Framework\Handlers\Themes\ThemeHandlerInterface;
  */
 abstract class AbstractThemeAgent extends AbstractThemeHandler implements AgentInterface
 {
+  use ThemeInfoTrait;
+  
   public string $stylesheetDir { get => $this->handler->stylesheetDir; }
   public string $stylesheetUrl { get => $this->handler->stylesheetUrl; }
 

@@ -2,6 +2,7 @@
 
 namespace Dashifen\WP\Framework\Agents;
 
+use Dashifen\WP\Debugging\WPDebuggingTrait;
 use Dashifen\WP\Framework\Handlers\HandlerInterface;
 use Dashifen\WP\Framework\Traits\Framework\AssetsQueuingTrait;
 use Dashifen\WP\Framework\Traits\Framework\HookManagementTrait;
@@ -9,7 +10,8 @@ use Dashifen\WP\Framework\Traits\Framework\InitializationTrait;
 
 abstract class AbstractAgent implements AgentInterface
 {
-  use AssetsQueuingTrait, HookManagementTrait, InitializationTrait;
+  use AssetsQueuingTrait, HookManagementTrait, InitializationTrait,
+    WPDebuggingTrait;
   
   /**
    * Agents must be constructed with a reference to their handler.  Herein,

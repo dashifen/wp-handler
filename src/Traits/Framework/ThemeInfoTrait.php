@@ -2,37 +2,19 @@
 
 namespace Dashifen\WP\Framework\Traits\Framework;
 
-use WP_Theme;
-
 trait ThemeInfoTrait
 {
-  // for all three of these properties, we "lazy-set" them.  the first time
-  // something requests them, they'll be unset.  so, the ? side of the ternary
-  // statement will execute both setting the property and returning the value
-  // of that assignment by side effect.  thereafter, it's set, so it's simply
-  // returns.
+  // we explicitly call untrailingslashit() on the paths produced by core to
+  // make sure that they don't end in slashes.  we're pretty sure that's the
+  // way core is doing it these days, but now we're 100% sure it's the way
+  // we're doing it.
   
-  protected WP_Theme $themeData {
-    get => !isset($this->themeData)
-      ? ($this->themeData = wp_get_theme())
-      : $this->themeData;
+  public string $stylesheetUrl {
+    get => get_stylesheet_directory_uri() |> untrailingslashit(...);
   }
   
-  protected(set) string $stylesheetUrl {
-    get => !isset($this->stylesheetUrl)
-      ? ($this->stylesheetUrl = get_stylesheet_directory_uri())
-      : $this->stylesheetUrl;
-  }
-  
-  // notice that we rtrim the stylesheet directory.  that's the way that core
-  // does it, too.  but just in case that changes -- and because it makes it
-  // clear herein what's happening without having to look at the core files --
-  // we've made it explicit here.
-  
-  protected(set) string $stylesheetDir {
-    get => !isset($this->stylesheetDir)
-      ? ($this->stylesheetDir = rtrim(get_stylesheet_directory(), '/'))
-      : $this->stylesheetDir;
+  public string $stylesheetDir {
+    get => get_stylesheet_directory() |> untrailingslashit(...);
   }
   
   /**
@@ -49,9 +31,11 @@ trait ThemeInfoTrait
     // capitalized or lower-case $datum strings.  core wants capitalized ones,
     // but frankly, Dash thinks that's weird.  this method also allows for a
     // default value which could be useful when the WPTheme::get value would
-    // have returned false.
+    // have returned false.  note:  the wp_get_theme() function has an internal
+    // cache, so the stylesheet file's opening comment should only be parsed
+    // once.
     
-    $value = $this->themeData->get(ucfirst($datum));
+    $value = wp_get_theme()->get(ucfirst($datum));
     return $value === false ? $default : $value;
   }
 }
