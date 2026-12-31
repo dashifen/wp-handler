@@ -21,3 +21,14 @@ function removeHttpProtocol(string $url): string
 {
   return preg_replace('/^https?:/', '', $url);
 }
+
+/**
+ * Returns the name of the current file and the directory that contains it for
+ * use when instantiating plugin handlers.  This will only work when used in
+ * the main WP plugin file, i.e. the one with the required header comment.
+ *
+ * @return string
+ */
+function getPluginFilename(): string{
+  return basename(dirname(__FILE__)) . '/' . basename(__FILE__);
+}
