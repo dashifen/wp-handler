@@ -50,8 +50,13 @@ abstract class AbstractPluginHandler extends AbstractHandler implements PluginHa
    */
   protected function isPlugin(string $plugin): bool
   {
+    // best way to identify a plugin is to see if the get_plugin_data function
+    // can identify its name.  since this method is called when verifying that
+    // the provided plugin's filename is valid, we can't rely on the trait's
+    // getPluginData method yet.
+    
     $path = $this->getCorePluginDir() . "/$plugin";
-    return !empty(get_plugin_data($path)['Name']);
+    return !empty(get_plugin_data($path, translate: false)['Name']);
   }
   
   /**
