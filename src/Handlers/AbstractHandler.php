@@ -8,6 +8,7 @@ use Dashifen\WP\Framework\Hooks\Factory\HookFactoryInterface;
 use Dashifen\WP\Framework\Traits\Framework\AssetsQueuingTrait;
 use Dashifen\WP\Framework\Traits\Framework\HookManagementTrait;
 use Dashifen\WP\Framework\Traits\Framework\InitializationTrait;
+use Dashifen\WP\Framework\Hooks\Collection\HookCollectionInterface;
 use Dashifen\WP\Framework\Agents\Collection\AgentCollectionInterface;
 use Dashifen\WP\Framework\Hooks\Collection\Factory\HookCollectionFactory;
 use Dashifen\WP\Framework\Hooks\Collection\Factory\HookCollectionFactoryInterface;
@@ -18,26 +19,23 @@ abstract class AbstractHandler implements HandlerInterface
   use AssetsQueuingTrait, HookManagementTrait, InitializationTrait,
     WPDebuggingTrait;
   
+  protected HookCollectionInterface $hookCollection;
   protected AgentCollectionInterface $agentCollection;
   
   /**
    * The abstract handler constructor promotes each of its parameters to
    * properties using setters to use objects sent here from the calling scope
-   * or the baseline factories by default.  We include redundant getters here
-   * to satisfy the HandlerInterface specification necessary for Agents to know
-   * that they can get a Handler's factories.
+   * or the baseline factories by default.
    *
    * @param HookFactoryInterface|null           $hookFactory
    * @param HookCollectionFactoryInterface|null $hookCollectionFactory
    */
   public function __construct(
-    ?HookFactoryInterface $hookFactory = null {
+    protected(set) ?HookFactoryInterface $hookFactory = null {
       set => $value ?? new HookFactory;
-      get => $this->hookFactory;
     },
-    ?HookCollectionFactoryInterface $hookCollectionFactory = null {
+    protected(set) ?HookCollectionFactoryInterface $hookCollectionFactory = null {
       set => $value ?? new HookCollectionFactory;
-      get => $this->hookCollectionFactory;
     }
   ) {
     $this->hookCollection = $this->hookCollectionFactory->produceHookCollection();
@@ -71,14 +69,14 @@ abstract class AbstractHandler implements HandlerInterface
   protected function initializeAgents(): void
   {
     // our agent collection implements the IteratorAggregate interface so we
-    // can use a foreach to loop over each of the Agents that it has set within
-    // it's internal array.  then, we just call their initialize methods
-    // in sequence.
+    // can use a foreach to loop over each of the agents that it has set within
+    // it's internal array.  then, we just call their initialize methods in
+    // sequence.  it seems unlikely that a dev would call this method for a
+    // handler without agents, but in case they do, the use of the null
+    // coalescing operator will prevent a PHP problem.
     
-    if (isset($this->agentCollection)) {
-      foreach ($this->agentCollection as $agent) {
-        $agent->initialize();
-      }
+    foreach ($this->agentCollection ?? [] as $agent) {
+      $agent->initialize();
     }
   }
   

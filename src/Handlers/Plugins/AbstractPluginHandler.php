@@ -30,21 +30,28 @@ abstract class AbstractPluginHandler extends AbstractHandler implements PluginHa
        *
        * @throws HandlerException
        */
-      set {
-        $plugins = array_keys(get_plugins());
-        if (!in_array($value, $plugins)) {
-          throw new HandlerException("$value is not a plugin.",
-            HandlerException::UNKNOWN_AGENT);
-        }
-        
-        $this->pluginFilename = $value;
-      }
+      set => !$this->isPlugin($value)
+        ? throw new HandlerException("$value is not a plugin.", HandlerException::UNKNOWN_AGENT)
+        : $value;
     },
     
     ?HookFactoryInterface $hookFactory = null,
     ?HookCollectionFactoryInterface $hookCollectionFactory = null
   ) {
     parent::__construct($hookFactory, $hookCollectionFactory);
+  }
+  
+  /**
+   * Returns true if our parameter references a plugin.
+   *
+   * @param string $plugin
+   *
+   * @return bool
+   */
+  protected function isPlugin(string $plugin): bool
+  {
+    $path = $this->getCorePluginDir() . "/$plugin";
+    return !empty(get_plugin_data($path)['Name']);
   }
   
   /**

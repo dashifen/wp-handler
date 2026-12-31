@@ -6,9 +6,6 @@ use Dashifen\WP\Framework\Handlers\HandlerInterface;
 
 interface PluginHandlerInterface extends HandlerInterface
 {
-  protected(set) string $pluginUrl { get; }
-  protected(set) string $pluginDir { get; }
-  
   /**
    * Returns information about this plugin via get_plugin_data.
    *

@@ -8,9 +8,6 @@ use ReflectionMethod;
 use ReflectionFunction;
 use ReflectionException;
 use Dashifen\WP\Framework\Handlers\HandlerException;
-use Dashifen\WP\Framework\Hooks\Factory\HookFactoryInterface;
-use Dashifen\WP\Framework\Hooks\Collection\HookCollectionInterface;
-use Dashifen\WP\Framework\Hooks\Collection\Factory\HookCollectionFactoryInterface;
 
 /**
  * This trait is used by handlers and agents to attach their behaviors to the
@@ -18,14 +15,11 @@ use Dashifen\WP\Framework\Hooks\Collection\Factory\HookCollectionFactoryInterfac
  * long as your Handlers all extend from the AbstractHandler (and Agents from
  * the AbstractAgent), then you never need to worry about it.  But, a different
  * object needs to be able to link up with WP core via action and filter hooks,
- * you could use it therein.
+ * you could use it therein, just make sure that your object has the necessary
+ * properties.
  */
 trait HookManagementTrait
 {
-  protected(set) ?HookFactoryInterface $hookFactory;
-  protected(set) ?HookCollectionFactoryInterface $hookCollectionFactory;
-  protected HookCollectionInterface $hookCollection;
-  
   // our reflection is protected because extensions might want to use it.  the
   // first time we try to get it, it'll be unset causing the ternary statement
   // to execute the ? clause both setting and returning the reflection.  after
