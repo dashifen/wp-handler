@@ -4,14 +4,21 @@ namespace Dashifen\WP\Framework\Agents;
 
 use Dashifen\WP\Debugging\WPDebuggingTrait;
 use Dashifen\WP\Framework\Handlers\HandlerInterface;
+use Dashifen\WP\Framework\Hooks\Factory\HookFactoryInterface;
 use Dashifen\WP\Framework\Traits\Framework\AssetsQueuingTrait;
 use Dashifen\WP\Framework\Traits\Framework\HookManagementTrait;
 use Dashifen\WP\Framework\Traits\Framework\InitializationTrait;
+use Dashifen\WP\Framework\Hooks\Collection\HookCollectionInterface;
+use Dashifen\WP\Framework\Hooks\Collection\Factory\HookCollectionFactoryInterface;
 
 abstract class AbstractAgent implements AgentInterface
 {
   use AssetsQueuingTrait, HookManagementTrait, InitializationTrait,
     WPDebuggingTrait;
+  
+  protected HookFactoryInterface $hookFactory;
+  protected HookCollectionFactoryInterface $hookCollectionFactory;
+  protected HookCollectionInterface $hookCollection;
   
   /**
    * Agents must be constructed with a reference to their handler.  Herein,

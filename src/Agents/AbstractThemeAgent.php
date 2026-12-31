@@ -2,8 +2,8 @@
 
 namespace Dashifen\WP\Framework\Agents;
 
+use Dashifen\WP\Framework\Handlers\AbstractThemeHandler;
 use Dashifen\WP\Framework\Traits\Framework\ThemeInfoTrait;
-use Dashifen\WP\Framework\Handlers\Themes\AbstractThemeHandler;
 use Dashifen\WP\Framework\Handlers\Themes\ThemeHandlerInterface;
 
 /**
@@ -16,9 +16,14 @@ abstract class AbstractThemeAgent extends AbstractThemeHandler implements AgentI
 {
   use ThemeInfoTrait;
   
-  public string $stylesheetDir { get => $this->handler->stylesheetDir; }
-  public string $stylesheetUrl { get => $this->handler->stylesheetUrl; }
-
+  public string $stylesheetDir {
+    get => $this->handler->stylesheetDir;
+  }
+  
+  public string $stylesheetUrl {
+    get => $this->handler->stylesheetUrl;
+  }
+  
   /**
    * The AbstractThemeAgent receives a theme Handler as a parameter and
    * promotes it to a property.  It then uses that Handler's hook and hook

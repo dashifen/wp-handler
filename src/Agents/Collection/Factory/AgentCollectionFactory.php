@@ -3,7 +3,7 @@
 namespace Dashifen\WP\Framework\Agents\Collection\Factory;
 
 use stdClass;
-use Dashifen\WP\Framework\Handlers\HandlerInterface;
+use Dashifen\WP\Framework\Handlers\AbstractHandler;
 use Dashifen\WP\Framework\Agents\Collection\AgentCollection;
 use Dashifen\WP\Framework\Agents\Collection\AgentCollectionInterface;
 use Dashifen\WP\Framework\DataObjects\AgentDefinition\AgentDefinition;
@@ -20,11 +20,11 @@ class AgentCollectionFactory implements AgentCollectionFactoryInterface
    *
    * Returns an agent collection with agents linked to
    *
-   * @param HandlerInterface $handler
+   * @param AbstractHandler $handler
    *
    * @return AgentCollectionInterface
    */
-  public function produceAgentCollection(HandlerInterface $handler): AgentCollectionInterface
+  public function produceAgentCollection(AbstractHandler $handler): AgentCollectionInterface
   {
     $collection = $this->produceAgentCollectionInstance();
     
@@ -111,7 +111,6 @@ class AgentCollectionFactory implements AgentCollectionFactoryInterface
    * @param array  ...$parameters
    *
    * @return void
-   * @throws RepositoryException
    */
   public function registerAgent(string $agent, ...$parameters): void
   {

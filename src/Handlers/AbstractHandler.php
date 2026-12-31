@@ -14,7 +14,7 @@ use Dashifen\WP\Framework\Hooks\Collection\Factory\HookCollectionFactory;
 use Dashifen\WP\Framework\Hooks\Collection\Factory\HookCollectionFactoryInterface;
 use Dashifen\WP\Framework\Agents\Collection\Factory\AgentCollectionFactoryInterface;
 
-abstract class AbstractHandler implements HandlerInterface
+abstract class AbstractHandler
 {
   use AssetsQueuingTrait, HookManagementTrait, InitializationTrait,
     WPDebuggingTrait;

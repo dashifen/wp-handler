@@ -1,11 +1,10 @@
 <?php
 
-namespace Dashifen\WP\Framework\Handlers\Themes;
+namespace Dashifen\WP\Framework\Handlers;
 
-use Dashifen\WP\Framework\Handlers\AbstractHandler;
 use Dashifen\WP\Framework\Traits\Framework\ThemeInfoTrait;
 
-abstract class AbstractThemeHandler extends AbstractHandler implements ThemeHandlerInterface
+abstract class AbstractThemeHandler extends AbstractHandler
 {
   use ThemeInfoTrait;
   

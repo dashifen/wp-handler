@@ -3,12 +3,12 @@
 namespace Dashifen\WP\Framework\Agents\Collection;
 
 use Dashifen\Collection\AbstractCollection;
-use Dashifen\WP\Framework\Agents\AgentInterface;
+use Dashifen\WP\Framework\Agents\AbstractAgent;
 
 /**
  * Class AgentCollection
  *
- * @property AgentInterface[] $collection
+ * @property AbstractAgent[] $collection
  */
 class AgentCollection extends AbstractCollection implements AgentCollectionInterface
 {
