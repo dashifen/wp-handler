@@ -8,24 +8,4 @@ use Dashifen\WP\Framework\Traits\Framework\ThemeInfoTrait;
 abstract class AbstractThemeHandler extends AbstractHandler implements ThemeHandlerInterface
 {
   use ThemeInfoTrait;
-  
-  /**
-   * Returns the default URL path for this theme's assets.
-   *
-   * @return string
-   */
-  protected function getAssetUrl(): string
-  {
-    return $this->stylesheetUrl;
-  }
-  
-  /**
-   * Returns the default directory path for this theme's assets.
-   *
-   * @return string
-   */
-  protected function getAssetDir(): string
-  {
-    return $this->stylesheetDir;
-  }
 }

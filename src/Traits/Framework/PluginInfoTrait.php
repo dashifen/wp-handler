@@ -2,20 +2,26 @@
 
 namespace Dashifen\WP\Framework\Traits\Framework;
 
+use Dashifen\WP\Framework\Handlers\HandlerException;
+
 use function Dashifen\WP\Framework\removeHttpProtocol;
 
 trait PluginInfoTrait
 {
   protected array $pluginData;
   
-  // at the moment, there's no way to resolve property hooks between traits and
-  // the objects that use them if those objects want to override the hooks.
-  // since plugin handlers receive the plugin's filename as a constructor arg
-  // and plugin agents don't, the values for these properties is calculated
-  // differently between them.  because of the hook restriction outlined above,
-  // we call methods within these getters which can then be overridden in our
-  // agents.  they're public because agents need to access their handler's
-  // data, and without setters, they're readonly anyway.
+  protected(set) string $pluginFilename {
+    /**
+     * Before setting the plugin filename property, this setter makes sure
+     * that it's the name of a plugin.  If it does not exist, an exception is
+     * thrown.
+     *
+     * @throws HandlerException
+     */
+    set => !$this->isPlugin($value)
+      ? throw new HandlerException("$value is not a plugin", HandlerException::UNKNOWN_PLUGIN)
+      : $value;
+  }
   
   public string $pluginUrl {
     get => $this->getPluginUrl();
@@ -23,6 +29,69 @@ trait PluginInfoTrait
   
   public string $pluginDir {
     get => $this->getPluginDir();
+  }
+  
+  /**
+   * Returns true if $filename references a plugin.
+   *
+   * @param string $filename
+   *
+   * @return bool
+   */
+  protected function isPlugin(string $filename): bool
+  {
+    // best way to identify a plugin is to see if the get_plugin_data function
+    // can identify its name.  since this method is called when setting the
+    // plugin filename property, we can't rely on getPluginData yet.
+    
+    $path = $this->getCorePluginDir() . "/$filename";
+    return !empty(get_plugin_data($path, translate: false)['Name']);
+  }
+  
+  /**
+   * Returns the URL location of this plugin's root directory.
+   *
+   * @return string
+   */
+  protected function getPluginUrl(): string
+  {
+    $coreUrl = $this->getCorePluginUrl();
+    $directory = array_first(explode('/', $this->pluginFilename));
+    return removeHttpProtocol("$coreUrl/$directory");
+  }
+  
+  /**
+   * Returns the WordPress core identified plugin URL.  Isolated here so that
+   * MU plugins can override it to return the MU plugin URL.
+   *
+   * @return string
+   */
+  protected function getCorePluginUrl(): string
+  {
+    return WP_PLUGIN_URL;
+  }
+  
+  /**
+   * Returns the root directory for this plugin.
+   *
+   * @return string
+   */
+  protected function getPluginDir(): string
+  {
+    $coreDir = $this->getCorePluginDir();
+    $directory = array_first(explode('/', $this->pluginFilename));
+    return wp_normalize_path("$coreDir/$directory");
+  }
+  
+  /**
+   * Returns the WordPress core identified plugin dir.  Isolated here so that
+   * MU plugins can override it to return the MU plugin dir.
+   *
+   * @return string
+   */
+  protected function getCorePluginDir(): string
+  {
+    return WP_PLUGIN_DIR;
   }
   
   /**
@@ -56,47 +125,6 @@ trait PluginInfoTrait
     // finding an empty header is when we want to return default.
     
     $header = ucfirst($header);
-    return empty($pluginData[$header]) ? $default : $pluginData[$header];
-  }
-  
-  /**
-   * Returns the WordPress core identified plugin URL.
-   *
-   * @return string
-   */
-  abstract public function getCorePluginUrl(): string;
-  
-  /**
-   * Returns the WordPress core identified plugin dir.
-   *
-   * @return string
-   */
-  abstract public function getCorePluginDir(): string;
-  
-  /**
-   * Returns this plugin's URL based on the filename provided to the handler's
-   * constructor.  Note:  agents will simply return their handler's URL.
-   *
-   * @return string
-   */
-  protected function getPluginUrl(): string
-  {
-    $coreUrl = $this->getCorePluginUrl();
-    $directory = array_first(explode('/', $this->pluginFilename));
-    return removeHttpProtocol("$coreUrl/$directory");
-  }
-  
-  /**
-   * Returns this plugin's filesystem path based on the filename provided to
-   * the handler's constructor.  Note:  agents will simply return their
-   * handler's dir.
-   *
-   * @return string
-   */
-  protected function getPluginDir(): string
-  {
-    $coreDir = $this->getCorePluginDir();
-    $directory = array_first(explode('/', $this->pluginFilename));
-    return wp_normalize_path("$coreDir/$directory");
+    return empty($this->pluginData[$header]) ? $default : $this->pluginData[$header];
   }
 }

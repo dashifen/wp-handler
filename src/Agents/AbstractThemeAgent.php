@@ -3,7 +3,6 @@
 namespace Dashifen\WP\Framework\Agents;
 
 use Dashifen\WP\Framework\Traits\Framework\ThemeInfoTrait;
-use Dashifen\WP\Framework\Handlers\Themes\AbstractThemeHandler;
 use Dashifen\WP\Framework\Handlers\Themes\ThemeHandlerInterface;
 
 /**
@@ -12,23 +11,39 @@ use Dashifen\WP\Framework\Handlers\Themes\ThemeHandlerInterface;
  * might handle asset registration and queuing while another might enable (or
  * disable) core features.
  */
-abstract class AbstractThemeAgent extends AbstractThemeHandler implements AgentInterface
+abstract class AbstractThemeAgent extends AbstractAgent
 {
   use ThemeInfoTrait;
   
-  public string $stylesheetUrl { get => $this->handler->stylesheetUrl; }
-  public string $stylesheetDir { get => $this->handler->stylesheetDir; }
-
   /**
-   * The AbstractThemeAgent receives a theme Handler as a parameter and
-   * promotes it to a property.  It then uses that Handler's hook and hook
-   * collection factories to initialize some of its other properties because
-   * Agents use the same type of hook objects that their Handler does.
+   * This constructor provides more specificity for its parameter's type hint.
+   * In our parent, the general HandlerInterface is used, but herein we know
+   * that we want our theme agent to get a theme handler.
    *
    * @param ThemeHandlerInterface $handler
    */
-  public function __construct(protected ThemeHandlerInterface $handler)
+  public function __construct(ThemeHandlerInterface $handler)
   {
-    parent::__construct($handler->hookFactory, $handler->hookCollectionFactory);
+    parent::__construct($handler);
+  }
+  
+  /**
+   * Returns the stylesheet directory URL that our handler has already
+   * identified.
+   *
+   * @return string
+   */
+  protected function getStylesheetUrl(): string {
+    return $this->handler->stylesheetUrl;
+  }
+  
+  /**
+   * Returns the path to the stylesheet directory that our handler has already
+   * identified.
+   *
+   * @return string
+   */
+  protected function getStylesheetDir(): string {
+    return $this->handler->stylesheetDir;
   }
 }

@@ -23,5 +23,4 @@ abstract class AbstractMustUsePluginHandler extends AbstractPluginHandler
   {
     return WPMU_PLUGIN_DIR;
   }
-  
 }

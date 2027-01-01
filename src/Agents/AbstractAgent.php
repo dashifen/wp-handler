@@ -14,7 +14,7 @@ abstract class AbstractAgent implements AgentInterface
   /**
    * Agents must be constructed with a reference to their handler.  Herein,
    * we use the general HandlerInterface as a type hint, but extensions of this
-   * object may use other ones, as long as they HandlerInterface is in there
+   * object may use other ones, as long as the HandlerInterface is in there
    * somewhere.
    *
    * @param HandlerInterface $handler

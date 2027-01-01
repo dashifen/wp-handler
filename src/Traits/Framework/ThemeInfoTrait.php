@@ -17,17 +17,38 @@ trait ThemeInfoTrait
       : $this->wpTheme;
   }
   
-  // we explicitly call untrailingslashit() on the paths produced by core to
-  // make sure that they don't end in slashes.  we're pretty sure that's the
-  // way core is doing it these days, but now we're 100% sure it's the way
-  // we're doing it.
+  // these two virtual properties are handled differently for theme handlers
+  // and their agents because we want agents to return their handler's info.
+  // because PHP can't resolve property hook conflicts at this time, we define
+  // the getters such that they call methods below.  then, code herein and
+  // elsewhere can override these methods as needed.
   
   public string $stylesheetUrl {
-    get => untrailingslashit(get_stylesheet_directory_uri());
+    get => $this->getStylesheetUrl();
   }
   
   public string $stylesheetDir {
-    get => untrailingslashit(get_stylesheet_directory());
+    get => $this->getStylesheetDir();
+  }
+  
+  /**
+   * Returns the stylesheet directory URL without a trailing slash.
+   *
+   * @return string
+   */
+  protected function getStylesheetUrl(): string
+  {
+    return untrailingslashit(get_stylesheet_directory_uri());
+  }
+  
+  /**
+   * Returns the path to the stylesheet directory without a trailing slash.
+   *
+   * @return string
+   */
+  protected function getStylesheetDir(): string
+  {
+    return untrailingslashit(get_stylesheet_directory());
   }
   
   /**

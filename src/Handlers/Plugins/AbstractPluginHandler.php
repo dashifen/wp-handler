@@ -22,41 +22,12 @@ abstract class AbstractPluginHandler extends AbstractHandler implements PluginHa
    * @param HookCollectionFactoryInterface|null $hookCollectionFactory
    */
   public function __construct(
-    protected(set) string $pluginFilename {
-      /**
-       * Before setting the plugin filename property, this setter makes sure
-       * that it's the name of a plugin.  If it does not exist, an exception is
-       * thrown.
-       *
-       * @throws HandlerException
-       */
-      set => !$this->isPlugin($value)
-        ? throw new HandlerException("$value is not a plugin.", HandlerException::UNKNOWN_AGENT)
-        : $value;
-    },
-    
+    string $pluginFilename,
     ?HookFactoryInterface $hookFactory = null,
     ?HookCollectionFactoryInterface $hookCollectionFactory = null
   ) {
     parent::__construct($hookFactory, $hookCollectionFactory);
-  }
-  
-  /**
-   * Returns true if our parameter references a plugin.
-   *
-   * @param string $plugin
-   *
-   * @return bool
-   */
-  protected function isPlugin(string $plugin): bool
-  {
-    // best way to identify a plugin is to see if the get_plugin_data function
-    // can identify its name.  since this method is called when verifying that
-    // the provided plugin's filename is valid, we can't rely on the trait's
-    // getPluginData method yet.
-    
-    $path = $this->getCorePluginDir() . "/$plugin";
-    return !empty(get_plugin_data($path, translate: false)['Name']);
+    $this->pluginFilename = $pluginFilename;
   }
   
   /**
@@ -83,45 +54,5 @@ abstract class AbstractPluginHandler extends AbstractHandler implements PluginHa
   public function registerDeactivationHook(string $method): void
   {
     $this->addAction("deactivate_$this->pluginFilename", $method);
-  }
-  
-  /**
-   * Returns the WordPress core identified plugin URL.
-   *
-   * @return string
-   */
-  protected function getCorePluginUrl(): string
-  {
-    return WP_PLUGIN_URL;
-  }
-  
-  /**
-   * Returns the WordPress core identified plugin dir.
-   *
-   * @return string
-   */
-  protected function getCorePluginDir(): string
-  {
-    return WP_PLUGIN_DIR;
-  }
-  
-  /**
-   * Returns the default URL path for this plugin's assets.
-   *
-   * @return string
-   */
-  protected function getAssetUrl(): string
-  {
-    return $this->pluginUrl;
-  }
-  
-  /**
-   * Returns the default directory path for this plugin's assets.
-   *
-   * @return string
-   */
-  protected function getAssetDir(): string
-  {
-    return $this->pluginDir;
   }
 }
