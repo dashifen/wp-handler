@@ -16,8 +16,8 @@ abstract class AbstractThemeAgent extends AbstractThemeHandler implements AgentI
 {
   use ThemeInfoTrait;
   
-  public string $stylesheetDir { get => $this->handler->stylesheetDir; }
   public string $stylesheetUrl { get => $this->handler->stylesheetUrl; }
+  public string $stylesheetDir { get => $this->handler->stylesheetDir; }
 
   /**
    * The AbstractThemeAgent receives a theme Handler as a parameter and

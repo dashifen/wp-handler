@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WP\Framework\Traits;
+namespace Dashifen\WP\Framework\Traits\Other;
 
 /**
  * This trait helps settings pages for a theme or plugin by providing a

@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WP\Framework\Traits\Framework;
+namespace Dashifen\WP\Framework\Traits\Other;
 
 use function Dashifen\WP\Framework\removeHttpProtocol;
 

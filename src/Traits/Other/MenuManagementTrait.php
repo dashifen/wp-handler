@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\WP\Framework\Traits;
+namespace Dashifen\WP\Framework\Traits\Other;
 
 use Closure;
 use Dashifen\WP\Framework\Handlers\HandlerException;

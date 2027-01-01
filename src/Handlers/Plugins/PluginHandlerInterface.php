@@ -6,15 +6,18 @@ use Dashifen\WP\Framework\Handlers\HandlerInterface;
 
 interface PluginHandlerInterface extends HandlerInterface
 {
+  public string $pluginUrl { get; }
+  public string $pluginDir { get; }
+  
   /**
    * Returns information about this plugin via get_plugin_data.
    *
-   * @param string $datum
+   * @param string $header
    * @param string $default
    *
    * @return string
    */
-  public function getPluginData(string $datum, string $default = ''): string;
+  public function getPluginData(string $header, string $default = ''): string;
   
   /**
    * Attaches $method to WP Core's plugin activation process.
